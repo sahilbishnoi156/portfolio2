@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Lenis from "lenis";
 import AppearText from "@/components/originkit/ui/appear-text";
 import DitherReveal from "@/components/originkit/ui/dither-reveal";
-import LineCursor from "./components/LineCursor";
+import { MusicControl } from "./components/MusicExperience";
 import SocialLinks from "./components/SocialLinks";
 import FlickerText from "./components/FlickerText";
 import { SignatureStage } from "./components/SignatureStage";
@@ -34,6 +34,7 @@ const RubberSpheres = dynamic(() => import("./components/RubberSpheres"), {
 
 export default function Home() {
   const [introComplete, setIntroComplete] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
   const prefersReducedMotion = useSyncExternalStore(
     subscribeToMotionPreference,
@@ -42,8 +43,21 @@ export default function Home() {
   );
 
   useEffect(() => {
+    const previousScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    window.scrollTo({ top: 0, behavior: "instant" });
+
+    return () => {
+      window.history.scrollRestoration = previousScrollRestoration;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!introComplete) return;
+
     const reduceMotion = prefersReducedMotion;
     const lenis = new Lenis({ duration: reduceMotion ? 0 : 1.1, smoothWheel: !reduceMotion });
+    lenis.scrollTo(0, { immediate: true, force: true });
     lenisRef.current = lenis;
     const update = (time: number) => lenis.raf(time * 1000);
     lenis.on("scroll", ScrollTrigger.update);
@@ -75,7 +89,15 @@ export default function Home() {
       gsap.ticker.remove(update);
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
-  }, [prefersReducedMotion]);
+  }, [introComplete, prefersReducedMotion]);
+
+  useEffect(() => {
+    const updateScrollState = () => setHasScrolled(window.scrollY > 24);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
 
   const scrollToTop = () => {
     if (lenisRef.current) {
@@ -87,7 +109,6 @@ export default function Home() {
 
   return (
     <>
-      <LineCursor />
       <SignatureStage
         skipIntro={false}
         replayTrigger={0}
@@ -95,11 +116,16 @@ export default function Home() {
         onScrollToTop={scrollToTop}
       />
       <header
-        className="fixed inset-x-0 top-0 z-40 grid h-[clamp(4.5rem,9vh,6rem)] grid-cols-[minmax(5rem,1fr)_auto] items-center px-[clamp(1.25rem,4vw,4rem)] mix-blend-difference"
+        className={`fixed inset-x-0 -top-2 z-40 grid h-[clamp(4.5rem,9vh,6rem)] grid-cols-[minmax(5rem,1fr)_auto] items-center border-b px-[clamp(1.25rem,4vw,4rem)] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
+          hasScrolled
+            ? "border-white/10 bg-black/35 shadow-[0_.5rem_2rem_rgba(0,0,0,.2)] backdrop-blur-xl"
+            : "border-transparent bg-transparent shadow-none backdrop-blur-none"
+        }`}
         inert={!introComplete}
       >
         <div id="signature-header-anchor" className="h-10 w-[clamp(9rem,10vw,11rem)] max-[36rem]:w-[clamp(5.5rem,22vw,6.5rem)]" aria-hidden="true" />
-        <nav className="flex justify-self-end gap-[clamp(1.1rem,3vw,3rem)] text-[clamp(.625rem,.8vw,.75rem)] uppercase tracking-[.16em] max-[36rem]:gap-[clamp(.5rem,3vw,1.4rem)]" aria-label="Primary navigation">
+        <nav className="flex items-center justify-self-end gap-[clamp(1.1rem,3vw,3rem)] text-[clamp(.625rem,.8vw,.75rem)] uppercase tracking-[.16em] max-[36rem]:gap-[clamp(.5rem,3vw,1.4rem)]" aria-label="Primary navigation">
+          <MusicControl />
           <a className="relative no-underline after:absolute after:inset-x-0 after:-bottom-[.4rem] after:h-px after:origin-right after:scale-x-0 after:bg-white after:content-[''] after:transition-transform after:duration-[350ms] hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100 motion-reduce:after:transition-none" href="#about">About</a>
           <a className="relative no-underline after:absolute after:inset-x-0 after:-bottom-[.4rem] after:h-px after:origin-right after:scale-x-0 after:bg-white after:content-[''] after:transition-transform after:duration-[350ms] hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100 motion-reduce:after:transition-none" href="#projects">Work</a>
           <a className="relative no-underline after:absolute after:inset-x-0 after:-bottom-[.4rem] after:h-px after:origin-right after:scale-x-0 after:bg-white after:content-[''] after:transition-transform after:duration-[350ms] hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100 motion-reduce:after:transition-none" href="#contact">Contact</a>
@@ -117,11 +143,6 @@ export default function Home() {
           />
 
           <div className="relative z-[2] max-[50rem]:max-w-[45rem]">
-            <div
-              id="signature-hero-anchor"
-              className="mt-[clamp(1rem,2vh,1.5rem)] mb-[clamp(.5rem,1vw,1rem)] block w-[clamp(10rem,24vw,18rem)] [aspect-ratio:2.8]"
-              aria-hidden="true"
-            />
             <p className="mb-[clamp(1.25rem,3vh,2rem)]  text-[clamp(.625rem,.8vw,.75rem)] uppercase leading-relaxed tracking-[.22em] text-[#bbb] max-[36rem]:max-w-96">
               Based in Rajasthan, India
             </p>

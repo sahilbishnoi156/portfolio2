@@ -4,14 +4,12 @@ import {
   SIGNATURE_VIEWBOX_HEIGHT,
   SIGNATURE_VIEWBOX_WIDTH,
   computeIntroRect,
-  computeScrollProgress,
   computeSignatureTransform,
-  easeInOutCubic,
   interpolateRect,
   type AnchorRect,
 } from '../utils/signatureMath';
 
-export type SignaturePhase = 'drawing' | 'holding' | 'transitioning' | 'hero' | 'header';
+export type SignaturePhase = 'drawing' | 'holding' | 'transitioning' | 'header';
 
 interface SignatureStageProps {
   skipIntro: boolean;
@@ -68,6 +66,7 @@ const INTRO_L_TAIL_PATH =
   'C 424 130, 456 124, 496 128';
 
 const HERO_L_RETAINED_CURVE_LENGTH = 22;
+const SIGNATURE_INTRO_SESSION_KEY = 'portfolio-signature-intro-played';
 
 // Matching slanted dot for "i"
 const I_DOT_PATH = 'M 297 95 C 299 94, 300 97, 298 98 C 296 99, 295 96, 297 95';
@@ -114,9 +113,7 @@ const POONIA_I_DOT_PATH = 'M 261 95 C 263 94, 264 97, 262 98 C 260 99, 259 96, 2
 
 /**
  * Single continuous signature element that:
- * 1) Draws "Sahil" stroke-by-stroke on a pure black intro stage
- * 2) Glides into the hero, then draws "Poonia"
- * 3) Interpolates on scroll into the fixed Header brand slot
+ * Draws "Sahil" on the intro stage, then glides into the navbar and writes "Poonia".
  * Never duplicates or swaps the SVG DOM node.
  */
 export function SignatureStage({
@@ -157,6 +154,11 @@ export function SignatureStage({
     const pooniaPath = pooniaStrokeRef.current;
     const pooniaBristlePath = pooniaBristleRef.current;
     const pooniaDotPath = pooniaDotRef.current;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    let scrollLocked = false;
+    let signatureLoopTl: gsap.core.Timeline | null = null;
+    let signatureReady = false;
 
     if (
       !wrapper ||
@@ -192,13 +194,6 @@ export function SignatureStage({
       wrapper.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(5)})`;
     };
 
-    const getHeroFallback = (): AnchorRect => ({
-      left: Math.max(24, window.innerWidth * 0.06),
-      top: 116,
-      width: Math.min(500, window.innerWidth * 0.8),
-      height: Math.min(500, window.innerWidth * 0.8) / (SIGNATURE_VIEWBOX_WIDTH / SIGNATURE_VIEWBOX_HEIGHT),
-    });
-
     const getHeaderFallback = (): AnchorRect => ({
       left: Math.max(20, window.innerWidth * 0.04),
       top: 7,
@@ -206,28 +201,14 @@ export function SignatureStage({
       height: 50,
     });
 
-    const syncScrollPosition = () => {
+    const syncHeaderPosition = () => {
       if (!introDoneRef.current) return;
-      const scrollY = window.scrollY || window.pageYOffset || 0;
-      const heroRect = getAnchorRect('signature-hero-anchor', getHeroFallback());
       const headerRect = getAnchorRect('signature-header-anchor', getHeaderFallback());
-      const glideDistance = Math.max(220, Math.min(420, window.innerHeight * 0.44));
-      const rawProgress = computeScrollProgress(scrollY, 0, glideDistance);
-      const eased = easeInOutCubic(rawProgress);
-
-      // Keep hero anchor tracking smoothly as page scrolls up until it docks in header
-      const currentRect = interpolateRect(heroRect, headerRect, eased);
-      applyRectTransform(currentRect);
-
-      if (rawProgress >= 0.85) {
-        setPhase('header');
-        wrapper.classList.remove('pointer-events-none', 'cursor-default');
-        wrapper.classList.add('cursor-pointer');
-      } else {
-        setPhase('hero');
-        wrapper.classList.remove('cursor-pointer');
-        wrapper.classList.add('pointer-events-none', 'cursor-default');
-      }
+      applyRectTransform(headerRect);
+      setPhase('header');
+      wrapper.classList.remove('pointer-events-none', 'cursor-default');
+      wrapper.classList.add('cursor-pointer');
+      startSignatureLoop();
     };
 
     const mainLength = mainPath.getTotalLength();
@@ -246,41 +227,134 @@ export function SignatureStage({
     let tl: gsap.core.Timeline | null = null;
     let tailTl: gsap.core.Timeline | null = null;
     let pooniaTl: gsap.core.Timeline | null = null;
+    const unlockScroll = () => {
+      if (!scrollLocked) return;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      scrollLocked = false;
+    };
+    const setCompleteSignature = () => {
+      gsap.set(mainPath, {
+        opacity: 1,
+        strokeDasharray: mainLength + 2,
+        strokeDashoffset: 0,
+      });
+      gsap.set(bristlePath, {
+        opacity: 1,
+        strokeDasharray: bristleLength + 2,
+        strokeDashoffset: 0,
+      });
+      gsap.set(dotPath, {
+        opacity: 1,
+        strokeDasharray: dotLength + 2,
+        strokeDashoffset: 0,
+      });
+      gsap.set([introTailPath, introTailBristlePath], { opacity: 1 });
+      gsap.set(introTailPath, {
+        strokeDasharray: introTailLength + 2,
+        strokeDashoffset: Math.max(0, introTailLength - HERO_L_RETAINED_CURVE_LENGTH),
+      });
+      gsap.set(introTailBristlePath, {
+        strokeDasharray: introTailBristleLength + 2,
+        strokeDashoffset: Math.max(0, introTailBristleLength - HERO_L_RETAINED_CURVE_LENGTH),
+      });
+      gsap.set(pooniaPath, {
+        opacity: 1,
+        strokeDasharray: pooniaLength + 2,
+        strokeDashoffset: 0,
+      });
+      gsap.set(pooniaBristlePath, {
+        opacity: 1,
+        strokeDasharray: pooniaBristleLength + 2,
+        strokeDashoffset: 0,
+      });
+      gsap.set(pooniaDotPath, {
+        opacity: 1,
+        strokeDasharray: pooniaDotLength + 2,
+        strokeDashoffset: 0,
+      });
+      gsap.set(pooniaGroup, { opacity: 1 });
+    };
+    const startSignatureLoop = () => {
+      if (signatureLoopTl || !signatureReady || reducedMotion) return;
 
-    if (skipIntro || reducedMotion) {
+      signatureLoopTl = gsap
+        .timeline({ delay: 3, repeat: -1, repeatDelay: 3 })
+        .addLabel('erase')
+        .to(
+          [mainPath, bristlePath],
+          { strokeDashoffset: mainLength + 2, duration: 0.8, ease: 'power2.in' },
+          'erase'
+        )
+        .to(dotPath, { strokeDashoffset: dotLength + 2, duration: 0.42, ease: 'power2.in' }, 'erase')
+        .to(
+          introTailPath,
+          { strokeDashoffset: introTailLength + 2, duration: 0.42, ease: 'power2.in' },
+          'erase'
+        )
+        .to(
+          introTailBristlePath,
+          { strokeDashoffset: introTailBristleLength + 2, duration: 0.42, ease: 'power2.in' },
+          'erase'
+        )
+        .to(pooniaPath, { strokeDashoffset: pooniaLength + 2, duration: 0.8, ease: 'power2.in' }, 'erase')
+        .to(
+          pooniaBristlePath,
+          { strokeDashoffset: pooniaBristleLength + 2, duration: 0.8, ease: 'power2.in' },
+          'erase'
+        )
+        .to(pooniaDotPath, { strokeDashoffset: pooniaDotLength + 2, duration: 0.8, ease: 'power2.in' }, 'erase')
+        .addLabel('write', 'erase+=0.82')
+        .to(mainPath, { strokeDashoffset: 0, duration: 2.1, ease: 'power1.inOut' }, 'write')
+        .to(bristlePath, { strokeDashoffset: 0, duration: 2.1, ease: 'power1.inOut' }, 'write+=0.23')
+        .to(
+          introTailPath,
+          {
+            strokeDashoffset: Math.max(0, introTailLength - HERO_L_RETAINED_CURVE_LENGTH),
+            duration: 0.38,
+            ease: 'power1.inOut',
+          },
+          'write+=2.25'
+        )
+        .to(
+          introTailBristlePath,
+          {
+            strokeDashoffset: Math.max(0, introTailBristleLength - HERO_L_RETAINED_CURVE_LENGTH),
+            duration: 0.38,
+            ease: 'power1.inOut',
+          },
+          'write+=2.25'
+        )
+        .to(dotPath, { strokeDashoffset: 0, duration: 0.16, ease: 'power2.out' }, 'write+=2.65')
+        .to(pooniaPath, { strokeDashoffset: 0, duration: 1.8, ease: 'power1.inOut' }, 'write+=2.9')
+        .to(
+          pooniaBristlePath,
+          { strokeDashoffset: 0, duration: 1.8, ease: 'power1.inOut' },
+          'write+=3.13'
+        )
+        .to(pooniaDotPath, { strokeDashoffset: 0, duration: 0.16, ease: 'power2.out' }, 'write+=4.78');
+    };
+
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const introAlreadyPlayed =
+      sessionStorage.getItem(SIGNATURE_INTRO_SESSION_KEY) === 'true';
+
+    if (skipIntro || reducedMotion || introAlreadyPlayed) {
+      sessionStorage.setItem(SIGNATURE_INTRO_SESSION_KEY, 'true');
       introDoneRef.current = true;
-      mainPath.style.opacity = '1';
-      mainPath.style.strokeDasharray = `${mainLength}`;
-      mainPath.style.strokeDashoffset = '0';
-      bristlePath.style.opacity = '1';
-      bristlePath.style.strokeDasharray = `${bristleLength}`;
-      bristlePath.style.strokeDashoffset = '0';
-      dotPath.style.opacity = '1';
-      dotPath.style.strokeDasharray = `${dotLength}`;
-      dotPath.style.strokeDashoffset = '0';
-      introTailPath.style.opacity = '0';
-      introTailBristlePath.style.opacity = '0';
-      pooniaPath.style.opacity = '1';
-      pooniaPath.style.strokeDasharray = `${pooniaLength}`;
-      pooniaPath.style.strokeDashoffset = '0';
-      pooniaBristlePath.style.opacity = '1';
-      pooniaBristlePath.style.strokeDasharray = `${pooniaBristleLength}`;
-      pooniaBristlePath.style.strokeDashoffset = '0';
-      pooniaDotPath.style.opacity = '1';
-      pooniaDotPath.style.strokeDasharray = `${pooniaDotLength}`;
-      pooniaDotPath.style.strokeDashoffset = '0';
-      pooniaGroup.style.opacity = '1';
+      signatureReady = true;
+      setCompleteSignature();
       veil.style.opacity = '0';
       veil.style.pointerEvents = 'none';
       veil.style.visibility = 'hidden';
-      document.body.dataset.signaturePhase = 'hero';
-      phaseRef.current = 'hero';
-      onPhaseChangeRef.current?.('hero');
+      setPhase('header');
       onIntroCompleteRef.current();
-      requestAnimationFrame(syncScrollPosition);
+      requestAnimationFrame(syncHeaderPosition);
     } else {
       introDoneRef.current = false;
-      window.scrollTo(0, 0);
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      scrollLocked = true;
       document.body.dataset.signaturePhase = 'drawing';
       phaseRef.current = 'drawing';
       onPhaseChangeRef.current?.('drawing');
@@ -342,11 +416,11 @@ export function SignatureStage({
 
       tl = gsap.timeline({
         onComplete: () => {
+          sessionStorage.setItem(SIGNATURE_INTRO_SESSION_KEY, 'true');
           introDoneRef.current = true;
+          unlockScroll();
           veil.style.visibility = 'hidden';
           veil.style.pointerEvents = 'none';
-          setPhase('hero');
-          onIntroCompleteRef.current();
           tailTl = gsap
             .timeline()
             .to(
@@ -390,7 +464,12 @@ export function SignatureStage({
               duration: 0.16,
               ease: 'power2.out',
             });
-          syncScrollPosition();
+          pooniaTl.eventCallback('onComplete', () => {
+            signatureReady = true;
+            unlockScroll();
+            onIntroCompleteRef.current();
+            syncHeaderPosition();
+          });
         },
       });
 
@@ -440,7 +519,7 @@ export function SignatureStage({
         // 2. Brief appreciative hold on pure black canvas
         .call(() => setPhase('holding'))
         .to({}, { duration: 0.48 })
-        // 3. Continuous glide + scale into Hero anchor while revealing site & 3D scene
+        // 3. Glide into the navbar brand slot while revealing the site
         .call(() => setPhase('transitioning'))
         .to(
           proxy,
@@ -450,8 +529,8 @@ export function SignatureStage({
             ease: 'power3.inOut',
             onUpdate: () => {
               const liveIntro = computeIntroRect(window.innerWidth, window.innerHeight);
-              const liveHero = getAnchorRect('signature-hero-anchor', getHeroFallback());
-              applyRectTransform(interpolateRect(liveIntro, liveHero, proxy.t));
+              const liveHeader = getAnchorRect('signature-header-anchor', getHeaderFallback());
+              applyRectTransform(interpolateRect(liveIntro, liveHeader, proxy.t));
             },
           },
           'glide'
@@ -468,7 +547,7 @@ export function SignatureStage({
     }
 
     let rafResize = 0;
-    const onScrollOrResize = () => {
+    const onResize = () => {
       if (!introDoneRef.current) {
         if (phaseRef.current === 'drawing' || phaseRef.current === 'holding') {
           applyRectTransform(computeIntroRect(window.innerWidth, window.innerHeight));
@@ -476,19 +555,19 @@ export function SignatureStage({
         return;
       }
       cancelAnimationFrame(rafResize);
-      rafResize = requestAnimationFrame(syncScrollPosition);
+      rafResize = requestAnimationFrame(syncHeaderPosition);
     };
 
-    window.addEventListener('scroll', onScrollOrResize, { passive: true });
-    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onResize);
 
     return () => {
       tl?.kill();
       tailTl?.kill();
       pooniaTl?.kill();
+      signatureLoopTl?.kill();
+      unlockScroll();
       cancelAnimationFrame(rafResize);
-      window.removeEventListener('scroll', onScrollOrResize);
-      window.removeEventListener('resize', onScrollOrResize);
+      window.removeEventListener('resize', onResize);
     };
   }, [skipIntro, replayTrigger]);
 
@@ -502,7 +581,7 @@ export function SignatureStage({
         className="fixed inset-0 z-50 bg-black"
       />
 
-      {/* ONE persistent SVG signature element shared continuously across Intro -> Hero -> Header */}
+      {/* ONE persistent SVG signature element shared continuously from Intro -> Header */}
       <div
         ref={wrapperRef}
         data-testid="sahil-signature"

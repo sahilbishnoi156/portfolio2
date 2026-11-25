@@ -2,3 +2,124 @@
 * {
   scroll-behavior: smooth;
 }
+
+@media (pointer: fine) {
+  html[data-music-playing="true"],
+  html[data-music-playing="true"] * {
+    cursor: none !important;
+  }
+}
+
+.audio-waveform {
+  position: relative;
+  display: inline-flex;
+  width: 24px;
+  height: 18px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.audio-waveform__bar {
+  display: block;
+  width: 2px;
+  flex: none;
+  border-radius: 9999px;
+  background-color: #777777;
+  transform: scaleY(1);
+  transform-origin: center;
+  transition:
+    background-color 220ms ease,
+    transform 220ms ease;
+}
+
+.audio-waveform__bar:nth-child(1) {
+  height: 38%;
+  --wave-duration: 300ms;
+  --wave-delay: 0ms;
+}
+
+.audio-waveform__bar:nth-child(2) {
+  height: 68%;
+  --wave-duration: 380ms;
+  --wave-delay: 35ms;
+}
+
+.audio-waveform__bar:nth-child(3) {
+  height: 100%;
+  --wave-duration: 320ms;
+  --wave-delay: 75ms;
+}
+
+.audio-waveform__bar:nth-child(4) {
+  height: 74%;
+  --wave-duration: 400ms;
+  --wave-delay: 20ms;
+}
+
+.audio-waveform__bar:nth-child(5) {
+  height: 46%;
+  --wave-duration: 340ms;
+  --wave-delay: 100ms;
+}
+
+.audio-waveform[data-playing="true"] .audio-waveform__bar {
+  background-color: #ffffff;
+  animation: audio-waveform-equalize var(--wave-duration) ease-in-out var(--wave-delay) infinite alternate;
+}
+
+.audio-waveform::after {
+  position: absolute;
+  top: 50%;
+  left: -22%;
+  width: 184%;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #4c4c4c;
+  content: "";
+  opacity: 1;
+  transform: rotate(-45deg);
+  transition: opacity 180ms ease;
+}
+
+.audio-waveform[data-playing="true"]::after {
+  opacity: 0;
+}
+
+.waveform-cursor {
+  opacity: 0;
+  transition: opacity 120ms ease;
+  will-change: transform;
+}
+
+.waveform-cursor[data-playing="false"] {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .waveform-cursor {
+    display: none !important;
+  }
+}
+
+@keyframes audio-waveform-equalize {
+  from {
+    transform: scaleY(0.28);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-waveform__bar {
+    animation: none !important;
+    transition: none;
+  }
+
+  .audio-waveform::after,
+  .waveform-cursor {
+    transition: none;
+  }
+}
