@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sahil — Full-stack Developer",
+  title: "Sahil Poonia — Full-stack Developer",
   description:
-    "Sahil is a full-stack developer based in India, working with JavaScript, TypeScript, React, Next.js, and Node.js.",
+    "Sahil Poonia is a full-stack developer based in India, working with JavaScript, TypeScript, React, Next.js, and Node.js.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

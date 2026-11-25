@@ -8,6 +8,8 @@ import Lenis from "lenis";
 import AppearText from "@/components/originkit/ui/appear-text";
 import DitherReveal from "@/components/originkit/ui/dither-reveal";
 import LineCursor from "./components/LineCursor";
+import SocialLinks from "./components/SocialLinks";
+import FlickerText from "./components/FlickerText";
 import { SignatureStage } from "./components/SignatureStage";
 import { projects, tech } from "./data";
 
@@ -96,7 +98,7 @@ export default function Home() {
         className="fixed inset-x-0 top-0 z-40 grid h-[clamp(4.5rem,9vh,6rem)] grid-cols-[minmax(5rem,1fr)_auto] items-center px-[clamp(1.25rem,4vw,4rem)] mix-blend-difference"
         inert={!introComplete}
       >
-        <div id="signature-header-anchor" className="h-10 w-[clamp(5.5rem,8vw,7rem)] max-[36rem]:w-[clamp(4.5rem,18vw,5.5rem)]" aria-hidden="true" />
+        <div id="signature-header-anchor" className="h-10 w-[clamp(9rem,10vw,11rem)] max-[36rem]:w-[clamp(5.5rem,22vw,6.5rem)]" aria-hidden="true" />
         <nav className="flex justify-self-end gap-[clamp(1.1rem,3vw,3rem)] text-[clamp(.625rem,.8vw,.75rem)] uppercase tracking-[.16em] max-[36rem]:gap-[clamp(.5rem,3vw,1.4rem)]" aria-label="Primary navigation">
           <a className="relative no-underline after:absolute after:inset-x-0 after:-bottom-[.4rem] after:h-px after:origin-right after:scale-x-0 after:bg-white after:content-[''] after:transition-transform after:duration-[350ms] hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100 motion-reduce:after:transition-none" href="#about">About</a>
           <a className="relative no-underline after:absolute after:inset-x-0 after:-bottom-[.4rem] after:h-px after:origin-right after:scale-x-0 after:bg-white after:content-[''] after:transition-transform after:duration-[350ms] hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100 motion-reduce:after:transition-none" href="#projects">Work</a>
@@ -113,26 +115,29 @@ export default function Home() {
             className="pointer-events-none absolute inset-0 opacity-10 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:8vw_8vw] [mask-image:linear-gradient(to_bottom,transparent_4%,#000_30%,transparent_92%)]"
             aria-hidden="true"
           />
+
           <div className="relative z-[2] max-[50rem]:max-w-[45rem]">
+            <div
+              id="signature-hero-anchor"
+              className="mt-[clamp(1rem,2vh,1.5rem)] mb-[clamp(.5rem,1vw,1rem)] block w-[clamp(10rem,24vw,18rem)] [aspect-ratio:2.8]"
+              aria-hidden="true"
+            />
             <p className="mb-[clamp(1.25rem,3vh,2rem)]  text-[clamp(.625rem,.8vw,.75rem)] uppercase leading-relaxed tracking-[.22em] text-[#bbb] max-[36rem]:max-w-96">
-              Full-stack developer · Based in Rajasthan, India
+              Based in Rajasthan, India
             </p>
-            <h1 className="m-0 min-h-[clamp(4.5rem,10vw,8.5rem)]" id="hero-title"><span className="sr-only">Sahil</span><span id="signature-hero-anchor" className="block w-[clamp(13rem,34vw,26rem)] [aspect-ratio:2.8]" aria-hidden="true" /></h1>
+            <h1 className="sr-only" id="hero-title">Sahil Poonia</h1>
             <h2 className="mt-[clamp(1.1rem,3vh,2rem)] max-w-[16ch] text-[clamp(2rem,3.8vw,5.25rem)] leading-[.88] font-[650] tracking-[-.075em] uppercase max-[50rem]:max-w-[12ch] max-[50rem]:text-[clamp(3.4rem,11vw,6rem)] max-[36rem]:max-w-[10ch] max-[36rem]:text-[clamp(1.8rem,10vw,3.2rem)]">
-              I&apos;m a full-stack developer.
+              <FlickerText
+                text="I'm a full-stack developer."
+                reducedMotion={prefersReducedMotion}
+              />
             </h2>
-            <p className="mt-[clamp(1.5rem,4vh,2.5rem)] max-w-[34rem] text-[clamp(.9rem,1.15vw,1.1rem)] leading-[1.7] text-[#aaa] max-[36rem]:max-w-[28rem]">
+            <p className="mt-2 max-w-[34rem] text-[clamp(.9rem,1.15vw,1.1rem)]  text-[#aaa] max-[36rem]:max-w-[28rem]">
               I work with JavaScript and TypeScript, mostly using React, Next.js,
               and Node.js. I&apos;m looking to join a company&apos;s engineering team.
             </p>
-            <div className="mt-[clamp(1.5rem,4vh,2.5rem)] flex flex-wrap gap-[clamp(.75rem,1.6vw,1.5rem)] max-[36rem]:gap-y-[.7rem]">
-              <a className="inline-flex min-h-11 items-center gap-5 border-b border-white/16 py-[.7rem] text-[clamp(.625rem,.8vw,.75rem)] uppercase tracking-[.1em] text-white no-underline transition-[color,border-color] duration-300 hover:border-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[.3rem] motion-reduce:transition-none max-[36rem]:gap-[.6rem] max-[36rem]:text-[.55rem]" href="#projects">
-                See my work <span className="text-base" aria-hidden="true">↓</span>
-              </a>
-              <a className="inline-flex min-h-11 items-center gap-5 border-b border-white/16 py-[.7rem] text-[clamp(.625rem,.8vw,.75rem)] uppercase tracking-[.1em] text-[#aaa] no-underline transition-[color,border-color] duration-300 hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[.3rem] motion-reduce:transition-none max-[36rem]:gap-[.6rem] max-[36rem]:text-[.55rem]" href="#about">
-                About me <span className="text-base" aria-hidden="true">↗</span>
-              </a>
-            </div>
+
+            <SocialLinks />
           </div>
           <div
             className="absolute top-0 right-0 z-[1] isolate h-[100svh] w-[54%] overflow-hidden bg-black max-[50rem]:inset-0 max-[50rem]:h-[100svh] max-[50rem]:w-full"
@@ -141,7 +146,7 @@ export default function Home() {
           >
             <DitherReveal
               image={{
-                src: "/iamge.png",
+                src: "/hero-image.png",
                 alt: "Monochrome detail of two hands reaching toward each other",
               }}
               wave={!prefersReducedMotion}
