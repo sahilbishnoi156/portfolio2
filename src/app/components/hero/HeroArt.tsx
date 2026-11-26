@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import DitherReveal from "@/components/originkit/ui/dither-reveal";
 import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
 import { useHeroReadySignal } from "../home/HomeContext";
@@ -13,12 +14,15 @@ export function HeroArt() {
     <ErrorBoundary
       onError={markHeroReady}
       fallback={
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src="/hero-image.png"
-          alt="Monochrome detail of two hands reaching toward each other"
-          className="block h-full w-full object-cover grayscale contrast-125"
-        />
+        <div className="relative h-full w-full">
+          <Image
+            src="/hero-image.png"
+            alt="Monochrome detail of two hands reaching toward each other"
+            fill
+            sizes="(max-width: 50rem) 100vw, 54vw"
+            className="object-cover grayscale contrast-125"
+          />
+        </div>
       }
     >
       <DitherReveal

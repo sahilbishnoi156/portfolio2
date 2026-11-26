@@ -2,10 +2,10 @@
 
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-const DEFAULT_IMAGE =
-  "https://plus.unsplash.com/premium_photo-1726099913477-291d8ca697f8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YWVzdGhldGljJTIwY29sb3JmdWwlMjBwb3J0cmFpdCUyMGZ1dHVyaXN0aWN8ZW58MHx8MHx8fDA%3D";
+const DEFAULT_IMAGE = "/hero-image.png";
 
 const DITHER_INDEX: Record<string, number> = {
   bayer8: 0,
@@ -252,7 +252,7 @@ export default function DitherReveal(props: DitherRevealProps) {
       scheduleFrame();
     };
 
-    const img = new Image();
+    const img = new window.Image();
     img.crossOrigin = "anonymous";
     img.onload = () => {
       if (disposed) return;
@@ -426,11 +426,13 @@ export default function DitherReveal(props: DitherRevealProps) {
       style={style}
     >
       {webglUnavailable ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           src={imgUrl}
           alt={fallbackAlt}
-          className="block h-full w-full object-cover grayscale contrast-125"
+          fill
+          sizes="(max-width: 50rem) 100vw, 54vw"
+          unoptimized={!imgUrl.startsWith("/")}
+          className="object-cover grayscale contrast-125"
         />
       ) : (
         <canvas
