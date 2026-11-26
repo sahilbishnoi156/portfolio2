@@ -1,4 +1,6 @@
-export const projects = [
+import type { Project } from "@/types/portfolio";
+
+export const PROJECTS: readonly Project[] = [
   {
     number: "01",
     name: "NRI Public School",
@@ -23,18 +25,4 @@ export const projects = [
     type: "Full-stack application",
     year: "2024",
   },
-] as const;
-
-export const tech = [
-  "JavaScript",
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Node.js",
-  "NestJS",
-  "MongoDB",
-  "PostgreSQL",
-  "AWS",
-  "Docker",
-  "Git",
 ] as const;

@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
+import { useMediaQuery, useReducedMotionPreference } from "@/hooks/useMediaQuery";
 import { AudioWaveform, useMusic } from "./MusicExperience";
 
 const STEP_MS = 1000 / 60; // fixed physics step: same feel on any refresh rate
@@ -8,22 +9,6 @@ const MAX_STEPS = 5;
 const NODE_COUNT = 24;
 const INTERACTIVE =
   'a,button,[role="button"],summary,input,select,textarea,label,[data-cursor="hover"]';
-
-function useMediaQuery(query: string) {
-  const subscribe = useCallback(
-    (onChange: () => void) => {
-      const mq = window.matchMedia(query);
-      mq.addEventListener("change", onChange);
-      return () => mq.removeEventListener("change", onChange);
-    },
-    [query],
-  );
-  return useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(query).matches,
-    () => false,
-  );
-}
 
 /**
  * All nodes of all lines live in flat typed arrays (index = line * count + node),
@@ -155,7 +140,7 @@ class Trail {
 
 export default function LineCursor() {
   const finePointer = useMediaQuery("(any-pointer: fine)");
-  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const reducedMotion = useReducedMotionPreference();
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -279,7 +264,7 @@ export default function LineCursor() {
             trail.drawLine(ctx, l, waveform, now, 26 + beat * 24, 0.9);
           }
 
-          let maxWidth = lineWidth;
+          const maxWidth = lineWidth;
           
 
           const pad = maxWidth + 4;

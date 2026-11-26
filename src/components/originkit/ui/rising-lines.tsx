@@ -402,15 +402,25 @@ function __OriginkitBase_RisingLines(props: Props) {
 
         let lastT = performance.now()
         const loop = (t: number) => {
+            rafRef.current = null
+            if (document.hidden) return
             const deltaSec = (t - lastT) / 1000
             lastT = t
             drawFrame(deltaSec)
             rafRef.current = requestAnimationFrame(loop)
         }
+        const onVisibility = () => {
+            if (!document.hidden && rafRef.current == null) {
+                lastT = performance.now()
+                rafRef.current = requestAnimationFrame(loop)
+            }
+        }
+        document.addEventListener("visibilitychange", onVisibility)
         rafRef.current = requestAnimationFrame(loop)
 
         return () => {
             if (rafRef.current != null) cancelAnimationFrame(rafRef.current)
+            document.removeEventListener("visibilitychange", onVisibility)
             ro.disconnect()
         }
     }, [

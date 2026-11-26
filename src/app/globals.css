@@ -1,6 +1,8 @@
 @import "tailwindcss";
+
+/* Let Lenis own smooth scrolling. The browser-native smooth-scroll would double-smooth. */
 * {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 @media (pointer: fine) {
@@ -90,6 +92,9 @@
 .waveform-cursor {
   opacity: 0;
   transition: opacity 120ms ease;
+}
+
+.waveform-cursor[data-playing="true"] {
   will-change: transform;
 }
 

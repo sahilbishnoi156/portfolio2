@@ -1,9 +1,8 @@
-/* eslint-disable */
 // Dither Reveal — Originkit
 
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const DEFAULT_IMAGE =
   "https://plus.unsplash.com/premium_photo-1726099913477-291d8ca697f8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YWVzdGhldGljJTIwY29sb3JmdWwlMjBwb3J0cmFpdCUyMGZ1dHVyaXN0aWN8ZW58MHx8MHx8fDA%3D";
@@ -27,8 +26,10 @@ const DEFAULTS = {
   waveDensity: 25,
 };
 
-interface DitherRevealProps {
-  image?: { src?: string; url?: string; alt?: string } | string;
+type ImageSourceProp = { src?: string; url?: string; alt?: string } | string;
+
+export interface DitherRevealProps {
+  image?: ImageSourceProp;
   fit?: "cover" | "contain";
   focusY?: number;
   ditherStyle?: "bayer8" | "lines" | "noise";
@@ -39,18 +40,24 @@ interface DitherRevealProps {
   waveSpeed?: number;
   waveDensity?: number;
   style?: CSSProperties;
+  onReady?: () => void;
 }
 
-function clamp(n: any, min: number, max: number, fallback: number) {
-  const v = typeof n === "number" ? n : parseFloat(n);
+function clamp(n: unknown, min: number, max: number, fallback: number): number {
+  const v = typeof n === "number" ? n : parseFloat(String(n));
   if (!Number.isFinite(v)) return fallback;
   return Math.min(max, Math.max(min, v));
 }
 
-function imageURL(value: any): string {
+function imageURL(value: ImageSourceProp | undefined): string {
   if (!value) return "";
   if (typeof value === "string") return value;
   return value.src || value.url || "";
+}
+
+function imageAlt(value: ImageSourceProp | undefined): string {
+  if (!value || typeof value === "string") return "";
+  return value.alt || "";
 }
 
 function settings(p: DitherRevealProps) {
@@ -86,6 +93,7 @@ export default function DitherReveal(props: DitherRevealProps) {
     waveSpeed = DEFAULTS.waveSpeed,
     waveDensity = DEFAULTS.waveDensity,
     style,
+    onReady,
   } = props;
 
   const S = settings({
@@ -102,25 +110,52 @@ export default function DitherReveal(props: DitherRevealProps) {
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [webglUnavailable, setWebglUnavailable] = useState(false);
 
   const liveRef = useRef(S);
-  liveRef.current = S;
+  const onReadyRef = useRef(onReady);
+  const wakeRef = useRef<() => void>(() => {});
   const inViewRef = useRef(true);
 
+  useEffect(() => {
+    liveRef.current = S;
+    wakeRef.current();
+  });
+
+  useEffect(() => {
+    onReadyRef.current = onReady;
+  }, [onReady]);
+
   const imgUrl = imageURL(image) || DEFAULT_IMAGE;
+  const fallbackAlt = imageAlt(image);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
+
     const gl = canvas.getContext("webgl", {
       antialias: false,
       premultipliedAlpha: false,
     });
-    if (!gl) return;
+    if (!gl) {
+      setWebglUnavailable(true);
+      onReadyRef.current?.();
+      return;
+    }
+
+    const notifyReady = (() => {
+      let fired = false;
+      return () => {
+        if (fired) return;
+        fired = true;
+        onReadyRef.current?.();
+      };
+    })();
 
     function compile(type: number, source: string) {
-      const sh = gl!.createShader(type)!;
+      const sh = gl!.createShader(type);
+      if (!sh) return null;
       gl!.shaderSource(sh, source);
       gl!.compileShader(sh);
       if (!gl!.getShaderParameter(sh, gl!.COMPILE_STATUS)) {
@@ -131,12 +166,23 @@ export default function DitherReveal(props: DitherRevealProps) {
 
     const vs = compile(gl.VERTEX_SHADER, VERT);
     const fs = compile(gl.FRAGMENT_SHADER, FRAG);
-    const program = gl.createProgram()!;
+    const program = gl.createProgram();
+    if (!vs || !fs || !program) {
+      setWebglUnavailable(true);
+      notifyReady();
+      return;
+    }
+
     gl.attachShader(program, vs);
     gl.attachShader(program, fs);
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       console.warn("DitherReveal link:", gl.getProgramInfoLog(program));
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      gl.deleteProgram(program);
+      setWebglUnavailable(true);
+      notifyReady();
       return;
     }
     gl.useProgram(program);
@@ -191,12 +237,28 @@ export default function DitherReveal(props: DitherRevealProps) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 
+    let disposed = false;
     let imgAspect = 1.5;
+    let dirty = true;
+    let raf = 0;
+
+    const scheduleFrame = () => {
+      if (disposed || raf !== 0) return;
+      if (!inViewRef.current || document.hidden) return;
+      raf = requestAnimationFrame(render);
+    };
+    wakeRef.current = () => {
+      dirty = true;
+      scheduleFrame();
+    };
+
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = () => {
-      if (img.naturalHeight > 0)
+      if (disposed) return;
+      if (img.naturalHeight > 0) {
         imgAspect = img.naturalWidth / img.naturalHeight;
+      }
       gl.bindTexture(gl.TEXTURE_2D, texture);
       try {
         gl.texImage2D(
@@ -211,51 +273,94 @@ export default function DitherReveal(props: DitherRevealProps) {
         // A host without CORS headers taints the upload — keep the
         // placeholder rather than tearing the effect down.
       }
+      dirty = true;
+      scheduleFrame();
+      // Draw synchronously once so the texture is visible before notifyReady fires
+      drawNow();
+      notifyReady();
     };
-    img.onerror = () =>
+    img.onerror = () => {
       console.warn("DitherReveal: image failed to load:", imgUrl);
+      notifyReady();
+    };
     img.src = imgUrl;
 
     const mouse = { x: 0.5, y: 0.5, active: 0, target: 0, entered: false };
 
     function onMove(e: PointerEvent) {
       const r = container!.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) return;
       mouse.x = (e.clientX - r.left) / r.width;
       mouse.y = 1 - (e.clientY - r.top) / r.height;
       mouse.entered = true;
       mouse.target = 1;
+      dirty = true;
+      scheduleFrame();
     }
-    const onEnter = () => (mouse.target = 1);
-    const onLeave = () => (mouse.target = 0);
-    container.addEventListener("pointermove", onMove);
+    const onEnter = () => {
+      mouse.target = 1;
+      dirty = true;
+      scheduleFrame();
+    };
+    const onLeave = () => {
+      mouse.target = 0;
+      dirty = true;
+      scheduleFrame();
+    };
+    container.addEventListener("pointermove", onMove, { passive: true });
     container.addEventListener("pointerenter", onEnter);
     container.addEventListener("pointerleave", onLeave);
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      cancelAnimationFrame(raf);
+      raf = 0;
+      setWebglUnavailable(true);
+      notifyReady();
+    };
+    canvas.addEventListener("webglcontextlost", onContextLost);
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 3);
       canvas!.width = Math.max(1, Math.floor(container!.clientWidth * dpr));
       canvas!.height = Math.max(1, Math.floor(container!.clientHeight * dpr));
       gl!.viewport(0, 0, canvas!.width, canvas!.height);
+      dirty = true;
+      scheduleFrame();
     }
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(container);
 
     const io = new IntersectionObserver(
-      ([entry]) => (inViewRef.current = entry.isIntersecting),
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          dirty = true;
+          scheduleFrame();
+        }
+      },
       { threshold: 0.01 },
     );
     io.observe(container);
 
-    const start = performance.now();
-    let raf = 0;
-    function render() {
-      raf = requestAnimationFrame(render);
-      const L = liveRef.current;
-      if (!inViewRef.current) return;
+    const onVisibility = () => {
+      if (!document.hidden && inViewRef.current) {
+        dirty = true;
+        scheduleFrame();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
 
+    const start = performance.now();
+
+    function drawNow() {
+      const L = liveRef.current;
       const now = performance.now();
       mouse.active += (mouse.target - mouse.active) * 0.08;
+      if (Math.abs(mouse.target - mouse.active) < 0.001) {
+        mouse.active = mouse.target;
+      }
 
       gl!.uniform1f(uTime, (now - start) / 1000);
       gl!.uniform2f(uMouse, mouse.x, mouse.y);
@@ -278,13 +383,31 @@ export default function DitherReveal(props: DitherRevealProps) {
       gl!.uniform1f(uFit, L.fit);
       gl!.uniform1f(uFocusY, L.focusY);
       gl!.drawArrays(gl!.TRIANGLES, 0, 3);
+      dirty = false;
     }
-    render();
+
+    function render() {
+      raf = 0;
+      if (disposed || !inViewRef.current || document.hidden) return;
+
+      drawNow();
+
+      const L = liveRef.current;
+      const pointerAnimating = Math.abs(mouse.target - mouse.active) > 0.001;
+      if (L.waveSpeed > 0 || pointerAnimating || dirty) {
+        raf = requestAnimationFrame(render);
+      }
+    }
+    scheduleFrame();
 
     return () => {
-      cancelAnimationFrame(raf);
+      disposed = true;
+      wakeRef.current = () => {};
+      if (raf) cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      canvas.removeEventListener("webglcontextlost", onContextLost);
       img.onload = null;
       img.onerror = null;
       container.removeEventListener("pointermove", onMove);
@@ -302,10 +425,20 @@ export default function DitherReveal(props: DitherRevealProps) {
       className="relative h-full w-full overflow-hidden"
       style={style}
     >
-      <canvas
-        ref={canvasRef}
-        className="block h-full w-full"
-      />
+      {webglUnavailable ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={imgUrl}
+          alt={fallbackAlt}
+          className="block h-full w-full object-cover grayscale contrast-125"
+        />
+      ) : (
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="block h-full w-full"
+        />
+      )}
     </div>
   );
 }

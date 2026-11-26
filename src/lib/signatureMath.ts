@@ -35,7 +35,7 @@ export function lerp(a: number, b: number, t: number): number {
  */
 export function computeIntroRect(
   viewportWidth: number,
-  viewportHeight: number
+  viewportHeight: number,
 ): AnchorRect {
   const safeW = Math.max(1, viewportWidth);
   const safeH = Math.max(1, viewportHeight);
@@ -58,12 +58,12 @@ export function computeIntroRect(
 }
 
 /**
- * Linearly (or with an easing curve) interpolates between two anchor rectangles.
+ * Linearly interpolates between two anchor rectangles.
  */
 export function interpolateRect(
   from: AnchorRect,
   to: AnchorRect,
-  t: number
+  t: number,
 ): AnchorRect {
   const clamped = clamp01(t);
   return {
@@ -80,7 +80,7 @@ export function interpolateRect(
  */
 export function computeSignatureTransform(
   baseWidth: number,
-  targetRect: AnchorRect
+  targetRect: AnchorRect,
 ): TransformValues {
   const safeBase = Math.max(1, baseWidth);
   const scale = targetRect.width / safeBase;
@@ -97,7 +97,7 @@ export function computeSignatureTransform(
 export function computeScrollProgress(
   scrollY: number,
   startY: number,
-  endY: number
+  endY: number,
 ): number {
   const span = endY - startY;
   if (span <= 0) return scrollY >= startY ? 1 : 0;

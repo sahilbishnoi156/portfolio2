@@ -12,6 +12,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
 
 const SRC = "/song.mp3";
 // Shown in OS media controls. Edit freely.
@@ -70,7 +71,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [graphReady, setGraphReady] = useState(false);
-  const [reduced, setReduced] = useState(false);
+  const reduced = useReducedMotionPreference();
   const reactive = graphReady && !reduced;
 
   const subscribeLevels = useCallback((listener: () => void) => {
@@ -209,15 +210,6 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       audio.preload = "auto";
       audio.load();
     }
-  }, []);
-
-  // Reduced-motion preference (turns the analyser and bar animation off)
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
   }, []);
 
   // Analyser loop: runs only while music is playing and reactive
