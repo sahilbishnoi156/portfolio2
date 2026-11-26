@@ -97,7 +97,7 @@ export default function OutsideWork({ reduced }: { reduced?: boolean }) {
   return (
     <section
       aria-labelledby="outside-work-heading"
-      className="min-h-[100svh] overflow-x-clip bg-black px-[clamp(1.25rem,4vw,4rem)] py-[clamp(6rem,13vw,11rem)] max-[36rem]:py-[5.5rem]"
+      className="min-h-auto overflow-x-clip bg-black px-[clamp(1.25rem,4vw,4rem)] py-[clamp(6rem,13vw,11rem)] max-[36rem]:py-[5.5rem]"
     >
       <div
         className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 text-[.65rem] uppercase tracking-[.16em]"

@@ -18,13 +18,18 @@ export function ProjectsSection() {
         data-project-track
       >
         {/* Overview panel */}
-        <article className="relative h-full flex-[0_0_100vw] border-r border-white/16 px-[clamp(1.25rem,4vw,4rem)] pt-[clamp(6rem,11vh,8rem)] pb-[clamp(2rem,5vh,4rem)] max-[50rem]:h-auto max-[50rem]:min-h-[70svh] max-[50rem]:w-full max-[50rem]:min-w-0 max-[50rem]:flex-[0_1_auto] max-[50rem]:px-[clamp(1.25rem,4vw,4rem)] max-[50rem]:pt-28 max-[50rem]:pb-8">
+        <article className="relative h-full flex-[0_0_100vw] border-r border-white/16 px-[clamp(1.25rem,4vw,4rem)] pt-[clamp(6rem,11vh,8rem)] 
+        pb-[clamp(2rem,5vh,4rem)] max-[50rem]:h-auto max-[50rem]:min-h-[32svh] max-[50rem]:w-full max-[50rem]:min-w-0 
+        max-[50rem]:flex-[0_1_auto] max-[50rem]:px-[clamp(1.25rem,4vw,4rem)] max-[50rem]:pt-[clamp(5rem,10vh,6.5rem)] 
+        max-[50rem]:pb-6">
           <div className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 text-[.65rem] uppercase tracking-[.16em]">
             <span>02</span>
             <span>Projects</span>
           </div>
           <h2
-            className="mt-6 text-[clamp(5rem,12vw,11rem)] leading-[.78] tracking-[-.02em] uppercase max-[50rem]:mt-[15vh] max-[50rem]:text-[clamp(5rem,15vw,9rem)] max-[36rem]:text-[clamp(3.1rem,12vw,5rem)]"
+            className="mt-[7rem] text-[clamp(5rem,12vw,11rem)] leading-[.78] tracking-[-.02em] uppercase 
+            max-[50rem]:mt-[clamp(2.5rem,7vh,4.5rem)] max-[50rem]:text-[clamp(5rem,15vw,9rem)] 
+            max-[36rem]:text-[clamp(3.1rem,12vw,5rem)]"
             data-reveal
           >
             <span className="sr-only">A few projects.</span>
@@ -51,7 +56,13 @@ export function ProjectsSection() {
         {PROJECTS.map((project) => (
           <article
             key={project.name}
-            className="group relative grid h-full flex-[0_0_100vw] grid-rows-[2.75rem_1fr_5.6rem] gap-[1.1rem] border-r border-white/16 px-[clamp(1.25rem,4vw,4rem)] pt-[clamp(6rem,11vh,8rem)] pb-[clamp(2rem,5vh,4rem)] max-[50rem]:h-auto max-[50rem]:min-h-[78svh] max-[50rem]:w-full max-[50rem]:min-w-0 max-[50rem]:flex-[0_1_auto] max-[50rem]:grid-rows-[2.75rem_minmax(18rem,1fr)_5.5rem] max-[50rem]:px-[clamp(1.25rem,4vw,4rem)] max-[50rem]:pt-28 max-[50rem]:pb-8 max-[36rem]:min-h-[72svh] max-[36rem]:grid-rows-[2.5rem_minmax(15rem,1fr)_5.5rem]"
+            className="group relative grid h-full flex-[0_0_100vw] grid-rows-[2.75rem_1fr_5.6rem] 
+            gap-[1.1rem] border-r border-white/16 px-[clamp(1.25rem,4vw,4rem)] pt-[clamp(6rem,11vh,8rem)] 
+            pb-[clamp(2rem,5vh,4rem)] max-[50rem]:h-auto max-[50rem]:min-h-[68svh] max-[50rem]:w-full 
+            max-[50rem]:min-w-0 max-[50rem]:flex-[0_1_auto] max-[50rem]:grid-rows-[2.75rem_minmax(14rem,1fr)_auto] 
+            max-[50rem]:gap-[.9rem] max-[50rem]:px-[clamp(1.25rem,4vw,4rem)] max-[50rem]:pt-[clamp(5rem,10vh,6rem)] 
+            max-[50rem]:pb-6 max-[36rem]:min-h-[62svh] max-[36rem]:grid-rows-[2.5rem_minmax(12rem,1fr)_auto] 
+            max-[36rem]:gap-3 max-[36rem]:pt-[clamp(4rem,9vh,5rem)] max-[36rem]:pb-5"
           >
             <div className="flex items-center justify-between border-t border-white/16 text-[.625rem] uppercase tracking-[.14em]">
               <span>{project.number}</span>
