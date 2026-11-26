@@ -84,13 +84,13 @@ export function NewsletterSignup() {
           </button>
         </div>
 
-        <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-[1.6] text-[#aaa] sm:gap-3">
+        <label className="flex cursor-pointer items-center gap-2.5 text-xs leading-[1.6] text-[#aaa] sm:gap-3">
           <input
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
             required
-            className="mt-1 size-4 shrink-0 accent-white"
+            className="size-4 shrink-0 accent-white"
           />
           <span>
             I explicitly consent to receive technical dispatches at this email

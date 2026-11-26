@@ -1,5 +1,12 @@
 import Image from "next/image";
 import { PROJECTS } from "@/data/projects";
+import type { CSSProperties } from "react";
+
+const projectTrackStyle: CSSProperties & {
+  "--project-track-width": string;
+} = {
+  "--project-track-width": `${(PROJECTS.length + 1) * 100}vw`,
+};
 
 /**
  * Server Component rendering the Projects section and project cards directly in SSR HTML.
@@ -14,7 +21,8 @@ export function ProjectsSection() {
       data-project-section
     >
       <div
-        className="flex h-full w-[500vw] max-[50rem]:grid max-[50rem]:h-auto max-[50rem]:w-full max-[50rem]:grid-cols-1"
+        className="flex h-full w-[var(--project-track-width)] max-[50rem]:grid max-[50rem]:h-auto max-[50rem]:w-full max-[50rem]:grid-cols-1"
+        style={projectTrackStyle}
         data-project-track
       >
         {/* Overview panel */}
@@ -56,17 +64,17 @@ export function ProjectsSection() {
         {PROJECTS.map((project) => (
           <article
             key={project.name}
-            className="group relative grid h-full flex-[0_0_100vw] grid-rows-[2.75rem_1fr_5.6rem] 
-            gap-[1.1rem] border-r border-white/16 px-[clamp(1.25rem,4vw,4rem)] pt-[clamp(6rem,11vh,8rem)] 
-            pb-[clamp(2rem,5vh,4rem)] max-[50rem]:h-auto max-[50rem]:min-h-[68svh] max-[50rem]:w-full 
-            max-[50rem]:min-w-0 max-[50rem]:flex-[0_1_auto] max-[50rem]:grid-rows-[2.75rem_minmax(14rem,1fr)_auto] 
-            max-[50rem]:gap-[.9rem] max-[50rem]:px-[clamp(1.25rem,4vw,4rem)] max-[50rem]:pt-[clamp(5rem,10vh,6rem)] 
-            max-[50rem]:pb-6 max-[36rem]:min-h-[62svh] max-[36rem]:grid-rows-[2.5rem_minmax(12rem,1fr)_auto] 
+            className="group relative grid h-full flex-[0_0_100vw] grid-rows-[2.75rem_minmax(11rem,1fr)_auto]
+            gap-[1.1rem] border-r border-white/16 px-[clamp(1.25rem,4vw,4rem)] pt-[clamp(6rem,11vh,8rem)]
+            pb-[clamp(2rem,5vh,4rem)] max-[50rem]:h-auto max-[50rem]:min-h-[68svh] max-[50rem]:w-full
+            max-[50rem]:min-w-0 max-[50rem]:flex-[0_1_auto] max-[50rem]:grid-rows-[2.75rem_minmax(14rem,1fr)_auto]
+            max-[50rem]:gap-[.9rem] max-[50rem]:px-[clamp(1.25rem,4vw,4rem)] max-[50rem]:pt-[clamp(5rem,10vh,6rem)]
+            max-[50rem]:pb-6 max-[36rem]:min-h-[62svh] max-[36rem]:grid-rows-[2.5rem_minmax(12rem,1fr)_auto]
             max-[36rem]:gap-3 max-[36rem]:pt-[clamp(4rem,9vh,5rem)] max-[36rem]:pb-5"
           >
             <div className="flex items-center justify-between border-t border-white/16 text-[.625rem] uppercase tracking-[.14em]">
               <span>{project.number}</span>
-              <span>{project.year}</span>
+              {project.year && <span>{project.year}</span>}
             </div>
 
             <div
@@ -109,13 +117,55 @@ export function ProjectsSection() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-white/16 text-[.625rem] uppercase tracking-[.14em] max-[50rem]:flex-col max-[50rem]:items-start max-[50rem]:justify-center max-[50rem]:gap-[.4rem]">
-              <h3 className="m-0 text-[clamp(1.8rem,3vw,3rem)] tracking-[-.04em] max-[50rem]:text-[clamp(1.6rem,6vw,2.5rem)]">
-                {project.name}
-              </h3>
-              <p className="text-[#aaa] max-[36rem]:m-0 max-[36rem]:text-[.58rem]">
-                {project.type}
-              </p>
+            <div className="flex flex-col gap-3 border-t border-white/16 pt-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 max-[50rem]:flex-col max-[50rem]:items-start">
+                <h3 className="m-0 text-[clamp(1.8rem,3vw,3rem)] tracking-[-.04em] max-[50rem]:text-[clamp(1.6rem,6vw,2.5rem)]">
+                  {project.name}
+                </h3>
+                <p className="m-0 text-[.58rem] uppercase tracking-[.14em] text-[#aaa]">
+                  {project.type}
+                </p>
+              </div>
+
+              <ul
+                aria-label={`${project.name} technologies`}
+                className="m-0 flex list-none flex-wrap gap-1.5 p-0"
+              >
+                {project.technologies.map((technology) => (
+                  <li
+                    key={technology}
+                    className="border border-white/16 px-2 py-1 text-[.52rem] uppercase tracking-[.12em] text-[#aaa]"
+                  >
+                    {technology}
+                  </li>
+                ))}
+              </ul>
+
+              <ul className="m-0 list-disc space-y-1 pl-4 text-[clamp(.78rem,.9vw,.9rem)] leading-[1.4] text-[#aaa]">
+                {project.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+
+              <ul
+                aria-label={`${project.name} project links`}
+                className="m-0 flex list-none flex-wrap gap-2 p-0"
+              >
+                {project.links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.name} ${link.label} (opens in a new tab)`}
+                      className="inline-flex min-h-9 items-center gap-2 border border-white/24 px-3 text-[.58rem] uppercase tracking-[.14em] text-white no-underline transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 motion-reduce:transition-none"
+                    >
+                      {link.label}
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </article>
         ))}

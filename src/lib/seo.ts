@@ -89,8 +89,9 @@ export function buildPortfolioJsonLd() {
         hasPart: PROJECTS.map((project) => ({
           "@type": "CreativeWork",
           name: project.name,
-          description: `${project.type} (${project.year})`,
-          dateCreated: project.year,
+          description: project.highlights.join(" "),
+          keywords: project.technologies,
+          ...(project.year ? { dateCreated: project.year } : {}),
           author: { "@id": personId },
         })),
       },

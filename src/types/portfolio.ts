@@ -15,7 +15,13 @@ export interface Project {
   readonly number: string;
   readonly name: string;
   readonly type: string;
-  readonly year: string;
+  readonly year?: string;
+  readonly technologies: readonly string[];
+  readonly highlights: readonly string[];
+  readonly links: readonly {
+    readonly label: "GitHub" | "Live";
+    readonly href: string;
+  }[];
 }
 
 export interface Education {

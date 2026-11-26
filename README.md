@@ -13,7 +13,7 @@ I am Sahil Poonia, a full-stack developer from India pursuing a **B.E. in Comput
 - **Recent Experience:**
   - **Amazon** — *Software Development Engineer Intern* (Jan 2026 – Jun 2026, Bengaluru, India): Designed LLDs and BRDs for Media Detail Pages across Android Auto (Kotlin) and Apple CarPlay (Swift); reduced playback latency by 25% through local database caching optimization, multithreaded playback analysis, and GraphQL payload tuning; increased automated integration test coverage by 10% and authored automotive platform architecture documentation.
   - **Wissen Technology** — *Trainee Analyst Intern* (Oct 2025 – Dec 2025, Bengaluru, India): Built an internal recruitment platform using Spring Boot and React; owned the client request management module with 10+ REST APIs and 4+ React screens.
-- **Selected Projects:** `NRI Public School` (2026), `Enablerz` (2025), `Pravli` (2025), and `Drona` (2024).
+- **Selected Projects:** `CSTR` (offline-first Linux command manager), `NRI Public School` (school management platform), and `Socialise` (social media platform).
 - **Outside Engineering:** Guitar, skateboarding, electronics, running, and research.
 
 ---

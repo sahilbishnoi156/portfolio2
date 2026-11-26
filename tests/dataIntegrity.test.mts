@@ -36,7 +36,13 @@ describe("portfolio centralized data integrity", () => {
     for (const project of PROJECTS) {
       assert.ok(project.name.trim().length > 0);
       assert.ok(project.type.trim().length > 0);
-      assert.match(project.year, /^\d{4}$/);
+      if (project.year) assert.match(project.year, /^\d{4}$/);
+      assert.ok(project.technologies.length > 0);
+      assert.ok(project.highlights.length > 0);
+      assert.ok(project.links.length > 0);
+      for (const link of project.links) {
+        assert.match(link.href, /^https:\/\//);
+      }
       assert.equal(numbers.has(project.number), false);
       numbers.add(project.number);
     }
