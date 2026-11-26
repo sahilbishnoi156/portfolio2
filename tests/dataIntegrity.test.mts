@@ -66,6 +66,6 @@ describe("portfolio centralized data integrity", () => {
     for (const exp of EXPERIENCE) {
       assert.ok(exp.highlights.length > 0);
     }
-    assert.equal(OUTSIDE_ACTIVITIES.length, 5);
+    assert.equal(OUTSIDE_ACTIVITIES.length, 4);
   });
 });

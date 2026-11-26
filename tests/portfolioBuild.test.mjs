@@ -97,7 +97,7 @@ describe("production build SEO, accessibility & SSR verification", () => {
 
     // Verify DPDP Privacy page
     const privacyHtml = readFileSync(join(nextServerApp, "privacy.html"), "utf8");
-    assert.ok(privacyHtml.includes("contact@sahil.dev"));
+    assert.ok(privacyHtml.includes("sahilpooniacorp@gmail.com"));
     assert.ok(privacyHtml.includes("ip_hash"));
 
     // Verify robots.txt disallows /api/ and links sitemap

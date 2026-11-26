@@ -120,10 +120,10 @@ export default function PrivacyPage() {
               <li>
                 <strong>Direct deletion:</strong> Email{" "}
                 <a
-                  href="mailto:contact@sahil.dev?subject=DPDP%20Data%20Erasure%20Request"
+                  href="mailto:sahilpooniacorp@gmail.com?subject=DPDP%20Data%20Erasure%20Request"
                   className="border-b border-white/40 text-white no-underline hover:border-white"
                 >
-                  contact@sahil.dev
+                  sahilpooniacorp@gmail.com
                 </a>{" "}
                 to request complete erasure or correction of your record.
               </li>
@@ -140,7 +140,7 @@ export default function PrivacyPage() {
             <p className="mt-3">
               Data Fiduciary:{" "}
               <strong className="text-white">
-                Sahil (contact@sahil.dev)
+                Sahil (sahilpooniacorp@gmail.com)
               </strong>
               .
             </p>
