@@ -17,6 +17,14 @@ export function GiscusComments({ slug }: { slug: string }) {
     const container = containerRef.current;
     if (!configured || !container) return;
 
+    const canLoadCustomTheme =
+      window.location.protocol === "https:" ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    const theme = canLoadCustomTheme
+      ? `${window.location.origin}/giscus-theme.css`
+      : "transparent_dark";
+
     container.innerHTML = "";
     const script = document.createElement("script");
     script.src = "https://giscus.app/client.js";
@@ -29,10 +37,10 @@ export function GiscusComments({ slug }: { slug: string }) {
     script.setAttribute("data-mapping", "specific");
     script.setAttribute("data-term", slug);
     script.setAttribute("data-strict", "1");
-    script.setAttribute("data-reactions-enabled", "0");
+    script.setAttribute("data-reactions-enabled", "1");
     script.setAttribute("data-emit-metadata", "0");
     script.setAttribute("data-input-position", "top");
-    script.setAttribute("data-theme", "dark_high_contrast");
+    script.setAttribute("data-theme", theme);
     script.setAttribute("data-lang", "en");
     container.appendChild(script);
 
@@ -44,33 +52,25 @@ export function GiscusComments({ slug }: { slug: string }) {
   return (
     <section
       aria-labelledby="comments-heading"
-      className="mt-12 border-t border-white/16 pt-10"
+      className="mt-8 border-t border-white/16 pt-6 sm:mt-12 sm:pt-10"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2
           id="comments-heading"
           className="m-0 text-sm font-semibold uppercase tracking-[.16em] text-white"
         >
-          Discussion
+          Reactions &amp; Discussion
         </h2>
-        <p className="m-0 text-[.65rem] uppercase tracking-[.14em] text-[#8a8a8a]">
-          GitHub Discussions OAuth · Sanitized, rate-limited &amp; zero-spam
-        </p>
       </div>
 
       <div
         ref={containerRef}
         data-giscus-ready="true"
-        className="mt-6 border border-white/16 bg-[#080808] p-6"
+        className="mt-4 min-w-0 sm:mt-5"
       >
         {!configured && (
           <p className="m-0 text-sm leading-[1.6] text-[#aaa]">
-            GitHub Discussions comment thread is ready for OAuth integration
-            (sanitized, rate-limited, and zero-spam). Set{" "}
-            <code className="border border-white/16 bg-[#141414] px-1.5 py-0.5 font-mono text-xs text-white">
-              NEXT_PUBLIC_GISCUS_*
-            </code>{" "}
-            environment variables to connect a repository discussion category.
+            Comments are not enabled right now.
           </p>
         )}
       </div>

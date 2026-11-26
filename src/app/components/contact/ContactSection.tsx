@@ -3,10 +3,11 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { CONTACT_EMAIL, RESUME_URL, SOCIAL_LINKS } from "@/data/site";
+import { CONTACT_EMAIL } from "@/data/site";
 import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
 import { useScrollToTop } from "../home/HomeContext";
 import { ErrorBoundary } from "../ui/ErrorBoundary";
+import Footer from "../layout/Footer";
 
 // Lazy-load the bottom-of-page particle canvas only when Contact approaches viewport
 const RisingLines = dynamic(
@@ -159,41 +160,8 @@ export default function ContactSection({
           </div>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/16 pt-[1.1rem] text-[.58rem] uppercase tracking-[.12em] text-[#999] max-[36rem]:text-[.5rem]">
-          <div className="flex flex-wrap items-center gap-[clamp(.8rem,2.5vw,2rem)]">
-            <a
-              className={`inline-flex min-h-6 items-center py-1.5 -my-1.5 no-underline transition-colors hover:text-white ${focusRing}`}
-              href={RESUME_URL}
-              aria-label="Download resume"
-            >
-              Resume
-            </a>
-            {SOCIAL_LINKS.map((l) => (
-              <a
-                key={l.label}
-                className={`inline-flex min-h-6 items-center py-1.5 -my-1.5 no-underline transition-colors hover:text-white ${focusRing}`}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {l.label}
-              </a>
-            ))}
-            <Link
-              className={`inline-flex min-h-6 items-center py-1.5 -my-1.5 no-underline transition-colors hover:text-white ${focusRing}`}
-              href="/privacy"
-            >
-              Privacy
-            </Link>
-          </div>
-          <button
-            type="button"
-            onClick={handleBackToTop}
-            className={`inline-flex min-h-6 cursor-pointer items-center border-0 bg-transparent px-0 py-1.5 -my-1.5 text-inherit uppercase tracking-[.12em] transition-colors hover:text-white ${focusRing}`}
-          >
-            Back to top ↑
-          </button>
-        </footer>
+        <Footer handleBackToTop={handleBackToTop} />
+        
       </div>
     </section>
   );

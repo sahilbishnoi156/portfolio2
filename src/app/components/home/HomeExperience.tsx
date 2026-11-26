@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -15,6 +16,8 @@ import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
 import { SignatureStage } from "../SignatureStage";
 import SiteHeader from "../SiteHeader";
 import { HeroReadinessContext, ScrollToTopContext } from "./HomeContext";
+
+const LineCursor = dynamic(() => import("../LineCursor"), { ssr: false });
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -161,6 +164,7 @@ export function HomeExperience({ children }: { children: ReactNode }) {
         <main id="main-content" inert={lockBackground}>
           {children}
         </main>
+        <LineCursor />
       </ScrollToTopContext.Provider>
     </HeroReadinessContext.Provider>
   );

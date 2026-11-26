@@ -27,8 +27,8 @@ export default function ArticlesPage() {
 
   return (
     <SubpageShell>
-      <div className="mx-auto w-full max-w-5xl">
-        <div className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr_auto] items-center border-b border-white/16 pb-6 text-[.65rem] uppercase tracking-[.16em]">
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="grid grid-cols-[clamp(2.5rem,6vw,5rem)_1fr_auto] items-center border-b border-white/16 pb-4 text-[.62rem] uppercase tracking-[.16em] sm:pb-6 sm:text-[.65rem]">
           <span>01</span>
           <span>Articles</span>
           <Link
@@ -39,11 +39,11 @@ export default function ArticlesPage() {
           </Link>
         </div>
 
-        <header className="mt-[clamp(2.5rem,6vw,4.5rem)] max-w-3xl">
-          <h1 className="m-0 text-[clamp(2.5rem,6vw,5.5rem)] leading-[.92] font-[650] tracking-[-.05em] uppercase">
+        <header className="mt-6 max-w-3xl sm:mt-[clamp(2.5rem,6vw,4.5rem)]">
+          <h1 className="m-0 text-[clamp(2rem,7.5vw,5.5rem)] leading-[.92] font-[650] tracking-[-.05em] uppercase">
             Engineering notes.
           </h1>
-          <p className="mt-5 text-[clamp(.95rem,1.2vw,1.1rem)] leading-[1.6] text-[#aaa]">
+          <p className="mt-3 text-[clamp(.92rem,1.2vw,1.1rem)] leading-[1.6] text-[#aaa] sm:mt-5">
             Deep dives into distributed systems, frontend physics, and
             production trade-offs.
           </p>

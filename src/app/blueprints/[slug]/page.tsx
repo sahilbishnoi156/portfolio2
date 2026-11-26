@@ -78,59 +78,59 @@ export default async function BlueprintPage({
 
   return (
     <SubpageShell>
-      <article className="mx-auto w-full max-w-3xl">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/16 pb-6 text-[.65rem] uppercase tracking-[.16em]">
+      <article className="mx-auto w-full max-w-7xl min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/16 pb-4 text-[.62rem] uppercase tracking-[.16em] sm:gap-4 sm:pb-6 sm:text-[.65rem]">
           <Link
             href="/blueprints"
             className="text-[#aaa] no-underline hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
           >
             ← All blueprints
           </Link>
-          <div className="flex items-center gap-4 text-[#8a8a8a]">
+          <div className="flex items-center gap-3 text-[#8a8a8a] sm:gap-4">
             <span>Difficulty: {bp.difficulty}</span>
             <time dateTime={bp.date}>{bp.date}</time>
           </div>
         </div>
 
-        <header className="mt-10">
-          <div className="flex flex-wrap items-center gap-3 text-[.62rem] uppercase tracking-[.16em]">
-            <span className="border border-white/30 bg-white/[.05] px-2.5 py-1 font-mono text-white">
+        <header className="mt-6 sm:mt-10">
+          <div className="flex flex-wrap items-center gap-2 text-[.6rem] uppercase tracking-[.14em] sm:gap-3 sm:text-[.62rem] sm:tracking-[.16em]">
+            <span className="border border-white/30 bg-white/[.05] px-2 py-0.5 font-mono text-white sm:px-2.5 sm:py-1">
               {STATUS_BADGE[bp.status]}
             </span>
             {bp.tech.map((item) => (
               <span
                 key={item}
-                className="border border-white/16 px-2.5 py-1 text-[#aaa]"
+                className="border border-white/16 px-2 py-0.5 text-[#aaa] sm:px-2.5 sm:py-1"
               >
                 {item}
               </span>
             ))}
           </div>
 
-          <h1 className="mt-6 text-[clamp(2.1rem,4.8vw,3.6rem)] leading-[1.02] font-[650] tracking-[-.04em] text-white">
+          <h1 className="mt-4 break-words text-[clamp(1.75rem,5.5vw,3.6rem)] leading-[1.04] font-[650] tracking-[-.04em] text-white sm:mt-6">
             {bp.title}
           </h1>
 
-          <p className="mt-5 text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.55] text-[#aaa]">
+          <p className="mt-3 text-[clamp(.95rem,1.3vw,1.2rem)] leading-[1.55] text-[#aaa] sm:mt-5">
             {bp.summary}
           </p>
         </header>
 
-        <div className="mt-10 border-t border-white/16 pt-8">
+        <div className="mt-6 border-t border-white/16 pt-5 sm:mt-10 sm:pt-8">
           <MdxContent source={bp.content} />
         </div>
 
         {/* Collaboration CTA */}
         <section
           aria-labelledby="collab-cta-heading"
-          className="mt-14 border border-white/30 bg-[#0b0b0b] p-6 md:p-8"
+          className="mt-10 border border-white/30 bg-[#0b0b0b] p-4 sm:mt-14 sm:p-6 md:p-8"
         >
           <p className="m-0 text-[.62rem] uppercase tracking-[.16em] text-[#8a8a8a]">
             Open Collaboration
           </p>
           <h2
             id="collab-cta-heading"
-            className="mt-3 text-[clamp(1.35rem,2.4vw,2rem)] font-semibold tracking-[-.03em] text-white"
+            className="mt-2.5 text-[clamp(1.25rem,2.4vw,2rem)] font-semibold tracking-[-.03em] text-white sm:mt-3"
           >
             Want to collaborate or build this spec? Let&apos;s talk
           </h2>
@@ -138,10 +138,10 @@ export default async function BlueprintPage({
             Have a better approach for the stuck points or want to co-build a
             prototype? Reach out directly with notes or questions.
           </p>
-          <div className="mt-6">
+          <div className="mt-5 sm:mt-6">
             <a
               href={mailtoHref}
-              className="inline-flex min-h-11 items-center gap-2 border border-white bg-white px-6 text-[.64rem] font-semibold uppercase tracking-[.16em] text-black no-underline transition-colors hover:bg-transparent hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 border border-white bg-white px-6 text-[.64rem] font-semibold uppercase tracking-[.16em] text-black no-underline transition-colors hover:bg-transparent hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 sm:w-auto"
             >
               <span>Start collaboration thread</span>
               <span aria-hidden="true">↗</span>

@@ -41,7 +41,7 @@ export function NewsletterSignup() {
   return (
     <section
       aria-labelledby="newsletter-heading"
-      className="mt-16 border border-white/16 bg-[#080808] p-6 md:p-8"
+      className="mt-10 border border-white/16 bg-[#080808] p-4 sm:mt-16 sm:p-6 md:p-8"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="m-0 text-[.62rem] uppercase tracking-[.16em] text-[#8a8a8a]">
@@ -57,13 +57,13 @@ export function NewsletterSignup() {
 
       <h2
         id="newsletter-heading"
-        className="mt-3 text-[clamp(1.25rem,2.2vw,1.75rem)] font-semibold tracking-[-.03em] text-white"
+        className="mt-2.5 text-[clamp(1.15rem,2.2vw,1.75rem)] font-semibold tracking-[-.03em] text-white sm:mt-3"
       >
         Subscribe for new articles and architecture blueprints.
       </h2>
 
-      <form onSubmit={onSubmit} className="mt-6 grid gap-4">
-        <div className="flex flex-col gap-3 sm:flex-row">
+      <form onSubmit={onSubmit} className="mt-4 grid gap-3 sm:mt-6 sm:gap-4">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:gap-3">
           <label className="flex-1">
             <span className="sr-only">Email address</span>
             <input
@@ -72,25 +72,25 @@ export function NewsletterSignup() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@domain.com"
-              className="min-h-11 w-full border border-white/20 bg-black px-4 text-sm text-white placeholder:text-[#8a8a8a] focus:border-white focus:outline-none"
+              className="min-h-11 w-full border border-white/20 bg-black px-3.5 text-sm text-white placeholder:text-[#8a8a8a] focus:border-white focus:outline-none sm:px-4"
             />
           </label>
           <button
             type="submit"
-            disabled={status === "submitting"}
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center border border-white/30 bg-white px-6 text-[.64rem] font-semibold uppercase tracking-[.16em] text-black transition-colors hover:bg-transparent hover:text-white disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+            disabled={!consent || status === "submitting"}
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center border border-white/30 bg-white px-6 text-[.64rem] font-semibold uppercase tracking-[.16em] text-black transition-colors hover:bg-transparent hover:text-white disabled:cursor-not-allowed disabled:border-white/16 disabled:bg-white/15 disabled:text-white/40 disabled:hover:bg-white/15 disabled:hover:text-white/40 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
           >
             {status === "submitting" ? "Recording..." : "Subscribe"}
           </button>
         </div>
 
-        <label className="flex cursor-pointer items-start gap-3 text-xs leading-[1.6] text-[#aaa]">
+        <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-[1.6] text-[#aaa] sm:gap-3">
           <input
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
             required
-            className="mt-1 size-4 accent-white"
+            className="mt-1 size-4 shrink-0 accent-white"
           />
           <span>
             I explicitly consent to receive technical dispatches at this email

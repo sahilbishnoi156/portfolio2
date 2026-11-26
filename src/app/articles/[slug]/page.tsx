@@ -8,7 +8,6 @@ import { serializeJsonLd } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/data/site";
 import { SubpageShell } from "../../components/layout/SubpageShell";
 import { MdxContent } from "../../components/content/MdxContent";
-import { ArticleReactions } from "../../components/articles/ArticleReactions";
 import { GiscusComments } from "../../components/articles/GiscusComments";
 import { NewsletterSignup } from "../../components/newsletter/NewsletterSignup";
 
@@ -120,23 +119,23 @@ async function ArticleContent({
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(techArticleJsonLd) }}
       />
 
-      <article className="mx-auto w-full max-w-3xl">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/16 pb-6 text-[.65rem] uppercase tracking-[.16em]">
+      <article className="mx-auto w-full max-w-7xl min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/16 pb-4 text-[.62rem] uppercase tracking-[.16em] sm:gap-4 sm:pb-6 sm:text-[.65rem]">
           <Link
             href="/articles"
             className="text-[#aaa] no-underline hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
           >
             ← All articles
           </Link>
-          <div className="flex items-center gap-4 text-[#8a8a8a]">
+          <div className="flex items-center gap-3 text-[#8a8a8a] sm:gap-4">
             <span>{article.readingTime}</span>
             <time dateTime={article.date}>{article.date}</time>
           </div>
         </div>
 
-        <header className="mt-10">
-          <div className="flex flex-wrap items-center gap-3 text-[.62rem] uppercase tracking-[.16em]">
-            <span className="border border-white/20 px-2.5 py-1 text-white">
+        <header className="mt-6 sm:mt-10">
+          <div className="flex flex-wrap items-center gap-2 text-[.6rem] uppercase tracking-[.16em] sm:gap-3 sm:text-[.62rem]">
+            <span className="border border-white/20 px-2 py-0.5 text-white sm:px-2.5 sm:py-1">
               {article.category}
             </span>
             {article.tags.map((tag) => (
@@ -146,20 +145,18 @@ async function ArticleContent({
             ))}
           </div>
 
-          <h1 className="mt-6 text-[clamp(2.1rem,4.8vw,3.6rem)] leading-[1.02] font-[650] tracking-[-.04em] text-white">
+          <h1 className="mt-4 break-words text-[clamp(1.75rem,5.5vw,3.6rem)] leading-[1.04] font-[650] tracking-[-.04em] text-white sm:mt-6">
             {article.title}
           </h1>
 
-          <p className="mt-5 text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.55] text-[#aaa]">
+          <p className="mt-3 text-[clamp(.95rem,1.3vw,1.2rem)] leading-[1.55] text-[#aaa] sm:mt-5">
             {article.description}
           </p>
         </header>
 
-        <div className="mt-10 border-t border-white/16 pt-8">
+        <div className="mt-6 border-t border-white/16 pt-5 sm:mt-10 sm:pt-8">
           <MdxContent source={article.content} />
         </div>
-
-        <ArticleReactions slug={article.slug} />
 
         <GiscusComments slug={article.slug} />
 

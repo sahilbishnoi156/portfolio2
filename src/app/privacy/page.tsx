@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <SubpageShell>
-      <article className="mx-auto w-full max-w-3xl">
+      <article className="mx-auto w-full max-w-7xl">
         <div className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 text-[.65rem] uppercase tracking-[.16em]">
           <span>DPDP</span>
           <span>Privacy Notice</span>

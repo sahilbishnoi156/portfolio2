@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import LineCursor from "./components/LineCursor";
 import { MusicProvider } from "./components/MusicExperience";
 import { StructuredData } from "./components/StructuredData";
 import {
@@ -56,7 +55,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <StructuredData />
         <MusicProvider>
           {children}
-          <LineCursor />
         </MusicProvider>
       </body>
     </html>

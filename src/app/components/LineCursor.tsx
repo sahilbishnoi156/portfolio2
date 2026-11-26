@@ -163,6 +163,8 @@ export default function LineCursor() {
     const badge = badgeRef.current;
     if (!cursor) return;
 
+    document.documentElement.dataset.lineCursor = "active";
+
     const canvas = reducedMotion ? null : canvasRef.current;
     const ctx = canvas?.getContext("2d") ?? null;
     const lineCount = (navigator.hardwareConcurrency ?? 8) <= 4 ? 18 : 28;
@@ -357,6 +359,7 @@ export default function LineCursor() {
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
+      delete document.documentElement.dataset.lineCursor;
       wakeRef.current = () => { };
       if (raf) cancelAnimationFrame(raf);
       cancelAnimationFrame(resizeRaf);

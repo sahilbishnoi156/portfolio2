@@ -1,0 +1,259 @@
+/*!
+ * Portfolio Monochrome Dark Theme for Giscus (Borderless)
+ * Matches sahilpoonia.dev (#000000 / #080808 / #ffffff)
+ */
+main {
+  --font-family-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-prettylights-syntax-comment: #8a8a8a;
+  --color-prettylights-syntax-constant: #d4d4d4;
+  --color-prettylights-syntax-entity: #ffffff;
+  --color-prettylights-syntax-storage-modifier-import: #d4d4d4;
+  --color-prettylights-syntax-entity-tag: #e5e5e5;
+  --color-prettylights-syntax-keyword: #ffffff;
+  --color-prettylights-syntax-string: #bcbcbc;
+  --color-prettylights-syntax-variable: #d4d4d4;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #f87171;
+  --color-prettylights-syntax-invalid-illegal-text: #ffffff;
+  --color-prettylights-syntax-invalid-illegal-bg: #7f1d1d;
+  --color-prettylights-syntax-carriage-return-text: #ffffff;
+  --color-prettylights-syntax-carriage-return-bg: #991b1b;
+  --color-prettylights-syntax-string-regexp: #d4d4d4;
+  --color-prettylights-syntax-markup-list: #d4d4d4;
+  --color-prettylights-syntax-markup-heading: #ffffff;
+  --color-prettylights-syntax-markup-italic: #d4d4d4;
+  --color-prettylights-syntax-markup-bold: #ffffff;
+  --color-prettylights-syntax-markup-deleted-text: #fecaca;
+  --color-prettylights-syntax-markup-deleted-bg: #450a0a;
+  --color-prettylights-syntax-markup-inserted-text: #bbf7d0;
+  --color-prettylights-syntax-markup-inserted-bg: #052e16;
+  --color-prettylights-syntax-markup-changed-text: #fef08a;
+  --color-prettylights-syntax-markup-changed-bg: #422006;
+  --color-prettylights-syntax-markup-ignored-text: #8a8a8a;
+  --color-prettylights-syntax-markup-ignored-bg: #171717;
+  --color-prettylights-syntax-meta-diff-range: #e5e5e5;
+  --color-prettylights-syntax-brackethighlighter-angle: #8a8a8a;
+  --color-prettylights-syntax-sublimelinter-gutter-mark: #525252;
+  --color-prettylights-syntax-constant-other-reference-link: #d4d4d4;
+
+  /* Canvas & Surfaces */
+  --color-canvas-default: transparent;
+  --color-canvas-overlay: #111111;
+  --color-canvas-inset: #000000;
+  --color-canvas-subtle: #0f0f0f;
+
+  /* Ink & Borderless Surfaces */
+  --color-fg-default: #e5e5e5;
+  --color-fg-muted: #aaaaaa;
+  --color-fg-subtle: #8a8a8a;
+  --color-border-default: transparent;
+  --color-border-muted: transparent;
+  --color-neutral-muted: rgba(255, 255, 255, 0.06);
+  --color-neutral-subtle: rgba(255, 255, 255, 0.04);
+
+  /* Monochrome Accent */
+  --color-accent-fg: #ffffff;
+  --color-accent-emphasis: #ffffff;
+  --color-accent-muted: rgba(255, 255, 255, 0.35);
+  --color-accent-subtle: rgba(255, 255, 255, 0.08);
+
+  /* Status */
+  --color-success-fg: #ffffff;
+  --color-attention-fg: #d4d4d4;
+  --color-attention-muted: rgba(255, 255, 255, 0.2);
+  --color-attention-subtle: rgba(255, 255, 255, 0.06);
+  --color-danger-fg: #f87171;
+  --color-danger-muted: rgba(248, 113, 113, 0.35);
+  --color-danger-subtle: rgba(248, 113, 113, 0.1);
+
+  /* Secondary Buttons */
+  --color-btn-text: #ffffff;
+  --color-btn-bg: #111111;
+  --color-btn-border: transparent;
+  --color-btn-shadow: 0 0 #0000;
+  --color-btn-inset-shadow: 0 0 #0000;
+  --color-btn-hover-bg: #1c1c1c;
+  --color-btn-hover-border: transparent;
+  --color-btn-active-bg: #242424;
+  --color-btn-active-border: transparent;
+  --color-btn-selected-bg: #1a1a1a;
+
+  /* Primary Buttons (matches Subscribe / CTA) */
+  --color-btn-primary-text: #000000;
+  --color-btn-primary-bg: #ffffff;
+  --color-btn-primary-border: #ffffff;
+  --color-btn-primary-shadow: 0 0 #0000;
+  --color-btn-primary-inset-shadow: 0 0 #0000;
+  --color-btn-primary-hover-bg: #e5e5e5;
+  --color-btn-primary-hover-border: #e5e5e5;
+  --color-btn-primary-selected-bg: #d4d4d4;
+  --color-btn-primary-selected-shadow: 0 0 #0000;
+  --color-btn-primary-disabled-text: rgba(255, 255, 255, 0.4);
+  --color-btn-primary-disabled-bg: rgba(255, 255, 255, 0.15);
+  --color-btn-primary-disabled-border: transparent;
+
+  /* Controls & Lists */
+  --color-action-list-item-default-hover-bg: rgba(255, 255, 255, 0.08);
+  --color-segmented-control-bg: #000000;
+  --color-segmented-control-button-bg: #141414;
+  --color-segmented-control-button-selected-border: transparent;
+
+  --color-primer-shadow-inset: 0 0 #0000;
+  --color-primer-shadow-focus: 0 0 0 1px rgba(255, 255, 255, 0.5);
+
+  /* Reaction Pills */
+  --color-scale-gray-7: #1a1a1a;
+  --color-scale-blue-8: rgba(255, 255, 255, 0.16);
+  --color-social-reaction-bg-hover: var(--color-scale-gray-7);
+  --color-social-reaction-bg-reacted-hover: var(--color-scale-blue-8);
+}
+
+main,
+main .gsc-main {
+  font-family: var(--font-family-sans);
+  gap: 1.5rem;
+}
+
+/* Move reactions to the left and keep them outside the discussion box */
+main .gsc-reactions {
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+main .gsc-reactions-count {
+  text-align: left !important;
+  color: #aaaaaa;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+main .gsc-reactions > div {
+  justify-content: flex-start !important;
+  width: 100%;
+}
+
+/* Dedicated borderless discussion box below reactions */
+main .gsc-comments {
+  background-color: #080808;
+  border: 0 !important;
+  padding: 1.25rem;
+}
+
+@media (max-width: 576px) {
+  main .gsc-comments {
+    padding: 0.75rem;
+  }
+}
+
+/* Sharp corners and borderless internal surfaces */
+main .gsc-comment,
+main .gsc-comment > div,
+main .gsc-comment-box,
+main .gsc-comment-box-tabs,
+main .gsc-comment-box-write,
+main .gsc-comment-box-textarea,
+main .gsc-comment-box-textarea-extras,
+main .gsc-comment-box-preview,
+main .gsc-replies,
+main .gsc-reply-box,
+main .gsc-pagination-button,
+main .gsc-social-reaction-summary-item,
+main .gsc-direct-reaction-button,
+main .gsc-reactions-button,
+main .gsc-upvote-button,
+main .btn {
+  border-radius: 0 !important;
+}
+
+main .gsc-comment,
+main .gsc-comment > div,
+main .gsc-comment-content,
+main .gsc-comment-content.minimized,
+main .gsc-comment-box,
+main .gsc-comment-box:not(.gsc-comment-box-is-reply),
+main .gsc-comment-box-tabs,
+main .gsc-comment-box-write,
+main .gsc-comment-box-textarea,
+main .gsc-comment-box-textarea-extras,
+main .gsc-comment-box-preview,
+main .gsc-replies,
+main .gsc-reply-box,
+main .gsc-pagination-button,
+main .gsc-direct-reaction-button,
+main .gsc-social-reaction-summary-item,
+main .gsc-reactions-button,
+main .gsc-upvote-button {
+  border: 0 !important;
+  border-width: 0 !important;
+  box-shadow: none !important;
+}
+
+main .gsc-comment > div {
+  background-color: #0e0e0e !important;
+}
+
+main .gsc-comment-box:not(.gsc-comment-box-is-reply),
+main .gsc-comment-box-write,
+main .gsc-comment-box-textarea,
+main .gsc-comment-box-textarea-extras {
+  background-color: #000000 !important;
+}
+
+main .gsc-comment-box-tabs button[aria-selected="true"] {
+  background-color: #141414 !important;
+  color: #ffffff !important;
+}
+
+main .gsc-comment-box-write:focus-within {
+  outline: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: none !important;
+}
+
+main .gsc-comment-box-textarea:focus,
+main .gsc-comment-box-textarea:focus-visible {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+main .gsc-direct-reaction-button,
+main .gsc-social-reaction-summary-item,
+main .gsc-reactions-button {
+  background-color: #111111 !important;
+}
+
+main .gsc-direct-reaction-button:hover,
+main .gsc-social-reaction-summary-item:hover,
+main .gsc-reactions-button:hover {
+  background-color: #1c1c1c !important;
+}
+
+main .gsc-social-reaction-summary-item.has-reacted,
+main .gsc-direct-reaction-button.has-reacted {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+main .btn-primary {
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+main .gsc-tl-line {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+main .pagination-loader-container {
+  background-image: url("https://github.com/images/modules/pulls/progressive-disclosure-line-dark.svg");
+}
+
+main .gsc-loading-image {
+  background-image: url("https://github.githubassets.com/images/mona-loading-dark.gif");
+}

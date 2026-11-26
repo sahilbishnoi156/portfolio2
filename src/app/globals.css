@@ -6,8 +6,8 @@
 }
 
 @media (pointer: fine) {
-  html[data-music-playing="true"],
-  html[data-music-playing="true"] * {
+  html[data-music-playing="true"][data-line-cursor="active"],
+  html[data-music-playing="true"][data-line-cursor="active"] * {
     cursor: none !important;
   }
 }
