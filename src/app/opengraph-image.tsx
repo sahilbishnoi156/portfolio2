@@ -1,11 +1,27 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import {
+  I_DOT_PATH,
+  INTRO_L_TAIL_PATH,
+  MAIN_WORD_PATH,
+  POONIA_I_DOT_PATH,
+  POONIA_WORD_PATH,
+} from "./components/signaturePaths";
 
-export const alt = "Sahil Poonia — Full-Stack Developer";
+export const alt =
+  "Sahil Poonia's handwritten signature above his name, role, location, and email over his monochrome hero artwork.";
 export const size = {
   width: 1200,
   height: 630,
 };
 export const contentType = "image/png";
+
+const heroImage = await readFile(
+  join(process.cwd(), "public/hero-image-og.jpeg"),
+  "base64",
+);
+const heroSource = `data:image/jpeg;base64,${heroImage}`;
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -15,77 +31,202 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          backgroundColor: "#000000",
+          position: "relative",
+          overflow: "hidden",
+          backgroundColor: "#030303",
           color: "#ffffff",
-          padding: "72px 80px",
           fontFamily: "Arial, Helvetica, sans-serif",
-          border: "1px solid rgba(255,255,255,0.16)",
         }}
       >
-        <div
+        <img
+          src={heroSource}
+          alt=""
+          width={1200}
+          height={630}
           style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            fontSize: 18,
-            letterSpacing: "0.24em",
-            textTransform: "uppercase",
-            color: "#aaaaaa",
+            position: "absolute",
+            left: "25%",
+            top: 0,
+            width: 1200,
+            height: 630,
+            objectFit: "cover",
           }}
-        >
-          <span>Sahil Poonia</span>
-          <span>Based in Rajasthan, India</span>
-        </div>
+        />
 
         <div
           style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: 1200,
+            height: 630,
+            background:
+              "linear-gradient(180deg, rgba(0,0,0,0.64) 0%, rgba(0,0,0,0.48) 48%, rgba(0,0,0,0.78) 100%)",
+          }}
+        />
+
+        <div
+          style={{
+            position: "absolute",
+            left: 24,
+            top: 24,
+            width: 1152,
+            height: 582,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: 54,
+            top: 54,
+            width: 1092,
+            height: 522,
+          }}
+        />
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 840 180"
+          width={284}
+          height={58}
+          style={{
+            position: "absolute",
+            left: 68,
+            top: 62,
+            overflow: "visible",
+          }}
+        >
+          <path
+            d={MAIN_WORD_PATH}
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="7.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d={MAIN_WORD_PATH}
+            transform="translate(1.1 1.3)"
+            fill="none"
+            stroke="#dddddd"
+            strokeOpacity="0.35"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d={I_DOT_PATH}
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="7.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <g transform="translate(400 24) scale(0.9)">
+            <path
+              d={POONIA_WORD_PATH}
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="7.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d={POONIA_WORD_PATH}
+              transform="translate(1.1 1.3)"
+              fill="none"
+              stroke="#dddddd"
+              strokeOpacity="0.35"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d={POONIA_I_DOT_PATH}
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="7.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </g>
+        </svg>
+
+        <div
+          style={{
+            position: "absolute",
+            left: 68,
+            top: 171,
+            width: 540,
+            height: 320,
             display: "flex",
             flexDirection: "column",
-            gap: 24,
+            alignItems: "flex-start",
+            justifyContent: "center",
           }}
         >
           <div
             style={{
-              fontSize: 78,
-              fontWeight: 700,
-              lineHeight: 0.94,
-              letterSpacing: "-0.05em",
-              textTransform: "uppercase",
-              color: "#ffffff",
-              maxWidth: "88%",
+              display: "flex",
+              alignItems: "center",
+              gap: 12,
+              color: "#e1e1e1",
+              fontSize: 13,
+              letterSpacing: "0.14em",
             }}
           >
-            Full-Stack Developer.
+            <span>RAJASTHAN, INDIA</span>
+            <span style={{ color: "#777777" }}>—</span>
+            <span>FULL-STACK DEVELOPER</span>
           </div>
+
           <div
             style={{
-              fontSize: 28,
-              lineHeight: 1.4,
-              color: "#aaaaaa",
-              maxWidth: "78%",
+              display: "flex",
+              marginTop: 33,
+              color: "#ffffff",
+              fontSize: 84,
+              fontWeight: 700,
+              letterSpacing: "-0.065em",
+              lineHeight: 1,
             }}
           >
-            JavaScript · TypeScript · React · Next.js · Node.js
+            Sahil Poonia
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 13,
+              marginTop: 28,
+              color: "#f0f0f0",
+              fontSize: 18,
+              letterSpacing: "0.1em",
+            }}
+          >
+            <span>sahilpooniacorp@gmail.com</span>
           </div>
         </div>
 
         <div
           style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: 1200,
+            height: 630,
             display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderTop: "1px solid rgba(255,255,255,0.2)",
-            paddingTop: 28,
-            fontSize: 18,
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
-            color: "#888888",
+            alignItems: "flex-end",
+            justifyContent: "flex-start",
+            paddingBottom: 38,
+            paddingLeft: 68,
+            color: "#dadada",
+            fontSize: 12,
+            letterSpacing: "0.28em",
           }}
         >
-          <span>Portfolio</span>
-          <span>sahilpooniacorp@gmail.com</span>
+          INTERFACES / SYSTEMS / SOFTWARE
         </div>
       </div>
     ),

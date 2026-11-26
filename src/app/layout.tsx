@@ -47,6 +47,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full scroll-auto bg-black antialiased">
+      <head><meta name="apple-mobile-web-app-title" content="Sahil Poonia" /></head>
       <body className="m-0 flex min-h-full flex-col overflow-x-hidden bg-black font-[Arial,Helvetica,sans-serif] text-white selection:bg-white selection:text-black">
         {/* Ensure users/tools with JavaScript disabled are never obscured by the intro veil */}
         <noscript>
