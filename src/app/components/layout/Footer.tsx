@@ -24,7 +24,7 @@ export default function Footer({
               </li>
               {SOCIAL_LINKS.map((link) => (
                 <li key={link.label}>
-                  <a
+                  <Link
                     className={linkStyle}
                     href={link.href}
                     target="_blank"
@@ -38,7 +38,7 @@ export default function Footer({
                     >
                       ↗
                     </span>
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li>

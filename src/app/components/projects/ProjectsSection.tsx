@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { PROJECTS } from "@/data/projects";
 import type { CSSProperties } from "react";
+import Link from "next/link";
 
 const projectTrackStyle: CSSProperties & {
   "--project-track-width": string;
@@ -153,7 +154,7 @@ export function ProjectsSection() {
               >
                 {project.links.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <Link
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -162,7 +163,7 @@ export function ProjectsSection() {
                     >
                       {link.label}
                       <span aria-hidden="true">↗</span>
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

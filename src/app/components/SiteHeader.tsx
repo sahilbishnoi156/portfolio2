@@ -19,12 +19,12 @@ export default function SiteHeader({
   return (
     <>
       {/* Skip-to-content link: visually hidden until focused */}
-      <a
+      <Link
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[9999] focus:inline-flex focus:min-h-10 focus:items-center focus:bg-white focus:px-4 focus:text-[.7rem] focus:uppercase focus:tracking-[.14em] focus:text-black focus:outline-none"
       >
         Skip to main content
-      </a>
+      </Link>
       <header
         inert={inert}
         className={`fixed inset-x-0 top-0 z-40 pt-[env(safe-area-inset-top)] pl-[max(clamp(1.25rem,4vw,4rem),env(safe-area-inset-left))] pr-[max(clamp(1.25rem,4vw,4rem),env(safe-area-inset-right))] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${

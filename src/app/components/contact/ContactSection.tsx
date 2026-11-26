@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CONTACT_EMAIL } from "@/data/site";
 import { useReducedMotionPreference } from "@/hooks/useMediaQuery";

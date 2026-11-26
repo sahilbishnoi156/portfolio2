@@ -3,6 +3,7 @@
 import Magnetic from "./Magnetic";
 import { HERO_SOCIAL_LINKS } from "@/data/site";
 import type { SocialPlatform } from "@/types/portfolio";
+import Link from "next/link";
 
 function SocialIcon({ platform }: { platform: SocialPlatform }) {
   if (platform === "github") {
@@ -50,7 +51,7 @@ export default function SocialLinks() {
     >
       {HERO_SOCIAL_LINKS.map(({ platform, label, href }) => (
         <Magnetic key={platform} strength={0.22} className="[perspective:700px]">
-          <a
+          <Link
             href={href}
             target="_blank"
             rel="noopener noreferrer"
@@ -62,7 +63,7 @@ export default function SocialLinks() {
                 <SocialIcon platform={platform} />
               </span>
             </span>
-          </a>
+          </Link>
         </Magnetic>
       ))}
     </nav>

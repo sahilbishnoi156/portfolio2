@@ -151,14 +151,14 @@ export default function TechGrid({ reduced }: { reduced?: boolean }) {
                     </>
                   );
                   return /^https?:\/\//.test(active.href) ? (
-                    <a
+                    <Link
                       className={linkClass}
                       href={active.href}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
                       {label}
-                    </a>
+                    </Link>
                   ) : (
                     <Link className={linkClass} href={active.href}>
                       {label}
