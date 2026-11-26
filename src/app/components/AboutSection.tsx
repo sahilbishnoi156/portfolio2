@@ -28,11 +28,18 @@ export type Education = {
 // Newest first. Add a master's here later.
 export const EDUCATION: Education[] = [
   {
-    degree: "B.Tech", // TODO: confirm
-    field: "Your branch", // TODO
-    institution: "Your university", // TODO
-    location: "City, India", // TODO
-    period: "20XX – 20XX", // TODO
+    degree: "High School", 
+    field: "Non-Medical", 
+    institution: "K.R. Convent School",
+    location: "Sangaria, India", 
+    period: "2021 - 2022", 
+  },
+  {
+    degree: "Bachelors of Engineering (B.E.)", 
+    field: "CSE", 
+    institution: "Chitkara University",
+    location: "Punjab, India", 
+    period: "2022 - 2026", 
   },
 ];
 
@@ -51,24 +58,21 @@ export const EXPERIENCE: Experience[] = [
     company: "Amazon",
     role: "Software Development Engineer Intern",
     location: "Bengaluru, India",
-    period: "Jan 2026 – Jun 2026",
+    period: "Jan 2026 - Jun 2026",
     highlights: [
-      // TODO: replace these with what you actually built or improved
-      "Replace with what you built or shipped at Amazon.",
-      "Add the tech you used and the impact, with numbers if you have them.",
-      "Add a point about ownership, collaboration or results.",
+      "Designed LLDs and BRDs for Media Detail Pages across Android Auto (Kotlin) and Apple CarPlay (Swift), unblocking OEM integrations for partners.",
+      "Reduced playback latency by 25% by optimizing local database caching, analyzing multithreaded playback flows, and minimizing GraphQL response payloads by optimizing the fragments and queries.",
+      "Increased automated integration test coverage by 10%, Authored technical documentation and proposed native Two Factor Auth and Google Maps integration architectures for the Automotive platform.",
     ],
   },
   {
-    company: "Amazon2",
-    role: "Software Development Engineer Intern",
+    company: "Wissen Technology",
+    role: "Trainee Analyst Intern",
     location: "Bengaluru, India",
-    period: "Jan 2026 – Jun 2026",
+    period: "Oct 2025 - Dec 2025",
     highlights: [
-      // TODO: replace these with what you actually built or improved
-      "Replace with what you built or shipped at Amazon.",
-      "Add the tech you used and the impact, with numbers if you have them.",
-      "Add a point about ownership, collaboration or results.",
+      "Built an internal recruitment platform using Spring Boot and React to streamline resource request submission, resource allocation, and staffing workflows across clients, SPOCs, and HR teams.",
+      "Owned the client request management module by developing 10+ REST APIs and 4+ React screens for request submission, status tracking, and resource management workflows within an Agile development team.",
     ],
   },
 ];

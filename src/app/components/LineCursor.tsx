@@ -68,22 +68,6 @@ class Trail {
     this.settled = true;
   }
 
-  /** Radial ripple: tail nodes get kicked harder than the head. */
-  burst(strength = 34) {
-    const { lines, count, vx, vy } = this;
-    for (let l = 0; l < lines; l += 1) {
-      const angle = (l / lines) * Math.PI * 2;
-      const dx = Math.cos(angle);
-      const dy = Math.sin(angle);
-      for (let i = 0; i < count; i += 1) {
-        const k = i / (count - 1);
-        vx[l * count + i] += dx * strength * k;
-        vy[l * count + i] += dy * strength * k;
-      }
-    }
-    this.settled = false;
-  }
-
   step(tx: number, ty: number) {
     const { lines, count, x, y, vx, vy, springs } = this;
     let err = 0;
@@ -363,12 +347,6 @@ export default function LineCursor() {
       wake();
     };
 
-    const onDown = (event: PointerEvent) => {
-      if (event.pointerType === "touch" || event.button !== 0 || !trail) return;
-      trail.burst();
-      wake();
-    };
-
     const hide = () => {
       presenceTarget = 0;
       emphasisTarget = 0;
@@ -388,7 +366,6 @@ export default function LineCursor() {
     resize();
     window.addEventListener("resize", onResize);
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerdown", onDown, { passive: true });
     document.addEventListener("pointerover", onOver, { passive: true });
     document.documentElement.addEventListener("pointerleave", hide);
     window.addEventListener("blur", hide);
@@ -400,7 +377,6 @@ export default function LineCursor() {
       cancelAnimationFrame(resizeRaf);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerdown", onDown);
       document.removeEventListener("pointerover", onOver);
       document.documentElement.removeEventListener("pointerleave", hide);
       window.removeEventListener("blur", hide);
