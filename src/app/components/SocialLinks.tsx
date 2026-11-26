@@ -8,22 +8,22 @@ const socialLinks: { platform: SocialPlatform; label: string; href: string }[] =
   {
     platform: 'github',
     label: 'GitHub',
-    href: 'https://github.com/YOUR_GITHUB_USERNAME',
+    href: 'https://github.com/sahilbishnoi156/',
   },
   {
     platform: 'linkedin',
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME',
+    href: 'https://www.linkedin.com/in/sahil-poonia',
   },
   {
     platform: 'x',
     label: 'Twitter / X',
-    href: 'https://x.com/YOUR_X_USERNAME',
+    href: 'https://x.com/sahilbishnoi__',
   },
   {
     platform: 'leetcode',
     label: 'LeetCode',
-    href: 'https://leetcode.com/u/YOUR_LEETCODE_USERNAME/',
+    href: 'https://leetcode.com/u/sahilpoonia170/',
   },
 ];
 
@@ -68,7 +68,7 @@ function SocialIcon({ platform }: { platform: SocialPlatform }) {
 export default function SocialLinks() {
   return (
     <nav
-      className="mt-[clamp(1.5rem,4vh,2.5rem)] flex flex-wrap items-center gap-[clamp(.65rem,1.4vw,1.1rem)]"
+      className="flex flex-wrap items-center gap-[clamp(.65rem,1.4vw,1.1rem)]"
       aria-label="Social profiles"
     >
       {socialLinks.map(({ platform, label, href }) => (

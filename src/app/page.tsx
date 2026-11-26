@@ -1,17 +1,19 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Lenis from "lenis";
-import AppearText from "@/components/originkit/ui/appear-text";
 import DitherReveal from "@/components/originkit/ui/dither-reveal";
-import { MusicControl } from "./components/MusicExperience";
 import SocialLinks from "./components/SocialLinks";
 import FlickerText from "./components/FlickerText";
 import { SignatureStage } from "./components/SignatureStage";
-import { projects, tech } from "./data";
+import { projects } from "./data";
+import { AboutSection } from "./components/AboutSection";
+import TechGrid from "./components/TechGrid";
+import OutsideWork from "./components/OutsideWork";
+import Contact from "./components/ContactSection";
+import SiteHeader from "./components/SiteHeader";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,11 +28,6 @@ function subscribeToMotionPreference(onChange: () => void) {
 function getMotionPreference() {
   return window.matchMedia(REDUCED_MOTION_QUERY).matches;
 }
-
-const RubberSpheres = dynamic(() => import("./components/RubberSpheres"), {
-  ssr: false,
-  loading: () => <div className="absolute inset-0" aria-hidden="true" />,
-});
 
 export default function Home() {
   const [introComplete, setIntroComplete] = useState(false);
@@ -115,22 +112,7 @@ export default function Home() {
         onIntroComplete={() => setIntroComplete(true)}
         onScrollToTop={scrollToTop}
       />
-      <header
-        className={`fixed inset-x-0 -top-2 z-40 grid h-[clamp(4.5rem,9vh,6rem)] grid-cols-[minmax(5rem,1fr)_auto] items-center border-b px-[clamp(1.25rem,4vw,4rem)] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
-          hasScrolled
-            ? "border-white/10 bg-black/35 shadow-[0_.5rem_2rem_rgba(0,0,0,.2)] backdrop-blur-xl"
-            : "border-transparent bg-transparent shadow-none backdrop-blur-none"
-        }`}
-        inert={!introComplete}
-      >
-        <div id="signature-header-anchor" className="h-10 w-[clamp(9rem,10vw,11rem)] max-[36rem]:w-[clamp(5.5rem,22vw,6.5rem)]" aria-hidden="true" />
-        <nav className="flex items-center justify-self-end gap-[clamp(1.1rem,3vw,3rem)] text-[clamp(.625rem,.8vw,.75rem)] uppercase tracking-[.16em] max-[36rem]:gap-[clamp(.5rem,3vw,1.4rem)]" aria-label="Primary navigation">
-          <MusicControl />
-          <a className="relative no-underline after:absolute after:inset-x-0 after:-bottom-[.4rem] after:h-px after:origin-right after:scale-x-0 after:bg-white after:content-[''] after:transition-transform after:duration-[350ms] hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100 motion-reduce:after:transition-none" href="#about">About</a>
-          <a className="relative no-underline after:absolute after:inset-x-0 after:-bottom-[.4rem] after:h-px after:origin-right after:scale-x-0 after:bg-white after:content-[''] after:transition-transform after:duration-[350ms] hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100 motion-reduce:after:transition-none" href="#projects">Work</a>
-          <a className="relative no-underline after:absolute after:inset-x-0 after:-bottom-[.4rem] after:h-px after:origin-right after:scale-x-0 after:bg-white after:content-[''] after:transition-transform after:duration-[350ms] hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100 motion-reduce:after:transition-none" href="#contact">Contact</a>
-        </nav>
-      </header>
+      <SiteHeader scrolled={hasScrolled} inert={!introComplete} />
 
       <main inert={!introComplete}>
         <section
@@ -158,7 +140,30 @@ export default function Home() {
               and Node.js. I&apos;m looking to join a company&apos;s engineering team.
             </p>
 
-            <SocialLinks />
+            <div className="mt-[clamp(1.5rem,4vh,2.5rem)] flex flex-wrap items-center gap-[clamp(.65rem,1.4vw,1.1rem)]">
+              <a
+                href="https://drive.google.com/uc?export=download&id=1S0CW7B-gdtEskTtUwHtRT_-R2OBvfCh7"
+                aria-label="Download Sahil Poonia's resume"
+                className="group inline-flex min-h-[clamp(2.75rem,4.4vw,3.5rem)] items-center gap-3 border border-white/30 px-[clamp(.9rem,1.5vw,1.25rem)] text-[.62rem] uppercase tracking-[.15em] text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[.3rem] motion-reduce:transition-none"
+              >
+                <span>Download resume</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  className="size-4 transition-transform duration-300 group-hover:translate-y-1 motion-reduce:transition-none"
+                >
+                  <path
+                    d="M10 2.5v10m0 0 4-4m-4 4-4-4M3 14.5v2h14v-2"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+              <SocialLinks />
+            </div>
           </div>
           <div
             className="absolute top-0 right-0 z-[1] isolate h-[100svh] w-[54%] overflow-hidden bg-black max-[50rem]:inset-0 max-[50rem]:h-[100svh] max-[50rem]:w-full"
@@ -183,49 +188,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="bg-[#050505] px-[clamp(1.25rem,4vw,4rem)] py-[clamp(6rem,13vw,11rem)] max-[36rem]:py-[5.5rem]">
-          <div className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 text-[.65rem] uppercase tracking-[.16em]" data-reveal>
-            <span>01</span><span>About me</span>
-          </div>
-          <div className="grid grid-cols-[minmax(0,1.15fr)_minmax(15rem,.85fr)] items-center gap-[clamp(2rem,8vw,8rem)] pt-[clamp(3.5rem,8vw,7rem)] max-[50rem]:grid-cols-1 max-[50rem]:gap-14">
-            <div className="grid min-w-0 gap-[clamp(1.5rem,3vw,2.5rem)]" data-reveal>
-              <h2 className="sr-only">About Sahil</h2>
-              {prefersReducedMotion ? (
-                <p className="m-0 text-[clamp(2rem,5vw,4.5rem)] leading-none font-semibold tracking-[-.06em]">I&apos;m Sahil — a creative developer.</p>
-              ) : (
-                <div className="h-[clamp(8rem,16vw,14rem)] w-full overflow-hidden border border-white/16 bg-[#050505] max-[50rem]:h-[clamp(8rem,24vw,12rem)]" aria-hidden="true">
-                  <AppearText
-                    text="ABOUT ME"
-                    fontClassName="font-[Arial,Helvetica,sans-serif] text-[clamp(2rem,5vw,4.5rem)] leading-none font-semibold tracking-[-.06em] text-center"
-                    textClassName="text-white"
-                    backgroundClassName="bg-[#050505]"
-                    rowCount={3}
-                    repeatCount={3}
-                    rowGap={10}
-                    wordGap={16}
-                    expandDurationSec={1.1}
-                    holdDurationSec={1.2}
-                    horizontalShiftPx={32}
-                    zoomScalePct={110}
-                  />
-                </div>
-              )}
-              <p className="m-0 max-w-[54rem] text-[clamp(1rem,1.6vw,1.35rem)] leading-[1.7] tracking-[-.02em] text-[#aaa]">
-                I&apos;m Sahil, a full-stack developer based in India. I work across
-                interfaces, APIs, and databases. Outside work, I play guitar and
-                skateboard. I&apos;m looking for a software engineering role with a company team.
-              </p>
-            </div>
-            <div className="relative min-h-[clamp(22rem,42vw,35rem)] overflow-hidden border border-white/16 bg-[radial-gradient(circle_at_50%_42%,#777_0_6%,#222_7%_19%,transparent_20%),linear-gradient(135deg,#111,#050505)] max-[50rem]:min-h-[clamp(20rem,65vw,32rem)] max-[36rem]:min-h-96" data-reveal>
-              <div className="absolute bottom-[12%] left-[23%] h-[72%] w-[54%] rounded-[48%_48%_18%_18%] border border-white/10 bg-[radial-gradient(ellipse_at_50%_20%,#555_0_12%,#161616_13%_58%,#050505_59%)] grayscale">
-                <span className="absolute left-[27%] top-[5%] h-[38%] w-[46%] rounded-[48%] bg-[linear-gradient(135deg,#aaa,#282828)] shadow-[inset_-1.8rem_-.6rem_1.8rem_#111]" />
-              </div>
-              <div className="absolute inset-x-[1.1rem] bottom-4 flex justify-between gap-2 text-[.58rem] uppercase tracking-[.1em] text-[#aaa] max-[36rem]:text-[.48rem]">
-                <span>Based in India</span><span>Remote / Worldwide</span>
-              </div>
-            </div>
-          </div>
-        </section>
+        <AboutSection reduced={!!prefersReducedMotion} />
 
         <section id="projects" className="h-[100svh] overflow-hidden bg-[#0a0a0a] max-[50rem]:h-auto max-[50rem]:overflow-visible" data-project-section>
           <div className="flex h-full w-[500vw] max-[50rem]:grid max-[50rem]:h-auto max-[50rem]:w-full max-[50rem]:grid-cols-1" data-project-track>
@@ -278,71 +241,11 @@ export default function Home() {
           <div className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 text-[.65rem] uppercase tracking-[.16em]" data-reveal>
             <span>03</span><span>Tools I use</span>
           </div>
-          <div className="grid grid-cols-[minmax(0,1fr)_minmax(15rem,.5fr)] items-end gap-[clamp(1.5rem,5vw,5rem)] pt-[clamp(3rem,7vw,6rem)] max-[50rem]:grid-cols-1 max-[50rem]:gap-5">
-            <h2 className="m-0 text-[clamp(3rem,7vw,7rem)] leading-[.88] tracking-[-.07em] uppercase max-[36rem]:text-[clamp(2rem,8vw,3rem)]" data-reveal>
-              The tools<br />I use.
-            </h2>
-            <p className="m-0 max-w-[27rem] text-[clamp(.9rem,1.1vw,1.1rem)] leading-[1.7] text-[#aaa]" data-reveal>
-              I also use NestJS, MongoDB, PostgreSQL, AWS, Docker, and Git.
-            </p>
-          </div>
-          <div
-            className="relative mt-[clamp(2rem,6vw,5rem)] h-[clamp(24rem,58vw,43rem)] overflow-hidden border border-white/16 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,.08),transparent_60%),repeating-linear-gradient(0deg,transparent_0_4.9rem,rgba(255,255,255,.04)_5rem),repeating-linear-gradient(90deg,transparent_0_4.9rem,rgba(255,255,255,.04)_5rem)] max-[50rem]:h-[clamp(25rem,80vw,36rem)] max-[36rem]:h-[28rem]"
-            aria-label="Interactive technology constellation"
-          >
-            <RubberSpheres labels={tech} />
-            <ul className="sr-only" aria-label="Technologies">
-              {tech.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </div>
+          <TechGrid reduced={!!prefersReducedMotion} />
         </section>
 
-        <section className="min-h-[100svh] bg-black px-[clamp(1.25rem,4vw,4rem)] py-[clamp(6rem,13vw,11rem)] max-[36rem]:py-[5.5rem]">
-          <div className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 text-[.65rem] uppercase tracking-[.16em]" data-reveal>
-            <span>04</span><span>Outside work</span>
-          </div>
-          <div className="pt-[clamp(2.5rem,6vw,5rem)]">
-            {["Playing guitar", "Skateboarding", "Following startups and technology"].map((item) => (
-              <p
-                className="m-0 flex justify-between gap-4 border-b border-white/16 py-[clamp(.7rem,1.5vw,1.2rem)] text-[clamp(3.2rem,8vw,7.5rem)] leading-none tracking-[-.07em] uppercase transition-[padding,color] duration-300 hover:pl-[3vw] hover:text-[#777] motion-reduce:transition-none max-[36rem]:gap-[.4rem] max-[36rem]:text-[clamp(1.5rem,8vw,3rem)]"
-                data-reveal
-                key={item}
-              >
-                {item}<sup className="text-[.75rem] tracking-normal">↗</sup>
-              </p>
-            ))}
-          </div>
-        </section>
-
-        <section
-          id="contact"
-          className="relative flex min-h-[100svh] flex-col justify-center bg-[radial-gradient(circle_at_70%_45%,#1a1a1a_0,#080808_24%,#000_58%)] px-[clamp(1.25rem,4vw,4rem)] pt-[clamp(7rem,14vh,10rem)] pb-[clamp(6rem,11vh,8rem)]"
-        >
-          <div
-            className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent_0,transparent_.2rem,rgba(255,255,255,.12)_.25rem)] opacity-[.12] [mask-image:radial-gradient(circle_at_center,#000,transparent_70%)]"
-            aria-hidden="true"
-          />
-          <p className="mb-[clamp(1.5rem,4vh,2.5rem)] text-[.65rem] uppercase tracking-[.18em] text-[#999]" data-reveal>
-            For hiring teams
-          </p>
-          <a
-            className="relative z-[2] max-w-[70rem] text-[clamp(3.5rem,9vw,9rem)] leading-[.88] font-bold tracking-[-.075em] uppercase no-underline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[.3rem] max-[36rem]:text-[clamp(1.5rem,9vw,3rem)]"
-            href="mailto:hello@sahil.dev"
-            aria-label="Email Sahil about a software engineering role"
-            data-reveal
-          >
-            I&apos;m looking for<br />an engineering role.
-            <span className="ml-6 inline-block align-top text-[.45em] transition-transform duration-300 hover:translate-x-3 hover:-translate-y-3 motion-reduce:transition-none max-[36rem]:ml-2">Email me ↗</span>
-          </a>
-          <footer className="absolute inset-x-[clamp(1.25rem,4vw,4rem)] bottom-8 flex justify-between gap-4 border-t border-white/16 pt-[1.1rem] text-[.58rem] uppercase tracking-[.12em] text-[#888] max-[36rem]:bottom-5 max-[36rem]:text-[.5rem]">
-            <span>© 2026 Sahil</span>
-            <div className="flex gap-[clamp(.8rem,2.5vw,2rem)]">
-              <a className="no-underline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[.3rem]" href="#">LinkedIn</a>
-              <a className="no-underline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[.3rem]" href="#">GitHub</a>
-              <a className="no-underline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[.3rem]" href="#">Email</a>
-            </div>
-          </footer>
-        </section>
+        <OutsideWork reduced={!!prefersReducedMotion} />
+        <Contact onBackToTop={scrollToTop} />
       </main>
     </>
   );
