@@ -128,3 +128,14 @@
     transition: none;
   }
 }
+
+/* MDX math & code block overflow hygiene */
+.mdx-prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.75rem 0;
+}
+
+.mdx-prose [data-rehype-pretty-code-figure] {
+  margin: 0;
+}

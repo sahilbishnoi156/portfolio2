@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CONTACT_EMAIL, RESUME_URL, SOCIAL_LINKS } from "@/data/site";
 import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
@@ -178,6 +179,12 @@ export default function ContactSection({
                 {l.label}
               </a>
             ))}
+            <Link
+              className={`inline-flex min-h-6 items-center py-1.5 -my-1.5 no-underline transition-colors hover:text-white ${focusRing}`}
+              href="/privacy"
+            >
+              Privacy
+            </Link>
           </div>
           <button
             type="button"

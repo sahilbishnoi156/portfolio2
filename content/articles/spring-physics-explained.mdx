@@ -1,0 +1,75 @@
+---
+title: "Spring Physics Explained: Damped Harmonic Oscillators in UI and WebGL"
+description: "Deriving critically damped spring equations from second-order ODEs and implementing frame-rate-independent motion in TypeScript."
+date: "2026-11-03"
+category: "math-behind-ui"
+readingTime: "6 min"
+tags: ["math-behind-ui", "physics", "webgl"]
+featured: true
+---
+
+Duration-based easing curves (`cubic-bezier`) look great until a user interrupts an animation mid-flight—flicking a cursor ribbon or releasing a dragged card with velocity. A spring never restarts from zero; it preserves momentum continuously because its state is governed by a second-order ordinary differential equation.
+
+## The Damped Harmonic Oscillator
+
+For displacement $x(t)$ from a target $x_{\text{target}}$, stiffness $k$, damping $c$, and mass $m$:
+
+$$
+m \frac{d^2x}{dt^2} + c \frac{dx}{dt} + k \left(x - x_{\text{target}}\right) = 0
+$$
+
+Dividing by $m$ introduces the natural angular frequency $\omega_0 = \sqrt{k / m}$ and the damping ratio $\zeta = \frac{c}{2\sqrt{mk}}$:
+
+$$
+\ddot{x} + 2\zeta \omega_0 \dot{x} + \omega_0^2 (x - x_{\text{target}}) = 0
+$$
+
+- **Underdamped ($\zeta < 1$):** Overshoots the target and oscillates before settling.
+- **Critically damped ($\zeta = 1$):** Reaches equilibrium in minimum time without oscillation.
+- **Overdamped ($\zeta > 1$):** Approaches slowly without overshoot.
+
+## Frame-Rate-Independent Integration
+
+Running raw `x += vx` per `requestAnimationFrame` callback breaks on 120Hz vs. 60Hz displays. Using a **fixed physics timestep** with an accumulator (the pattern used in this portfolio's cursor trail) guarantees identical motion across refresh rates.
+
+```typescript
+export interface SpringState {
+  value: number;
+  velocity: number;
+}
+
+export function stepSpring(
+  state: SpringState,
+  target: number,
+  dtSeconds: number,
+  stiffness = 380,
+  damping = 32,
+  mass = 0.4,
+): SpringState {
+  const displacement = state.value - target;
+  const springForce = -stiffness * displacement;
+  const dampingForce = -damping * state.velocity;
+  const acceleration = (springForce + dampingForce) / mass;
+
+  // Semi-implicit Euler: update velocity first, then position
+  const nextVelocity = state.velocity + acceleration * dtSeconds;
+  const nextValue = state.value + nextVelocity * dtSeconds;
+
+  return {
+    value: nextValue,
+    velocity: nextVelocity,
+  };
+}
+```
+
+## Settling Without Infinite Loops
+
+A pure spring decays asymptotically and never hits zero exactly. To avoid burning battery in an idle `requestAnimationFrame` loop, check both displacement and velocity against an epsilon threshold:
+
+```typescript
+const settled =
+  Math.abs(target - state.value) < 0.15 &&
+  Math.abs(state.velocity) < 0.15;
+```
+
+Once settled, snap `value = target`, zero `velocity`, and stop scheduling animation frames until the next pointer or scroll event wakes the loop.

@@ -1,0 +1,122 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+
+export function NewsletterSignup() {
+  const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [message, setMessage] = useState("");
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setStatus("submitting");
+    setMessage("");
+
+    try {
+      const response = await fetch("/api/newsletter/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, consent }),
+      });
+
+      const data = (await response.json()) as { message?: string; error?: string };
+      if (!response.ok) {
+        setStatus("error");
+        setMessage(data.error ?? "Subscription could not be completed.");
+        return;
+      }
+
+      setStatus("success");
+      setMessage(data.message ?? "Subscribed. Consent recorded under DPDP v1.0.");
+      setEmail("");
+      setConsent(false);
+    } catch {
+      setStatus("error");
+      setMessage("Network error while submitting. Please try again.");
+    }
+  };
+
+  return (
+    <section
+      aria-labelledby="newsletter-heading"
+      className="mt-16 border border-white/16 bg-[#080808] p-6 md:p-8"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <p className="m-0 text-[.62rem] uppercase tracking-[.16em] text-[#8a8a8a]">
+          Technical Dispatches
+        </p>
+        <Link
+          href="/feed.xml"
+          className="text-[.62rem] uppercase tracking-[.16em] text-[#aaa] no-underline hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+        >
+          RSS Feed ↗
+        </Link>
+      </div>
+
+      <h2
+        id="newsletter-heading"
+        className="mt-3 text-[clamp(1.25rem,2.2vw,1.75rem)] font-semibold tracking-[-.03em] text-white"
+      >
+        Subscribe for new articles and architecture blueprints.
+      </h2>
+
+      <form onSubmit={onSubmit} className="mt-6 grid gap-4">
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <label className="flex-1">
+            <span className="sr-only">Email address</span>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@domain.com"
+              className="min-h-11 w-full border border-white/20 bg-black px-4 text-sm text-white placeholder:text-[#8a8a8a] focus:border-white focus:outline-none"
+            />
+          </label>
+          <button
+            type="submit"
+            disabled={status === "submitting"}
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center border border-white/30 bg-white px-6 text-[.64rem] font-semibold uppercase tracking-[.16em] text-black transition-colors hover:bg-transparent hover:text-white disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+          >
+            {status === "submitting" ? "Recording..." : "Subscribe"}
+          </button>
+        </div>
+
+        <label className="flex cursor-pointer items-start gap-3 text-xs leading-[1.6] text-[#aaa]">
+          <input
+            type="checkbox"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
+            required
+            className="mt-1 size-4 accent-white"
+          />
+          <span>
+            I explicitly consent to receive technical dispatches at this email
+            address under the{" "}
+            <Link
+              href="/privacy"
+              className="border-b border-white/40 text-white no-underline hover:border-white"
+            >
+              DPDP Act 2023 Privacy Notice
+            </Link>
+            . Zero tracking, one-click withdrawal anytime.
+          </span>
+        </label>
+
+        {message && (
+          <p
+            role="status"
+            aria-live="polite"
+            className={`m-0 text-xs ${
+              status === "error" ? "text-red-400" : "text-white"
+            }`}
+          >
+            {message}
+          </p>
+        )}
+      </form>
+    </section>
+  );
+}

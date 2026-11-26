@@ -50,7 +50,6 @@ export const TECH_TOOLS: readonly TechTool[] = [
     name: "React",
     category: "Frontend",
     note: "A component model for building interactive user interfaces.",
-    href: "/articles/react-in-production",
   },
   {
     symbol: "Next",

@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import {
   I_DOT_PATH,
-  INTRO_L_TAIL_PATH,
   MAIN_WORD_PATH,
   POONIA_I_DOT_PATH,
   POONIA_WORD_PATH,

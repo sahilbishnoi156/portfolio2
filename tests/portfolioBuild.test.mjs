@@ -12,12 +12,10 @@ describe("production build SEO, accessibility & SSR verification", () => {
     assert.ok(existsSync(indexPath), "Expected .next/server/app/index.html to exist (run npm run build)");
     const html = readFileSync(indexPath, "utf8");
 
-    // Main content and header must NOT carry inert="" in SSR HTML
     assert.match(html, /<main id="main-content">/);
     assert.doesNotMatch(html, /<main[^>]*inert=/);
     assert.doesNotMatch(html, /<header[^>]*inert=/);
 
-    // Essential portfolio content is present in SSR HTML for crawlers and screen readers
     for (const expectedText of [
       "Sahil Poonia",
       "Based in Rajasthan, India",
@@ -25,7 +23,7 @@ describe("production build SEO, accessibility & SSR verification", () => {
       "Amazon",
       "Software Development Engineer Intern",
       "Wissen Technology",
-      "10+ REST APIs", // even collapsed accordion panel text is in SSR HTML
+      "10+ REST APIs",
       "NRI Public School",
       "Enablerz",
       "Pravli",
@@ -37,12 +35,9 @@ describe("production build SEO, accessibility & SSR verification", () => {
       assert.ok(html.includes(expectedText), `Expected SSR HTML to contain "${expectedText}"`);
     }
 
-    // No broken image placeholders referenced in SSR HTML
     assert.equal(html.includes("og-image.png"), false);
     assert.equal(html.includes("about-photo.jpg"), false);
     assert.ok(html.includes("/opengraph-image"));
-
-    // Noscript safeguard is rendered
     assert.ok(html.includes("<noscript>"));
   });
 
@@ -65,11 +60,14 @@ describe("production build SEO, accessibility & SSR verification", () => {
     assert.ok(Array.isArray(person.knowsAbout) && person.knowsAbout.length >= 30);
   });
 
-  it("generates all internal navigation routes, robots.txt, sitemap.xml, and OG images", () => {
+  it("generates all static and MDX routes, TechArticle schema, DPDP privacy, RSS, robots, and sitemap", () => {
     for (const artifact of [
-      "blueprints.html",
       "articles.html",
-      "articles/react-in-production.html",
+      "articles/hybrid-feed-fanout.html",
+      "articles/spring-physics-explained.html",
+      "blueprints.html",
+      "blueprints/decentralized-clipboard.html",
+      "privacy.html",
       "_not-found.html",
       "robots.txt.body",
       "sitemap.xml.body",
@@ -80,12 +78,43 @@ describe("production build SEO, accessibility & SSR verification", () => {
       );
     }
 
+    // Verify TechArticle schema & KaTeX rendered on article page
+    const articleHtml = readFileSync(
+      join(nextServerApp, "articles", "hybrid-feed-fanout.html"),
+      "utf8",
+    );
+    assert.ok(articleHtml.includes('"@type":"TechArticle"'));
+    assert.ok(articleHtml.includes("katex"));
+
+    // Verify Blueprints page name and collaboration CTA
+    const bpHtml = readFileSync(
+      join(nextServerApp, "blueprints", "decentralized-clipboard.html"),
+      "utf8",
+    );
+    assert.ok(bpHtml.includes("Want to collaborate or build this spec?"));
+
+    // Verify DPDP Privacy page
+    const privacyHtml = readFileSync(join(nextServerApp, "privacy.html"), "utf8");
+    assert.ok(privacyHtml.includes("contact@sahil.dev"));
+    assert.ok(privacyHtml.includes("ip_hash"));
+
+    // Verify robots.txt disallows /api/ and links sitemap
     const robots = readFileSync(join(nextServerApp, "robots.txt.body"), "utf8");
     assert.match(robots, /User-Agent: \*/i);
+    assert.match(robots, /Disallow: \/api\//i);
     assert.match(robots, /Sitemap: https?:\/\/.+\/sitemap\.xml/i);
 
+    // Verify sitemap.xml indexes static and MDX routes
     const sitemap = readFileSync(join(nextServerApp, "sitemap.xml.body"), "utf8");
-    assert.match(sitemap, /<urlset/);
-    assert.match(sitemap, /<loc>https?:\/\/[^<]+<\/loc>/);
+    for (const path of [
+      "/articles",
+      "/articles/hybrid-feed-fanout",
+      "/articles/spring-physics-explained",
+      "/blueprints",
+      "/blueprints/decentralized-clipboard",
+      "/privacy",
+    ]) {
+      assert.ok(sitemap.includes(path), `Expected sitemap.xml to include ${path}`);
+    }
   });
 });
