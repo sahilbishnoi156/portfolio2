@@ -222,9 +222,10 @@ export function AboutPhoto({ hasPhoto }: { hasPhoto: boolean }) {
             src={ABOUT_PHOTO}
             alt="Portrait of Sahil Poonia"
             fill
+            quality={100}
             sizes="(max-width: 50rem) 100vw, 40vw"
             onError={() => setFailed(true)}
-            className="object-cover grayscale contrast-110 transition duration-700 group-hover:scale-[1.03] group-hover:contrast-125 motion-reduce:transition-none"
+            className="object-cover object-[45%_50%] grayscale-90 contrast-110 transition duration-700 group-hover:scale-[1.03] group-hover:contrast-125 motion-reduce:transition-none"
           />
         ) : (
           <div className="absolute inset-0 grid place-content-center gap-2 bg-[linear-gradient(135deg,#181818,#080808)] text-center">

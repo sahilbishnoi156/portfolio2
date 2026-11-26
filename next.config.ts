@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["10.36.48.118"],
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [100, 75, 50],
   },
   turbopack: {
     rules: {
