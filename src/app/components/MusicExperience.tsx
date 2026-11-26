@@ -14,7 +14,7 @@ import {
 } from "react";
 import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
 
-const SRC = "/song.mp3";
+const SRC = "/song_compressed_128k.mp3";
 // Shown in OS media controls. Edit freely.
 const TRACK = { title: "Portfolio soundtrack", artist: "Sahil Poonia" };
 

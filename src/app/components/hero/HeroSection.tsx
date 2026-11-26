@@ -9,7 +9,7 @@ import { HeroArt } from "./HeroArt";
  * Interactive islands (FlickerText, SocialLinks, HeroArt WebGL) hydrate independently.
  */
 export function HeroSection() {
-  preload("/hero-image.png", { as: "image" });
+  preload("/hero-image.avif", { as: "image" });
 
   return (
     <section

@@ -16,7 +16,7 @@ export function HeroArt() {
       fallback={
         <div className="relative h-full w-full">
           <Image
-            src="/hero-image.png"
+            src="/hero-image.avif"
             alt="Monochrome detail of two hands reaching toward each other"
             fill
             sizes="(max-width: 50rem) 100vw, 54vw"
@@ -27,7 +27,7 @@ export function HeroArt() {
     >
       <DitherReveal
         image={{
-          src: "/hero-image.png",
+          src: "/hero-image.avif",
           alt: "Monochrome detail of two hands reaching toward each other",
         }}
         wave={!prefersReducedMotion}

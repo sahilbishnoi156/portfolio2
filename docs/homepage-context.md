@@ -19,7 +19,7 @@ Sizing is primarily responsive, using Tailwind utilities and CSS `clamp()` value
 - [`src/app/globals.css`](../src/app/globals.css) imports Tailwind and holds global scrolling, waveform animation, and custom-cursor styles. Most page layout and appearance live in Tailwind classes in the TSX files.
 - [`src/components/originkit/ui/`](../src/components/originkit/ui/) contains local motion components, including the page's `dither-reveal` and `rising-lines` effects.
 - [`src/app/components/`](../src/app/components/) contains the page's section and interaction components, including `AboutSection`, `TechGrid`, `OutsideWork`, and `ContactSection`.
-- [`public/`](../public/) stores browser-served assets. The hero currently uses `/hero-image.png`; `/song.mp3` is the local music source. `creation-hands.png` is also present but is not the current hero source.
+- [`public/`](../public/) stores browser-served assets. The hero currently uses `/hero-image.avif`; `/song_compressed_128k.mp3` is the local music source.
 
 The project is intentionally client-heavy because its main experience depends on browser APIs, GSAP, Lenis, canvas, and pointer input. Three.js and React Three Fiber remain dependencies, and `RubberSpheres.tsx` remains in the source tree, but the current page renders `TechGrid` instead and does not load the old 3D component. React Three Fiber 9.8.2 internally constructs the deprecated `THREE.Clock`; avoid reintroducing that component until the dependency has migrated to `THREE.Timer`.
 
@@ -51,7 +51,7 @@ On wider screens, the project cards form a pinned horizontal sequence controlled
 
 ### Audio and cursor
 
-- [`MusicExperience.tsx`](../src/app/components/MusicExperience.tsx) owns a React context and one root-layout audio element using `/song.mp3`. Playback only starts after the user activates the control; pausing does not reset playback position.
+- [`MusicExperience.tsx`](../src/app/components/MusicExperience.tsx) owns a React context and one root-layout audio element using `/song_compressed_128k.mp3`. Playback only starts after the user activates the control; pausing does not reset playback position.
 - The provider is mounted in the root layout so audio state survives internal App Router navigation.
 - The five-bar waveform appears immediately before About in the navbar. It follows actual audio playback events, displays loading/error status accessibly, and respects reduced motion.
 - [`LineCursor.tsx`](../src/app/components/LineCursor.tsx) owns the canvas cursor trail and the playback-only waveform cursor. On fine pointers the ordinary cursor is hidden while music plays and replaced by the waveform; the existing trail remains active and becomes a continuous wave while playing. Coarse/touch pointers do not get the custom cursor.

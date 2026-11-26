@@ -5,7 +5,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-const DEFAULT_IMAGE = "/hero-image.png";
+const DEFAULT_IMAGE = "/hero-image.avif";
 
 const DITHER_INDEX: Record<string, number> = {
   bayer8: 0,

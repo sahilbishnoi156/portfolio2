@@ -15,7 +15,7 @@ export const size = {
   width: 1200,
   height: 630,
 };
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 
 const heroImage = await readFile(
   join(process.cwd(), "public/hero-image-og.jpeg"),

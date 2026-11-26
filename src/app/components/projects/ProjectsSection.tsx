@@ -34,7 +34,7 @@ export function ProjectsSection() {
               <span className="whitespace-nowrap">
                 pr
                 <Image
-                  src="/eye.png"
+                  src="/eye.webp"
                   alt=""
                   width={500}
                   height={500}

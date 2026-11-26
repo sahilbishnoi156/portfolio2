@@ -29,7 +29,7 @@ I am Sahil Poonia, a full-stack developer from India pursuing a **B.E. in Comput
   - Custom GLSL Bayer-8 ordered dithering shader on WebGL with pointer ripple/reveal, automatic pause when scrolled off-screen or tab-hidden, reduced-motion static draw mode, and `<img>` fallback if WebGL is unavailable or context is lost.
 - **Physics Ribbon Cursor & Audio-Reactive Waveform (`LineCursor` + `MusicExperience`)**
   - Fine-pointer-only `Float32Array` spring-chain canvas (`28` trails / `18` on `<= 4` CPU cores) with dirty-rectangle clearing and zero per-frame object allocations.
-  - Root-layout `MusicProvider` with Web Audio API `AnalyserNode` (`fftSize: 1024`), gain fade-in/out, OS `MediaSession` controls, and audio-reactive cursor waveform when playing `/song.mp3`.
+  - Root-layout `MusicProvider` with Web Audio API `AnalyserNode` (`fftSize: 1024`), gain fade-in/out, OS `MediaSession` controls, and audio-reactive cursor waveform when playing `/song_compressed_128k.mp3`.
 - **Smooth Scrolling & Pinned Project Sequence (`HomeExperience`)**
   - Synchronizes `Lenis` smooth scrolling with `GSAP ScrollTrigger` via `gsap.ticker` and `gsap.matchMedia()` so desktop viewports (`>= 50rem`) pin and horizontally scrub the Projects track while narrower screens fall back seamlessly to a vertical stack.
 - **Kinetic Micro-Interactions**
@@ -66,7 +66,7 @@ I am Sahil Poonia, a full-stack developer from India pursuing a **B.E. in Comput
 ### Directory Structure
 
 ```text
-├── public/                     # Static public assets served from / (hero-image.png, eye.png, song.mp3, etc.)
+├── public/                     # Static public assets served from / (hero-image.avif, eye.webp, song_compressed_128k.mp3, etc.)
 ├── src/
 │   ├── types/
 │   │   └── portfolio.ts        # Shared TypeScript interfaces (Project, Education, Experience, TechTool, etc.)
@@ -150,7 +150,7 @@ flowchart TD
 ```
 
 - **Server/Client boundary:** `src/app/page.tsx` renders static sections (`HeroSection`, `AboutSection`, `ProjectsSection`, `StackSection`) as React Server Components and passes them as `children` to `HomeExperience` (`"use client"`). Only interactive leaves ship client JavaScript.
-- **Loading & Readiness Strategy:** `HeroSection` calls `ReactDOM.preload("/hero-image.png", { as: "image" })` so the browser begins fetching the WebGL texture immediately while `SignatureStage` draws `"sahil"`. If `heroReady` is still `false` after the stroke draw and `0.48s` hold, `SignatureStage` keeps the completed signature visible with a subtle breathing pulse until `HeroArt` signals readiness (or a `4.5s` safety timeout expires).
+- **Loading & Readiness Strategy:** `HeroSection` calls `ReactDOM.preload("/hero-image.avif", { as: "image" })` so the browser begins fetching the WebGL texture immediately while `SignatureStage` draws `"sahil"`. If `heroReady` is still `false` after the stroke draw and `0.48s` hold, `SignatureStage` keeps the completed signature visible with a subtle breathing pulse until `HeroArt` signals readiness (or a `4.5s` safety timeout expires).
 - **Dynamic Imports:** `RisingLines` in `ContactSection` is loaded via `next/dynamic(..., { ssr: false })` and mounted only when the IntersectionObserver approaches the Contact section and reduced motion is off.
 
 ---
@@ -236,7 +236,7 @@ If omitted, `src/data/site.ts` defaults to `https://sahilpoonia.dev`.
 - **Outside Work:** Add items or `image` paths in `src/data/outside-work.ts`.
 - **Hero artwork / WebGL parameters:** Pass props (`ditherStyle`, `dotSize`, `revealRadius`, `waveSpeed`, `image`) to `<DitherReveal />` in `src/app/components/hero/HeroArt.tsx`.
 - **Handwritten signature SVG paths:** Adjust Bezier path strings in `src/app/components/signaturePaths.ts` and geometry ratios in `src/lib/signatureMath.ts`.
-- **Background music:** Replace `public/song.mp3` and update `TRACK` metadata in `src/app/components/MusicExperience.tsx`.
+- **Background music:** Replace `public/song_compressed_128k.mp3` and update `TRACK` metadata in `src/app/components/MusicExperience.tsx`.
 - **SEO & JSON-LD:** Edit `SITE_DESCRIPTION`, `SITE_TITLE`, and `SITE_URL` in `src/data/site.ts`, page metadata in `src/app/layout.tsx` / `src/app/page.tsx`, and schema graph mapping in `src/lib/seo.ts`.
 
 ---
