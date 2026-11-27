@@ -17,7 +17,7 @@ import type { Education, Experience } from "@/types/portfolio";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const CELL = "px-[clamp(1rem,2vw,1.5rem)] py-[clamp(1rem,2vw,1.5rem)]";
 const LABEL =
-  "m-0 mb-4 text-[.6rem] font-normal uppercase tracking-[.16em] text-[#8a8a8a]";
+  "m-0 mb-4 text-[.75rem] font-normal uppercase tracking-[.16em] text-[#8a8a8a]";
 
 const itemVariants = {
   hidden: { opacity: 0, y: 24 },
@@ -222,7 +222,7 @@ export function AboutSummaryTail({ reduced }: { reduced?: boolean }) {
               >
                 <span
                   aria-hidden="true"
-                  className="mb-1.5 flex items-center justify-between border-b border-white/12 pb-1 font-mono text-[.55rem] uppercase tracking-[.16em] text-[#7a7a7a]"
+                  className="mb-1.5 flex items-center justify-between border-b border-white/12 pb-1 font-mono text-[.68rem] uppercase tracking-[.14em] text-[#7a7a7a]"
                 >
                   <span>RCCB // Note</span>
                   <span>Hardware</span>
@@ -255,7 +255,7 @@ export function AboutSummary() {
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.8, ease: EASE }}
     >
-      <p className="m-0 text-[clamp(1.15rem,2vw,1.75rem)] leading-[1.42] font-medium tracking-[-.03em] text-[#a3a3a3]">
+      <p className="m-0 text-[clamp(1.15rem,2vw,1.9rem)] leading-[1.42] font-medium tracking-[-.03em] text-[#a3a3a3]">
         {renderHighlightedSummary(ABOUT_SUMMARY)}
       </p>
       <AboutSummaryTail reduced={reduced} />
@@ -279,7 +279,7 @@ export function EducationList({ items }: { items: readonly Education[] }) {
             variants={itemVariants}
             className={`group grid grid-cols-[minmax(7rem,.38fr)_1fr] gap-x-[clamp(1rem,3vw,3rem)] gap-y-2 border-b border-white/16 ${CELL} transition-colors duration-300 hover:bg-white/80 motion-reduce:transition-none max-[36rem]:grid-cols-1`}
           >
-            <p className="m-0 text-[.6rem] uppercase leading-[1.7] tracking-[.16em] text-[#8a8a8a] transition-colors group-hover:text-black/70">
+            <p className="m-0 text-[.75rem] uppercase leading-[1.7] tracking-[.14em] text-[#8a8a8a] transition-colors group-hover:text-black/70">
               {item.period}
             </p>
             <div className="min-w-0">
@@ -289,7 +289,7 @@ export function EducationList({ items }: { items: readonly Education[] }) {
               <p className="m-0 mt-3 text-[clamp(.95rem,1.3vw,1.1rem)] leading-[1.4] tracking-[-.01em] text-[#aaa] transition-colors group-hover:text-black/75">
                 {item.degree}, {item.field}
               </p>
-              <p className="m-0 mt-1 text-[.6rem] uppercase tracking-[.16em] text-[#8a8a8a] transition-colors group-hover:text-black/70">
+              <p className="m-0 mt-1 text-[.75rem] uppercase tracking-[.14em] text-[#8a8a8a] transition-colors group-hover:text-black/70">
                 {item.location}
                 {item.grade ? ` · ${item.grade}` : ""}
               </p>
@@ -316,7 +316,7 @@ export function ExperienceList({ items }: { items: readonly Experience[] }) {
         {!hasCurrent && (
           <motion.li
             variants={itemVariants}
-            className="flex items-center gap-3 border-b border-white/16 px-[clamp(1rem,2vw,1.5rem)] py-4 text-[.6rem] uppercase tracking-[.16em]"
+            className="flex items-center gap-3 border-b border-white/16 px-[clamp(1rem,2vw,1.5rem)] py-4 text-[.75rem] uppercase tracking-[.14em]"
           >
             <i
               aria-hidden="true"
@@ -346,7 +346,7 @@ export function ExperienceList({ items }: { items: readonly Experience[] }) {
                   className={`flex w-full cursor-pointer items-start justify-between gap-4 border-0 bg-transparent text-left ${CELL} focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white`}
                 >
                   <span className="block min-w-0 flex-1">
-                    <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[.6rem] uppercase tracking-[.16em] text-[#8a8a8a] transition-colors group-hover:text-black/70">
+                    <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[.75rem] uppercase tracking-[.14em] text-[#8a8a8a] transition-colors group-hover:text-black/70">
                       <span>{item.period}</span>
                       <span>{item.location}</span>
                     </span>
@@ -448,7 +448,7 @@ export function AboutPhoto({ hasPhoto }: { hasPhoto: boolean }) {
             <span className="text-[clamp(1.2rem,2.4vw,2rem)] font-semibold uppercase tracking-[-.04em] text-white/75">
               Sahil Poonia
             </span>
-            <span className="text-[.55rem] uppercase tracking-[.16em] text-white/60">
+            <span className="text-[.72rem] uppercase tracking-[.14em] text-white/60">
               Portrait coming soon
             </span>
           </div>
@@ -475,7 +475,7 @@ export function AboutPhoto({ hasPhoto }: { hasPhoto: boolean }) {
         />
       ))}
 
-      <figcaption className="absolute inset-x-5 bottom-5 flex justify-between gap-2 text-[.58rem] uppercase tracking-[.1em] text-[#aaa] max-[36rem]:text-[.5rem]">
+      <figcaption className="absolute inset-x-5 bottom-5 flex justify-between gap-2 text-[.72rem] uppercase tracking-[.1em] text-[#aaa] max-[36rem]:text-[.68rem]">
         <span>Fig. 01 — Sahil Poonia</span>
         <span>Based in India</span>
       </figcaption>

@@ -39,7 +39,7 @@ function Photo({
               className="absolute inset-0 grid place-content-center bg-[#0d0d0d]"
             >
               <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-white/[.08] via-white/[.03] to-transparent motion-reduce:animate-none" />
-              <span className="relative text-[.55rem] uppercase tracking-[.16em] text-[#8a8a8a]">
+              <span className="relative text-[.72rem] uppercase tracking-[.14em] text-[#8a8a8a]">
                 Loading image…
               </span>
             </div>
@@ -47,7 +47,7 @@ function Photo({
 
           {status === "error" && (
             <div className="absolute inset-0 grid place-content-center gap-1.5 bg-[#0b0b0b] text-center">
-              <span className="text-[.6rem] uppercase tracking-[.16em] text-[#8a8a8a]">
+              <span className="text-[.72rem] uppercase tracking-[.14em] text-[#8a8a8a]">
                 Image unavailable
               </span>
             </div>
@@ -71,7 +71,7 @@ function Photo({
           <span className="text-[clamp(1.2rem,2.4vw,2rem)] font-semibold uppercase tracking-[-.04em] text-white/75">
             {activity.title}
           </span>
-          <span className="text-[.5rem] uppercase tracking-[.16em] text-white/60">
+          <span className="text-[.72rem] uppercase tracking-[.14em] text-white/60">
             Photo coming soon
           </span>
         </div>
@@ -128,7 +128,7 @@ export default function OutsideWork({ reduced }: { reduced?: boolean }) {
       className="min-h-auto overflow-x-clip bg-black px-[clamp(1.25rem,4vw,4rem)] py-[clamp(6rem,13vw,11rem)] max-[36rem]:py-[5.5rem]"
     >
       <div
-        className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 text-[.65rem] uppercase tracking-[.16em]"
+        className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 text-[.75rem] uppercase tracking-[.16em]"
         data-reveal
       >
         <span>04</span>
@@ -174,14 +174,14 @@ export default function OutsideWork({ reduced }: { reduced?: boolean }) {
                       : "text-white"
                 }`}
               >
-                <span className="w-[clamp(1.6rem,3vw,2.6rem)] shrink-0 text-[.65rem] tracking-[.16em] opacity-70">
+                <span className="w-[clamp(1.6rem,3vw,2.6rem)] shrink-0 text-[.75rem] tracking-[.14em] opacity-70">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="text-[clamp(2.6rem,7.5vw,7rem)] tracking-[-.07em] max-[36rem]:text-[clamp(1.8rem,10vw,3rem)]">
                   {a.title}
                 </span>
                 {a.note && (
-                  <span className="hidden text-[.6rem] tracking-[.16em] opacity-70 min-[50rem]:inline">
+                  <span className="hidden text-[.75rem] tracking-[.14em] opacity-70 min-[50rem]:inline">
                     {a.note}
                   </span>
                 )}

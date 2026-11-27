@@ -79,7 +79,7 @@ export default async function BlueprintPage({
   return (
     <SubpageShell>
       <article className="mx-auto w-full max-w-7xl min-w-0">
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/16 pb-4 text-[.62rem] uppercase tracking-[.16em] sm:gap-4 sm:pb-6 sm:text-[.65rem]">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/16 pb-4 text-[.72rem] uppercase tracking-[.14em] sm:gap-4 sm:pb-6 sm:text-[.75rem] sm:tracking-[.16em]">
           <Link
             href="/blueprints"
             className="text-[#aaa] no-underline hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
@@ -93,7 +93,7 @@ export default async function BlueprintPage({
         </div>
 
         <header className="mt-6 sm:mt-10">
-          <div className="flex flex-wrap items-center gap-2 text-[.6rem] uppercase tracking-[.14em] sm:gap-3 sm:text-[.62rem] sm:tracking-[.16em]">
+          <div className="flex flex-wrap items-center gap-2 text-[.72rem] uppercase tracking-[.12em] sm:gap-3 sm:text-[.75rem] sm:tracking-[.14em]">
             <span className="border border-white/30 bg-white/[.05] px-2 py-0.5 font-mono text-white sm:px-2.5 sm:py-1">
               {STATUS_BADGE[bp.status]}
             </span>
@@ -125,7 +125,7 @@ export default async function BlueprintPage({
           aria-labelledby="collab-cta-heading"
           className="mt-10 border border-white/30 bg-[#0b0b0b] p-4 sm:mt-14 sm:p-6 md:p-8"
         >
-          <p className="m-0 text-[.62rem] uppercase tracking-[.16em] text-[#8a8a8a]">
+          <p className="m-0 text-[.72rem] uppercase tracking-[.14em] text-[#8a8a8a]">
             Open Collaboration
           </p>
           <h2
@@ -141,7 +141,7 @@ export default async function BlueprintPage({
           <div className="mt-5 sm:mt-6">
             <a
               href={mailtoHref}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 border border-white bg-white px-6 text-[.64rem] font-semibold uppercase tracking-[.16em] text-black no-underline transition-colors hover:bg-transparent hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 border border-white bg-white px-6 text-[.75rem] font-semibold uppercase tracking-[.14em] text-black no-underline transition-colors hover:bg-transparent hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 sm:w-auto"
             >
               <span>Start collaboration thread</span>
               <span aria-hidden="true">↗</span>

@@ -41,7 +41,7 @@ export default function SiteHeader({
           />
 
           <nav
-            className="flex items-center gap-[clamp(.1rem,1.2vw,1rem)] text-[clamp(.6rem,.8vw,.75rem)] uppercase tracking-[.16em] max-[24rem]:text-[.56rem] max-[24rem]:tracking-[.08em]"
+            className="flex items-center gap-[clamp(.1rem,1.2vw,1rem)] text-[clamp(.72rem,.85vw,.8rem)] uppercase tracking-[.14em] max-[24rem]:text-[.68rem] max-[24rem]:tracking-[.08em]"
             aria-label="Primary navigation"
           >
             <MusicControl />

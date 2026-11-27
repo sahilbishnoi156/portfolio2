@@ -62,7 +62,7 @@ const mdxComponents = {
     return (
       <div className="my-5 overflow-hidden border border-white/16 bg-[#0a0a0a] sm:my-7">
         {lang && (
-          <div className="flex items-center justify-between border-b border-white/16 bg-[#111] px-3 py-1.5 font-mono text-[.6rem] uppercase tracking-[.16em] text-[#999] sm:px-4 sm:py-2 sm:text-[.65rem]">
+          <div className="flex items-center justify-between border-b border-white/16 bg-[#111] px-3 py-1.5 font-mono text-[.7rem] uppercase tracking-[.14em] text-[#999] sm:px-4 sm:py-2 sm:text-[.75rem]">
             <span>{lang}</span>
           </div>
         )}
@@ -92,7 +92,7 @@ const mdxComponents = {
   ),
   th: (props: ComponentPropsWithoutRef<"th">) => (
     <th
-      className="border-b border-white/16 bg-[#111] px-3 py-2 text-[.62rem] uppercase tracking-[.14em] text-[#aaa] sm:px-4 sm:py-2.5 sm:text-[.68rem]"
+      className="border-b border-white/16 bg-[#111] px-3 py-2 text-[.72rem] uppercase tracking-[.12em] text-[#aaa] sm:px-4 sm:py-2.5 sm:text-[.75rem]"
       {...props}
     />
   ),

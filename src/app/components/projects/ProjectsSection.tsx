@@ -31,7 +31,7 @@ export function ProjectsSection() {
         pb-[clamp(2rem,5vh,4rem)] max-[50rem]:h-auto max-[50rem]:min-h-[32svh] max-[50rem]:w-full max-[50rem]:min-w-0 
         max-[50rem]:flex-[0_1_auto] max-[50rem]:px-[clamp(1.25rem,4vw,4rem)] max-[50rem]:pt-[clamp(5rem,10vh,6.5rem)] 
         max-[50rem]:pb-6">
-          <div className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 text-[.65rem] uppercase tracking-[.16em]">
+          <div className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 text-[.75rem] uppercase tracking-[.16em]">
             <span>02</span>
             <span>Projects</span>
           </div>
@@ -73,7 +73,7 @@ export function ProjectsSection() {
             max-[50rem]:pb-6 max-[36rem]:min-h-[62svh] max-[36rem]:grid-rows-[2.5rem_minmax(12rem,1fr)_auto]
             max-[36rem]:gap-3 max-[36rem]:pt-[clamp(4rem,9vh,5rem)] max-[36rem]:pb-5"
           >
-            <div className="flex items-center justify-between border-t border-white/16 text-[.625rem] uppercase tracking-[.14em]">
+            <div className="flex items-center justify-between border-t border-white/16 text-[.75rem] uppercase tracking-[.14em]">
               <span>{project.number}</span>
               {project.year && <span>{project.year}</span>}
             </div>
@@ -83,7 +83,7 @@ export function ProjectsSection() {
               role="img"
               aria-label={`${project.name} interface preview`}
             >
-              <div className="flex h-[2.625rem] items-center gap-[.45rem] border-b border-white/16 px-[.9rem] font-mono text-[.56rem] text-[#8a8a8a]">
+              <div className="flex h-[2.625rem] items-center gap-[.45rem] border-b border-white/16 px-[.9rem] font-mono text-[.72rem] text-[#8a8a8a]">
                 <i
                   aria-hidden="true"
                   className="aspect-square w-[.45rem] rounded-full border border-[#8a8a8a]"
@@ -123,7 +123,7 @@ export function ProjectsSection() {
                 <h3 className="m-0 text-[clamp(1.8rem,3vw,3rem)] tracking-[-.04em] max-[50rem]:text-[clamp(1.6rem,6vw,2.5rem)]">
                   {project.name}
                 </h3>
-                <p className="m-0 text-[.58rem] uppercase tracking-[.14em] text-[#aaa]">
+                <p className="m-0 text-[.75rem] uppercase tracking-[.14em] text-[#aaa]">
                   {project.type}
                 </p>
               </div>
@@ -135,14 +135,14 @@ export function ProjectsSection() {
                 {project.technologies.map((technology) => (
                   <li
                     key={technology}
-                    className="border border-white/16 px-2 py-1 text-[.52rem] uppercase tracking-[.12em] text-[#aaa]"
+                    className="border border-white/16 px-2.5 py-1 text-[.7rem] uppercase tracking-[.1em] text-[#aaa]"
                   >
                     {technology}
                   </li>
                 ))}
               </ul>
 
-              <ul className="m-0 list-disc space-y-1 pl-4 text-[clamp(.78rem,.9vw,.9rem)] leading-[1.4] text-[#aaa]">
+              <ul className="m-0 list-disc space-y-1 pl-4 text-[clamp(.82rem,.95vw,.95rem)] leading-[1.45] text-[#aaa]">
                 {project.highlights.map((highlight) => (
                   <li key={highlight}>{highlight}</li>
                 ))}
@@ -159,7 +159,7 @@ export function ProjectsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${project.name} ${link.label} (opens in a new tab)`}
-                      className="inline-flex min-h-9 items-center gap-2 border border-white/24 px-3 text-[.58rem] uppercase tracking-[.14em] text-white no-underline transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 motion-reduce:transition-none"
+                      className="inline-flex min-h-9 items-center gap-2 border border-white/24 px-3.5 text-[.75rem] uppercase tracking-[.14em] text-white no-underline transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 motion-reduce:transition-none"
                     >
                       {link.label}
                       <span aria-hidden="true">↗</span>

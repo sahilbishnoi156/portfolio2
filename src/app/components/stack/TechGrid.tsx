@@ -116,7 +116,7 @@ export default function TechGrid({ reduced }: { reduced?: boolean }) {
                 type="button"
                 aria-pressed={filter === c}
                 onClick={() => chooseFilter(c)}
-                className={`cursor-pointer border border-white/16 px-4 py-2 text-[.6rem] uppercase tracking-[.16em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                className={`cursor-pointer border border-white/16 px-4 py-2 text-[.72rem] uppercase tracking-[.14em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                   filter === c
                     ? "bg-white text-black"
                     : "bg-transparent text-[#aaa] hover:text-white"
@@ -141,7 +141,7 @@ export default function TechGrid({ reduced }: { reduced?: boolean }) {
               exit={isReduced ? undefined : { opacity: 0, y: -12 }}
               transition={{ duration: isReduced ? 0 : 0.25, ease: EASE }}
             >
-              <div className="flex items-baseline justify-between text-[.6rem] uppercase tracking-[.16em] text-[#8a8a8a]">
+              <div className="flex items-baseline justify-between text-[.75rem] uppercase tracking-[.14em] text-[#8a8a8a]">
                 <span>
                   {active.category}
                   {pinned ? " · pinned" : ""}
@@ -160,7 +160,7 @@ export default function TechGrid({ reduced }: { reduced?: boolean }) {
               {active.href &&
                 (() => {
                   const linkClass =
-                    "mt-5 inline-flex items-center gap-2 border-b border-white/40 pb-1 text-[.6rem] uppercase tracking-[.16em] text-white no-underline transition-[gap,border-color] duration-300 hover:gap-3 hover:border-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+                    "mt-5 inline-flex items-center gap-2 border-b border-white/40 pb-1 text-[.75rem] uppercase tracking-[.14em] text-white no-underline transition-[gap,border-color] duration-300 hover:gap-3 hover:border-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
                   const label = (
                     <>
                       How I use it <span aria-hidden="true">↗</span>
@@ -237,7 +237,7 @@ export default function TechGrid({ reduced }: { reduced?: boolean }) {
                 dimmed ? "opacity-30" : ""
               }`}
             >
-              <span className="absolute left-[.55rem] top-[.5rem] text-[.5rem] tracking-[.1em] opacity-70">
+              <span className="absolute left-[.55rem] top-[.45rem] text-[.68rem] tracking-[.06em] opacity-75">
                 {String(toolIndex + 1).padStart(2, "0")}
               </span>
               <span
@@ -248,7 +248,7 @@ export default function TechGrid({ reduced }: { reduced?: boolean }) {
               >
                 {tool.symbol}
               </span>
-              <span className="absolute inset-x-[.55rem] bottom-[.5rem] truncate text-[.5rem] uppercase tracking-[.08em]">
+              <span className="absolute inset-x-[.5rem] bottom-[.45rem] truncate text-[.66rem] uppercase tracking-[.03em] min-[64rem]:text-[.68rem]">
                 {tool.name}
               </span>
             </button>

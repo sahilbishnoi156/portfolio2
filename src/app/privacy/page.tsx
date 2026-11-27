@@ -23,7 +23,7 @@ export default function PrivacyPage() {
   return (
     <SubpageShell>
       <article className="mx-auto w-full max-w-7xl">
-        <div className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 text-[.65rem] uppercase tracking-[.16em]">
+        <div className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 text-[.75rem] uppercase tracking-[.16em]">
           <span>DPDP</span>
           <span>Privacy Notice</span>
         </div>
@@ -150,13 +150,13 @@ export default function PrivacyPage() {
         <div className="mt-12 flex flex-wrap gap-4 border-t border-white/16 pt-8">
           <Link
             href="/articles"
-            className="inline-flex min-h-11 items-center border border-white/30 px-5 text-[.62rem] uppercase tracking-[.15em] text-white no-underline transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+            className="inline-flex min-h-11 items-center border border-white/30 px-5 text-[.75rem] uppercase tracking-[.14em] text-white no-underline transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
           >
             Back to articles
           </Link>
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center px-5 text-[.62rem] uppercase tracking-[.15em] text-[#aaa] no-underline transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+            className="inline-flex min-h-11 items-center px-5 text-[.75rem] uppercase tracking-[.14em] text-[#aaa] no-underline transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
           >
             Home
           </Link>

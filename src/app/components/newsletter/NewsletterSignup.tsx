@@ -126,12 +126,12 @@ export function NewsletterSignup() {
       )}
 
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="m-0 text-[.62rem] uppercase tracking-[.16em] text-[#8a8a8a]">
+        <p className="m-0 text-[.72rem] uppercase tracking-[.14em] text-[#8a8a8a]">
           Technical Dispatches
         </p>
         <Link
           href="/feed.xml"
-          className="text-[.62rem] uppercase tracking-[.16em] text-[#aaa] no-underline hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+          className="text-[.72rem] uppercase tracking-[.14em] text-[#aaa] no-underline hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
         >
           RSS Feed ↗
         </Link>
@@ -160,7 +160,7 @@ export function NewsletterSignup() {
           <button
             type="submit"
             disabled={!canSubmit}
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center border border-white/30 bg-white px-6 text-[.64rem] font-semibold uppercase tracking-[.16em] text-black transition-colors hover:bg-transparent hover:text-white disabled:cursor-not-allowed disabled:border-white/16 disabled:bg-white/15 disabled:text-white/40 disabled:hover:bg-white/15 disabled:hover:text-white/40 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center border border-white/30 bg-white px-6 text-[.75rem] font-semibold uppercase tracking-[.14em] text-black transition-colors hover:bg-transparent hover:text-white disabled:cursor-not-allowed disabled:border-white/16 disabled:bg-white/15 disabled:text-white/40 disabled:hover:bg-white/15 disabled:hover:text-white/40 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
           >
             {status === "submitting" ? "Recording..." : "Subscribe"}
           </button>

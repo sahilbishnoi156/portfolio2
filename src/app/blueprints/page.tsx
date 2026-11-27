@@ -34,7 +34,7 @@ export default function BlueprintsPage() {
   return (
     <SubpageShell>
       <div className="mx-auto w-full max-w-7xl">
-        <div className="grid grid-cols-[clamp(2.5rem,6vw,5rem)_1fr] border-b border-white/16 pb-4 text-[.62rem] uppercase tracking-[.16em] sm:pb-6 sm:text-[.65rem]">
+        <div className="grid grid-cols-[clamp(2.5rem,6vw,5rem)_1fr] border-b border-white/16 pb-4 text-[.72rem] uppercase tracking-[.14em] sm:pb-6 sm:text-[.75rem] sm:tracking-[.16em]">
           <span>02</span>
           <span>Blueprints</span>
         </div>
@@ -56,7 +56,7 @@ export default function BlueprintsPage() {
                 href={`/blueprints/${bp.slug}`}
                 className="group block py-5 no-underline transition-colors hover:bg-white/[.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white sm:py-8"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[.6rem] uppercase tracking-[.14em] sm:gap-3 sm:text-[.62rem] sm:tracking-[.16em]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[.72rem] uppercase tracking-[.12em] sm:gap-3 sm:text-[.75rem] sm:tracking-[.14em]">
                   <span className="border border-white/30 bg-white/[.05] px-2 py-0.5 font-mono text-white sm:px-2.5 sm:py-1">
                     {STATUS_BADGE[bp.status]}
                   </span>
@@ -79,7 +79,7 @@ export default function BlueprintsPage() {
                     {bp.tech.map((item) => (
                       <span
                         key={item}
-                        className="border border-white/16 px-2 py-0.5 text-[.58rem] uppercase tracking-[.14em] text-[#aaa] sm:px-2.5 sm:py-1 sm:text-[.6rem]"
+                        className="border border-white/16 px-2 py-0.5 text-[.7rem] uppercase tracking-[.1em] text-[#aaa] sm:px-2.5 sm:py-1 sm:text-[.72rem]"
                       >
                         {item}
                       </span>

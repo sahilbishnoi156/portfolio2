@@ -54,7 +54,7 @@ export function ArticlesExplorer({ articles }: { articles: readonly ArticleMeta[
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(opt.value)}
-                className={`cursor-pointer border border-white/16 px-3 py-1.5 text-[.6rem] uppercase tracking-[.14em] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 sm:px-4 sm:py-2 sm:text-[.62rem] sm:tracking-[.16em] ${
+                className={`cursor-pointer border border-white/16 px-3 py-1.5 text-[.72rem] uppercase tracking-[.12em] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 sm:px-4 sm:py-2 sm:text-[.75rem] sm:tracking-[.14em] ${
                   active
                     ? "bg-white text-black"
                     : "bg-transparent text-[#aaa] hover:border-white/40 hover:text-white"
@@ -91,7 +91,7 @@ export function ArticlesExplorer({ articles }: { articles: readonly ArticleMeta[
                 href={`/articles/${article.slug}`}
                 className="group block py-5 no-underline transition-colors hover:bg-white/[.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white sm:py-8"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[.6rem] uppercase tracking-[.14em] text-[#8a8a8a] sm:gap-3 sm:text-[.62rem] sm:tracking-[.16em]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[.72rem] uppercase tracking-[.12em] text-[#8a8a8a] sm:gap-3 sm:text-[.75rem] sm:tracking-[.14em]">
                   <span className="border border-white/20 px-2 py-0.5 text-white sm:px-2.5 sm:py-1">
                     {CATEGORY_LABELS[article.category]}
                   </span>
@@ -114,7 +114,7 @@ export function ArticlesExplorer({ articles }: { articles: readonly ArticleMeta[
                     {article.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[.58rem] uppercase tracking-[.14em] text-[#8a8a8a] sm:text-[.6rem]"
+                        className="text-[.7rem] uppercase tracking-[.12em] text-[#8a8a8a] sm:text-[.72rem]"
                       >
                         #{tag}
                       </span>

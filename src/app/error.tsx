@@ -21,7 +21,7 @@ export default function SegmentError({
   return (
     <main className="flex min-h-[100svh] flex-col items-center justify-center bg-black px-6 text-white">
       <div className="max-w-md text-center">
-        <p className="text-[.65rem] uppercase tracking-[.22em] text-[#8a8a8a]">
+        <p className="text-[.75rem] uppercase tracking-[.2em] text-[#8a8a8a]">
           Unexpected Error
         </p>
         <h1 className="mt-6 text-[clamp(3rem,8vw,6rem)] font-[650] leading-none tracking-[-.075em] uppercase">
@@ -35,14 +35,14 @@ export default function SegmentError({
             <button
               type="button"
               onClick={() => recover()}
-              className="inline-flex min-h-11 cursor-pointer items-center border border-white/30 bg-transparent px-5 text-[.62rem] uppercase tracking-[.15em] text-white transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+              className="inline-flex min-h-11 cursor-pointer items-center border border-white/30 bg-transparent px-5 text-[.75rem] uppercase tracking-[.14em] text-white transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
             >
               Try again
             </button>
           )}
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center px-5 text-[.62rem] uppercase tracking-[.15em] text-[#aaa] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+            className="inline-flex min-h-11 items-center px-5 text-[.75rem] uppercase tracking-[.14em] text-[#aaa] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
           >
             Go home
           </Link>

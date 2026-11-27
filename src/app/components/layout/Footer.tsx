@@ -4,7 +4,7 @@ import Link from "next/link";
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[.3rem]";
 
-const linkStyle = `group inline-flex min-h-11 items-center gap-1.5 px-2 text-[.65rem] uppercase tracking-[.14em] text-[#aaa] no-underline transition-colors hover:text-white motion-reduce:transition-none ${focusRing}`;
+const linkStyle = `group inline-flex min-h-11 items-center gap-1.5 px-2 text-[.75rem] uppercase tracking-[.12em] text-[#aaa] no-underline transition-colors hover:text-white motion-reduce:transition-none ${focusRing}`;
 
 export default function Footer({
   handleBackToTop,
@@ -48,7 +48,7 @@ export default function Footer({
               </li>
             </ul>
           </nav>
-          <p className="mt-2 px-2 text-[.58rem] uppercase tracking-[.14em] text-[#666]">
+          <p className="mt-2 px-2 text-[.72rem] uppercase tracking-[.12em] text-[#777]">
             © {SITE_NAME}
           </p>
         </div>
@@ -56,7 +56,7 @@ export default function Footer({
         <button
           type="button"
           onClick={handleBackToTop}
-          className={`group inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-between gap-6 border border-white/24 bg-transparent px-4 text-[.65rem] uppercase tracking-[.14em] text-white transition-colors hover:bg-white hover:text-black motion-reduce:transition-none ${focusRing}`}
+          className={`group inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-between gap-6 border border-white/24 bg-transparent px-4 text-[.75rem] uppercase tracking-[.12em] text-white transition-colors hover:bg-white hover:text-black motion-reduce:transition-none ${focusRing}`}
         >
           Back to top
           <span

@@ -120,7 +120,7 @@ async function ArticleContent({
       />
 
       <article className="mx-auto w-full max-w-7xl min-w-0">
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/16 pb-4 text-[.62rem] uppercase tracking-[.16em] sm:gap-4 sm:pb-6 sm:text-[.65rem]">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/16 pb-4 text-[.72rem] uppercase tracking-[.14em] sm:gap-4 sm:pb-6 sm:text-[.75rem] sm:tracking-[.16em]">
           <Link
             href="/articles"
             className="text-[#aaa] no-underline hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
@@ -134,7 +134,7 @@ async function ArticleContent({
         </div>
 
         <header className="mt-6 sm:mt-10">
-          <div className="flex flex-wrap items-center gap-2 text-[.6rem] uppercase tracking-[.16em] sm:gap-3 sm:text-[.62rem]">
+          <div className="flex flex-wrap items-center gap-2 text-[.72rem] uppercase tracking-[.12em] sm:gap-3 sm:text-[.75rem]">
             <span className="border border-white/20 px-2 py-0.5 text-white sm:px-2.5 sm:py-1">
               {article.category}
             </span>

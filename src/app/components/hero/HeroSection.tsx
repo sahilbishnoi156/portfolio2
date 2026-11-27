@@ -26,7 +26,7 @@ export function HeroSection() {
 
       {/* Primary copy column */}
       <div className="relative z-[2] max-[50rem]:max-w-[45rem]">
-        <div className="mb-[clamp(1.25rem,3vh,2rem)] flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[clamp(.625rem,.8vw,.75rem)] uppercase leading-relaxed tracking-[.22em] text-[#bbb] max-[36rem]:max-w-96">
+        <div className="mb-[clamp(1.25rem,3vh,2rem)] flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[clamp(.72rem,.88vw,.82rem)] uppercase leading-relaxed tracking-[.2em] text-[#bbb] max-[36rem]:max-w-96">
           <span>Based in Rajasthan, India</span>
           <span className="inline-flex items-center gap-3 text-white">
             <i
@@ -54,7 +54,7 @@ export function HeroSection() {
           <a
             href={RESUME_URL}
             aria-label="Download Sahil Poonia's resume"
-            className="group inline-flex min-h-[clamp(2.75rem,4.4vw,3.5rem)] items-center gap-3 border border-white/30 px-[clamp(.9rem,1.5vw,1.25rem)] text-[.62rem] uppercase tracking-[.15em] text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[.3rem] motion-reduce:transition-none"
+            className="group inline-flex min-h-[clamp(2.75rem,4.4vw,3.5rem)] items-center gap-3 border border-white/30 px-[clamp(.95rem,1.6vw,1.35rem)] text-[.75rem] uppercase tracking-[.14em] text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[.3rem] motion-reduce:transition-none"
           >
             <span>Download resume</span>
             <svg
@@ -93,7 +93,7 @@ export function HeroSection() {
 
       {/* Scroll indicator */}
       <div
-        className="absolute bottom-6 left-[clamp(1.25rem,4vw,4rem)] z-[2] flex items-center gap-3 text-[.6rem] uppercase tracking-[.18em] max-[50rem]:bottom-6"
+        className="absolute bottom-6 left-[clamp(1.25rem,4vw,4rem)] z-[2] flex items-center gap-3 text-[.72rem] uppercase tracking-[.16em] max-[50rem]:bottom-6"
         aria-hidden="true"
       >
         <span>Scroll to explore</span>

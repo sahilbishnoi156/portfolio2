@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { CONTACT_EMAIL } from "@/data/site";
-import { useMediaQuery, useReducedMotionPreference } from "@/hooks/useMediaQuery";
+import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
 import { useScrollToTop } from "../home/HomeContext";
 import { ErrorBoundary } from "../ui/ErrorBoundary";
 import Footer from "../layout/Footer";
@@ -104,7 +104,7 @@ export default function ContactSection({
 
       <div className="relative z-[2] flex flex-1 flex-col">
         <div
-          className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr_auto] border-b border-white/16 pb-6 text-[.65rem] uppercase tracking-[.16em]"
+          className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr_auto] border-b border-white/16 pb-6 text-[.75rem] uppercase tracking-[.16em]"
           data-reveal
         >
           <span>05</span>
@@ -152,7 +152,7 @@ export default function ContactSection({
             <button
               type="button"
               onClick={copyEmail}
-              className={`inline-flex min-h-7 cursor-pointer items-center border-0 bg-transparent px-0 py-1.5 -my-1.5 text-[.6rem] uppercase tracking-[.16em] text-[#999] transition-colors hover:text-white ${focusRing}`}
+              className={`inline-flex min-h-7 cursor-pointer items-center border-0 bg-transparent px-0 py-1.5 -my-1.5 text-[.75rem] uppercase tracking-[.14em] text-[#999] transition-colors hover:text-white ${focusRing}`}
             >
               <span aria-live="polite">{copied ? "Copied ✓" : "Copy email"}</span>
             </button>

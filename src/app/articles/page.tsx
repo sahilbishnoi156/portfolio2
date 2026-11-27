@@ -28,7 +28,7 @@ export default function ArticlesPage() {
   return (
     <SubpageShell>
       <div className="mx-auto w-full max-w-7xl">
-        <div className="grid grid-cols-[clamp(2.5rem,6vw,5rem)_1fr_auto] items-center border-b border-white/16 pb-4 text-[.62rem] uppercase tracking-[.16em] sm:pb-6 sm:text-[.65rem]">
+        <div className="grid grid-cols-[clamp(2.5rem,6vw,5rem)_1fr_auto] items-center border-b border-white/16 pb-4 text-[.72rem] uppercase tracking-[.14em] sm:pb-6 sm:text-[.75rem] sm:tracking-[.16em]">
           <span>01</span>
           <span>Articles</span>
           <Link
