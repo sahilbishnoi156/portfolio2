@@ -204,7 +204,7 @@ export default function OpenGraphImage() {
               letterSpacing: "0.1em",
             }}
           >
-            <span>sahilpooniacorp@gmail.com</span>
+            <span>contact@sahilpoonia.dev</span>
           </div>
         </div>
 

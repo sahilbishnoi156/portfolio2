@@ -1,26 +1,43 @@
-import { createHash } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import {
+  checkRateLimit,
+  extractClientIp,
+  hashIp,
+  isD1Configured,
+  upsertNewsletterSubscriber,
+} from "@/lib/cloudflareD1";
+import {
+  isTurnstileConfigured,
+  verifyTurnstileToken,
+} from "@/lib/turnstile";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONSENT_VERSION = "v1.0-dpdp-2023";
 
-function hashIp(ip: string): string {
-  return createHash("sha256").update(ip).digest("hex");
-}
-
-function extractClientIp(request: NextRequest): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    return forwarded.split(",")[0]?.trim() || "unknown";
-  }
-  return request.headers.get("x-real-ip")?.trim() || "unknown";
-}
-
 export async function POST(request: NextRequest) {
-  let body: { email?: unknown; consent?: unknown };
+  const clientIp = extractClientIp(request.headers);
+  const ipHash = hashIp(clientIp);
+
+  const rate = await checkRateLimit(`subscribe:${ipHash}`, 5, 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Too many subscription attempts. Please wait a moment and try again." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+      },
+    );
+  }
+
+  let body: { email?: unknown; consent?: unknown; turnstileToken?: unknown };
   try {
-    body = (await request.json()) as { email?: unknown; consent?: unknown };
+    body = (await request.json()) as {
+      email?: unknown;
+      consent?: unknown;
+      turnstileToken?: unknown;
+    };
   } catch {
     return NextResponse.json(
       { error: "Invalid JSON request body." },
@@ -49,17 +66,51 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  if (isTurnstileConfigured() || process.env.NODE_ENV === "production") {
+    const validHuman = await verifyTurnstileToken({
+      token: body.turnstileToken,
+      remoteip: clientIp,
+      expectedAction: "newsletter",
+    });
+
+    if (!validHuman) {
+      return NextResponse.json(
+        { error: "Bot verification failed. Please complete the challenge and retry." },
+        { status: 403 },
+      );
+    }
+  }
+
   const consentedAt = new Date().toISOString();
-  const ipHash = hashIp(extractClientIp(request));
+  const unsubscribeToken = randomBytes(24).toString("base64url");
 
-  const auditRecord = {
-    email,
-    consentedAt,
-    consentVersion: CONSENT_VERSION,
-    ipHash,
-  };
+  if (isD1Configured()) {
+    try {
+      await upsertNewsletterSubscriber({
+        email,
+        consentedAt,
+        consentVersion: CONSENT_VERSION,
+        ipHash,
+        unsubscribeToken,
+      });
+    } catch (error) {
+      console.error("[DPDP_D1_UPSERT_ERROR]", error);
+      return NextResponse.json(
+        { error: "Unable to record subscription right now. Please try again later." },
+        { status: 503 },
+      );
+    }
+  } else if (process.env.NODE_ENV === "production") {
+    return NextResponse.json(
+      { error: "Newsletter storage is not configured." },
+      { status: 503 },
+    );
+  }
 
-  console.info("[DPDP_CONSENT_RECORDED]", JSON.stringify(auditRecord));
+  console.info(
+    "[DPDP_CONSENT_RECORDED]",
+    JSON.stringify({ consentedAt, consentVersion: CONSENT_VERSION, ipHash }),
+  );
 
   return NextResponse.json(
     {
@@ -70,7 +121,7 @@ export async function POST(request: NextRequest) {
         consentVersion: CONSENT_VERSION,
         ipHash,
       },
-      unsubscribeUrl: `/api/newsletter/unsubscribe?email=${encodeURIComponent(email)}`,
+      unsubscribeUrl: `/api/newsletter/unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`,
     },
     { status: 201 },
   );

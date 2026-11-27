@@ -32,13 +32,14 @@ describe("production build SEO, accessibility & SSR verification", () => {
       "fan-out-on-write",
       "TypeScript",
       "Next.js",
-      "sahilpooniacorp@gmail.com",
+      "contact@sahilpoonia.dev",
     ]) {
       assert.ok(html.includes(expectedText), `Expected SSR HTML to contain "${expectedText}"`);
     }
 
     assert.equal(html.includes("og-image.png"), false);
-    assert.equal(html.includes("about-photo.jpg"), false);
+    const hasAboutPhoto = existsSync(join(root, "public", "about-photo.jpg"));
+    assert.equal(html.includes("about-photo.jpg"), hasAboutPhoto);
     assert.ok(html.includes("/opengraph-image"));
     assert.ok(html.includes("<noscript>"));
   });
@@ -97,7 +98,7 @@ describe("production build SEO, accessibility & SSR verification", () => {
 
     // Verify DPDP Privacy page
     const privacyHtml = readFileSync(join(nextServerApp, "privacy.html"), "utf8");
-    assert.ok(privacyHtml.includes("sahilpooniacorp@gmail.com"));
+    assert.ok(privacyHtml.includes("contact@sahilpoonia.dev"));
     assert.ok(privacyHtml.includes("ip_hash"));
 
     // Verify robots.txt disallows /api/ and links sitemap

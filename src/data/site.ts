@@ -9,7 +9,7 @@ export const SITE_TITLE = "Sahil Poonia — Full-Stack Developer";
 export const SITE_DESCRIPTION =
   "Sahil Poonia is a full-stack developer based in Rajasthan, India, working with JavaScript, TypeScript, React, Next.js, and Node.js. Former Software Development Engineer Intern at Amazon, looking for a software engineering role.";
 
-export const CONTACT_EMAIL = "sahilpooniacorp@gmail.com";
+export const CONTACT_EMAIL = "contact@sahilpoonia.dev";
 export const RESUME_URL =
   "https://drive.google.com/uc?export=download&id=1S0CW7B-gdtEskTtUwHtRT_-R2OBvfCh7";
 
