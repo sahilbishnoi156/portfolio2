@@ -26,7 +26,7 @@ const listMotion = (reduced: boolean) =>
   ({
     initial: reduced ? false : "hidden",
     whileInView: "show",
-    viewport: { once: true, amount: 0.15 },
+    viewport: { once: true, amount: "some" },
     variants: { show: { transition: { staggerChildren: 0.09 } } },
   }) as const;
 
@@ -38,7 +38,7 @@ export function AboutSummary() {
       className="m-0 max-w-[40rem] text-[clamp(1.3rem,2.4vw,2.1rem)] leading-[1.3] font-medium tracking-[-.035em] text-white"
       initial={reduced ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.8, ease: EASE }}
     >
       {ABOUT_SUMMARY}
@@ -208,10 +208,10 @@ export function AboutPhoto({ hasPhoto }: { hasPhoto: boolean }) {
     <motion.figure
       ref={ref}
       className="group relative m-0 aspect-[4/3.53] w-full overflow-hidden border border-white/16 bg-[#0b0b0b]"
-      initial={reduced ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
+      initial={reduced ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.9, ease: EASE }}
     >
       <motion.div
         className="absolute inset-[-8%]"

@@ -39,6 +39,7 @@ export default function TechGrid({ reduced }: { reduced?: boolean }) {
   const [pinned, setPinned] = useState(false);
 
   const gridRef = useRef<HTMLDivElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
   const gridRectRef = useRef<DOMRect | null>(null);
 
   const onPointerEnter = () => {
@@ -63,12 +64,26 @@ export default function TechGrid({ reduced }: { reduced?: boolean }) {
     if (!pinned) setActive(tool);
   };
 
+  const scrollPreviewIntoView = () => {
+    const el = previewRef.current;
+    if (!el) return;
+    const headerClearance = 96;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < headerClearance || rect.bottom > window.innerHeight) {
+      window.scrollTo({
+        top: Math.max(0, window.scrollY + rect.top - headerClearance),
+        behavior: isReduced ? "auto" : "smooth",
+      });
+    }
+  };
+
   const select = (tool: TechTool) => {
     if (pinned && active.name === tool.name) {
       setPinned(false);
     } else {
       setActive(tool);
       setPinned(true);
+      scrollPreviewIntoView();
     }
   };
 
@@ -114,6 +129,7 @@ export default function TechGrid({ reduced }: { reduced?: boolean }) {
         </div>
 
         <div
+          ref={previewRef}
           aria-live="polite"
           className="min-h-40 border border-white/16 p-[clamp(1rem,2vw,1.5rem)]"
         >
@@ -170,17 +186,17 @@ export default function TechGrid({ reduced }: { reduced?: boolean }) {
         </div>
       </div>
 
-      {/* The whole grid wipes in as one piece, no per-tile flashing */}
+      {/* Reveal with opacity/y and amount:"some" so tall mobile grids never stay clipped */}
       <motion.div
         ref={gridRef}
         onPointerEnter={onPointerEnter}
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}
         className="group/grid relative grid grid-cols-12 border-l border-t border-white/16 max-[50rem]:grid-cols-4"
-        initial={isReduced ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
-        whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1] }}
+        initial={isReduced ? false : { opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.8, ease: EASE }}
       >
         {CELLS.map((toolIndex, i) => {
           if (toolIndex === -1) {
