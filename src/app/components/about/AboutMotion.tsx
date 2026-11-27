@@ -1,14 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
 import {
   ABOUT_PHOTO,
   ABOUT_SUMMARY,
   ABOUT_SUMMARY_TAIL,
+  NLARGECORP_URL,
   OPEN_TO_ROLES,
+  RCCB_TOOLTIP,
 } from "@/data/about";
 import type { Education, Experience } from "@/types/portfolio";
 
@@ -30,20 +32,234 @@ const listMotion = (reduced: boolean) =>
     variants: { show: { transition: { staggerChildren: 0.09 } } },
   }) as const;
 
+type HighlightSegment = {
+  match: string;
+  render: (text: string, key: string) => ReactNode;
+};
+
+const SUMMARY_HIGHLIGHTS: readonly HighlightSegment[] = [
+  {
+    match: "NLargecorp",
+    render: (text, key) => (
+      <a
+        key={key}
+        href={NLARGECORP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group/link inline-flex items-baseline gap-1 border-b border-white/50 text-white hover:text-blue-300 no-underline transition-colors duration-200 hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+      >
+        <span>{text}</span>
+        <svg 
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          fill="none"
+          className="size-7 transition-transform duration-200 group-hover/link:translate-x-1 translate-y-1.5 motion-reduce:transition-none"
+        >
+          <path 
+
+            d="M6.5 13.5L13.5 6.5M13.5 6.5V13.5M13.5 6.5H6.5"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </a>
+    ),
+  },
+  {
+    match: "(that part was fun)",
+    render: (text, key) => (
+      <span key={key} className="italic text-[#d4d4d4]">
+        {text}
+      </span>
+    ),
+  },
+  {
+    match: '"let\'s do it"',
+    render: (text, key) => (
+      <span key={key} className="font-medium text-white">
+        {text}
+      </span>
+    ),
+  },
+  {
+    match: "electronics, sensors and physical AI experiments",
+    render: (text, key) => (
+      <span key={key} className="text-[#e5e5e5]">
+        {text}
+      </span>
+    ),
+  },
+  {
+    match: "LiDAR-based",
+    render: (text, key) => (
+      <span key={key} className="font-medium text-white">
+        {text}
+      </span>
+    ),
+  },
+  {
+    match: "Priorities.",
+    render: (text, key) => (
+      <span
+        key={key}
+        className="text-white "
+      >
+        {text}
+      </span>
+    ),
+  },
+];
+
+function renderHighlightedSummary(text: string): ReactNode[] {
+  let nodes: (string | ReactNode)[] = [text];
+
+  for (const rule of SUMMARY_HIGHLIGHTS) {
+    const nextNodes: (string | ReactNode)[] = [];
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i];
+      if (typeof node !== "string") {
+        nextNodes.push(node);
+        continue;
+      }
+      const idx = node.indexOf(rule.match);
+      if (idx === -1) {
+        nextNodes.push(node);
+        continue;
+      }
+      if (idx > 0) nextNodes.push(node.slice(0, idx));
+      nextNodes.push(rule.render(rule.match, `${rule.match}-${i}`));
+      const rest = node.slice(idx + rule.match.length);
+      if (rest) nextNodes.push(rest);
+    }
+    nodes = nextNodes;
+  }
+
+  return nodes;
+}
+
+export function AboutSummaryTail({ reduced }: { reduced?: boolean }) {
+  const prefersReduced = useReducedMotionPreference();
+  const isReduced = reduced ?? prefersReduced;
+  const [open, setOpen] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+
+  const [tailBefore, tailAfter] = ABOUT_SUMMARY_TAIL.trim().split("RCCB");
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!wrapperRef.current?.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={wrapperRef} className="relative mt-4">
+      <p className="m-0 text-[clamp(.95rem,1.45vw,1.25rem)] leading-[1.45] font-normal tracking-[-.02em] text-[#8a8a8a]">
+        <span aria-hidden="true" className="mr-2 font-mono text-[.85em] text-[#555]">
+          {"//"}
+        </span>
+        {tailBefore}
+        <span
+          className="relative inline-block max-[36rem]:static"
+          onMouseEnter={() => setOpen(true)}
+          onMouseLeave={() => setOpen(false)}
+        >
+          <button
+            type="button"
+            aria-describedby="rccb-tooltip"
+            aria-expanded={open}
+            onFocus={() => setOpen(true)}
+            onBlur={(e) => {
+              if (!wrapperRef.current?.contains(e.relatedTarget as Node)) {
+                setOpen(false);
+              }
+            }}
+            onClick={() => setOpen((prev) => !prev)}
+            className={`cursor-help border-0 border-b border-dotted bg-transparent px-0.5 py-0 font-mono text-[.92em] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 ${
+              open
+                ? "border-white text-white"
+                : "border-white/45 text-[#d4d4d4] hover:border-white hover:text-white"
+            }`}
+          >
+            RCCB
+          </button>
+
+          <AnimatePresence>
+            {open && (
+              <motion.span
+                id="rccb-tooltip"
+                role="tooltip"
+                initial={
+                  isReduced
+                    ? { opacity: 1 }
+                    : { opacity: 0, y: 8, scale: 0.96, filter: "blur(4px)" }
+                }
+                animate={
+                  isReduced
+                    ? { opacity: 1 }
+                    : { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }
+                }
+                exit={
+                  isReduced
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: 6, scale: 0.97, filter: "blur(3px)" }
+                }
+                transition={{ duration: isReduced ? 0 : 0.2, ease: EASE }}
+                className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-3 block w-64 -translate-x-1/2 border border-white/25 bg-[#0a0a0a]/95 px-3.5 py-2.5 text-left shadow-[0_14px_36px_rgba(0,0,0,.9)] backdrop-blur-md max-[36rem]:left-0 max-[36rem]:w-full max-[36rem]:max-w-[18.5rem] max-[36rem]:translate-x-0"
+              >
+                <span
+                  aria-hidden="true"
+                  className="mb-1.5 flex items-center justify-between border-b border-white/12 pb-1 font-mono text-[.55rem] uppercase tracking-[.16em] text-[#7a7a7a]"
+                >
+                  <span>RCCB // Note</span>
+                  <span>Hardware</span>
+                </span>
+                <span className="block text-[.72rem] font-normal tracking-normal text-[#d4d4d4]">
+                  {RCCB_TOOLTIP}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-1.25 left-1/2 size-2.5 -translate-x-1/2 rotate-45 border-b border-r border-white/25 bg-[#0a0a0a] max-[36rem]:hidden"
+                />
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </span>
+        {tailAfter}
+      </p>
+    </div>
+  );
+}
+
 export function AboutSummary() {
   const reduced = useReducedMotionPreference();
 
   return (
-    <motion.p
-      className="m-0 max-w-[40rem] text-[clamp(1.3rem,2.4vw,2.1rem)] leading-[1.3] font-medium tracking-[-.035em] text-white"
+    <motion.div
+      className="relative z-10 text-justify"
       initial={reduced ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.8, ease: EASE }}
     >
-      {ABOUT_SUMMARY}
-      <span className="text-[#8a8a8a]">{ABOUT_SUMMARY_TAIL}</span>
-    </motion.p>
+      <p className="m-0 text-[clamp(1.15rem,2vw,1.75rem)] leading-[1.42] font-medium tracking-[-.03em] text-[#a3a3a3]">
+        {renderHighlightedSummary(ABOUT_SUMMARY)}
+      </p>
+      <AboutSummaryTail reduced={reduced} />
+    </motion.div>
   );
 }
 
@@ -225,7 +441,7 @@ export function AboutPhoto({ hasPhoto }: { hasPhoto: boolean }) {
             quality={100}
             sizes="(max-width: 50rem) 100vw, 40vw"
             onError={() => setFailed(true)}
-            className="object-cover object-[45%_50%] grayscale-90 contrast-110 transition duration-700 group-hover:scale-[1.03] group-hover:contrast-125 motion-reduce:transition-none"
+            className="object-cover object-[45%_50%] grayscale-100 contrast-110 transition duration-700 group-hover:scale-[1.03] group-hover:contrast-125 motion-reduce:transition-none"
           />
         ) : (
           <div className="absolute inset-0 grid place-content-center gap-2 bg-[linear-gradient(135deg,#181818,#080808)] text-center">

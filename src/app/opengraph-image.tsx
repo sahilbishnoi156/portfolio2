@@ -176,7 +176,7 @@ export default function OpenGraphImage() {
           >
             <span>RAJASTHAN, INDIA</span>
             <span style={{ color: "#777777" }}>—</span>
-            <span>FULL-STACK DEVELOPER</span>
+            <span>SOFTWARE &amp; AI ENGINEER</span>
           </div>
 
           <div

@@ -5,9 +5,9 @@ export const SITE_URL =
   "https://sahilpoonia.dev";
 
 export const SITE_NAME = "Sahil Poonia";
-export const SITE_TITLE = "Sahil Poonia — Full-Stack Developer";
+export const SITE_TITLE = "Sahil Poonia | Software & AI Engineer";
 export const SITE_DESCRIPTION =
-  "Sahil Poonia is a full-stack developer based in Rajasthan, India, working with JavaScript, TypeScript, React, Next.js, and Node.js. Former Software Development Engineer Intern at Amazon, looking for a software engineering role.";
+  "Sahil Poonia is a Software and AI Engineer based in Rajasthan, India. Former Amazon SDE building scalable software, AI-enabled products, and physical AI systems.";
 
 export const CONTACT_EMAIL = "contact@sahilpoonia.dev";
 export const RESUME_URL =

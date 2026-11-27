@@ -25,19 +25,47 @@ function Photo({
   className?: string;
   eager?: boolean;
 }) {
+  const [status, setStatus] = useState<"loading" | "loaded" | "error">("loading");
+
   return (
     <div
       className={`relative overflow-hidden border border-white/16 bg-[#0b0b0b] ${className}`}
     >
       {activity.image ? (
-        <Image
-          src={activity.image}
-          alt={activity.alt}
-          loading={eager ? "eager" : undefined}
-          fill
-          sizes="(max-width: 50rem) 90vw, 20rem"
-          className="object-cover grayscale contrast-110"
-        />
+        <>
+          {status === "loading" && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 grid place-content-center bg-[#0d0d0d]"
+            >
+              <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-white/[.08] via-white/[.03] to-transparent motion-reduce:animate-none" />
+              <span className="relative text-[.55rem] uppercase tracking-[.16em] text-[#8a8a8a]">
+                Loading image…
+              </span>
+            </div>
+          )}
+
+          {status === "error" && (
+            <div className="absolute inset-0 grid place-content-center gap-1.5 bg-[#0b0b0b] text-center">
+              <span className="text-[.6rem] uppercase tracking-[.16em] text-[#8a8a8a]">
+                Image unavailable
+              </span>
+            </div>
+          )}
+
+          <Image
+            src={activity.image}
+            alt={activity.alt}
+            loading={eager ? "eager" : undefined}
+            fill
+            sizes="(max-width: 50rem) 90vw, 20rem"
+            onLoad={() => setStatus("loaded")}
+            onError={() => setStatus("error")}
+            className={`object-cover grayscale contrast-110 transition-opacity duration-300 motion-reduce:transition-none ${
+              status === "loaded" ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        </>
       ) : (
         <div className="absolute inset-0 grid place-content-center gap-2 bg-[linear-gradient(135deg,#232323,#080808)] text-center">
           <span className="text-[clamp(1.2rem,2.4vw,2rem)] font-semibold uppercase tracking-[-.04em] text-white/75">

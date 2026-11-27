@@ -26,7 +26,7 @@ export function buildPortfolioJsonLd() {
         name: SITE_NAME,
         url: SITE_URL,
         image: `${SITE_URL}/opengraph-image`,
-        jobTitle: "Full-Stack Developer",
+        jobTitle: "Software and AI Engineer",
         description: SITE_DESCRIPTION,
         email: `mailto:${CONTACT_EMAIL}`,
         nationality: {
@@ -65,8 +65,8 @@ export function buildPortfolioJsonLd() {
         ],
         hasOccupation: {
           "@type": "Occupation",
-          name: "Full-Stack Software Developer",
-          skills: "JavaScript, TypeScript, React, Next.js, Node.js, PostgreSQL, MongoDB, AWS, Docker",
+          name: "Software and AI Engineer",
+          skills: "JavaScript, TypeScript, React, Next.js, Node.js, C, Linux, AI, PostgreSQL, MongoDB, AWS, Docker",
         },
       },
       {

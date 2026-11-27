@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { CONTACT_EMAIL } from "@/data/site";
-import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
+import { useMediaQuery, useReducedMotionPreference } from "@/hooks/useMediaQuery";
 import { useScrollToTop } from "../home/HomeContext";
 import { ErrorBoundary } from "../ui/ErrorBoundary";
 import Footer from "../layout/Footer";
@@ -84,12 +84,12 @@ export default function ContactSection({
       {/* Background: few, slow, white rising lines */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 [mask-image:linear-gradient(to_top,#000_0%,#000_40%,transparent_95%)]"
+        className="pointer-events-none absolute inset-0 z-0 [mask-image:linear-gradient(to_top,#000_0%,#000_40%,transparent_95%)] max-[36rem]:[mask-image:linear-gradient(to_top,#000_0%,#000_60%,transparent_98%)]"
       >
         {inView && !isReduced && (
           <ErrorBoundary>
             <RisingLines
-              particles={30}
+              particles={ 30}
               color="#ffffff"
               riseSpeed={20}
               opacity={50}

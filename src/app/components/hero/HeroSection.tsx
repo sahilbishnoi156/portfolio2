@@ -1,7 +1,9 @@
 import { preload } from "react-dom";
 import FlickerText from "../FlickerText";
 import SocialLinks from "../SocialLinks";
+import { OPEN_TO_ROLES } from "@/data/about";
 import { RESUME_URL } from "@/data/site";
+import { AmazonLogo } from "./AmazonLogo";
 import { HeroArt } from "./HeroArt";
 
 /**
@@ -24,18 +26,28 @@ export function HeroSection() {
 
       {/* Primary copy column */}
       <div className="relative z-[2] max-[50rem]:max-w-[45rem]">
-        <p className="mb-[clamp(1.25rem,3vh,2rem)] text-[clamp(.625rem,.8vw,.75rem)] uppercase leading-relaxed tracking-[.22em] text-[#bbb] max-[36rem]:max-w-96">
-          Based in Rajasthan, India
-        </p>
+        <div className="mb-[clamp(1.25rem,3vh,2rem)] flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[clamp(.625rem,.8vw,.75rem)] uppercase leading-relaxed tracking-[.22em] text-[#bbb] max-[36rem]:max-w-96">
+          <span>Based in Rajasthan, India</span>
+          <span className="inline-flex items-center gap-3 text-white">
+            <i
+              aria-hidden="true"
+              className="block size-1.5 animate-pulse rounded-full bg-white motion-reduce:animate-none"
+            />
+            {OPEN_TO_ROLES}
+          </span>
+        </div>
         <h1 className="sr-only" id="hero-title">
-          Sahil Poonia — Full-Stack Developer
+          Sahil Poonia — Software and AI Engineer
         </h1>
-        <h2 className="mt-[clamp(1.1rem,3vh,2rem)] max-w-[16ch] text-[clamp(2rem,3.8vw,5.25rem)] leading-[.88] font-[650] tracking-[-.075em] uppercase max-[50rem]:max-w-[12ch] max-[50rem]:text-[clamp(3.4rem,11vw,6rem)] max-[36rem]:max-w-[10ch] max-[36rem]:text-[clamp(1.8rem,10vw,3.2rem)]">
-          <FlickerText text="I'm a full-stack developer." />
+        <h2 className="mt-[clamp(1.1rem,3vh,2rem)] max-w-[17ch] text-[clamp(2rem,3.8vw,5.25rem)] leading-[.9] font-[650]  uppercase max-[50rem]:max-w-[14ch] max-[50rem]:text-[clamp(2.8rem,9.5vw,5.25rem)] max-[36rem]:max-w-[12ch] max-[36rem]:text-[clamp(1.85rem,9vw,3rem)]">
+          <FlickerText text="I'm Software & AI Engineer." />
         </h2>
-        <p className="mt-2 max-w-[34rem] text-[clamp(.9rem,1.15vw,1.1rem)] text-[#aaa] max-[36rem]:max-w-[28rem]">
-          I work with JavaScript and TypeScript, mostly using React, Next.js,
-          and Node.js. I&apos;m looking to join a company&apos;s engineering team.
+        <p className="mt-3 max-w-xl text-[clamp(.92rem,1.15vw,1.1rem)] leading-[1.6] text-[#fcfcfc] max-[36rem]:max-w-md">
+          Former <AmazonLogo /> SDE building scalable software, AI-enabled
+          solutions and products worth coming back to.
+          <span className="block text-[#777777]">— for people with{" "}
+            <span className="font-bold text-white">TASTE.</span>
+          </span>
         </p>
 
         <div className="mt-[clamp(1.5rem,4vh,2.5rem)] flex flex-wrap items-center gap-[clamp(.65rem,1.4vw,1.1rem)]">

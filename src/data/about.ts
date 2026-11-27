@@ -2,12 +2,17 @@ import type { Education, Experience } from "@/types/portfolio";
 
 export const ABOUT_PHOTO = "/about-photo.jpg";
 
+export const NLARGECORP_URL = "https://nlargecorp.com";
+
+export const RCCB_TOOLTIP =
+  "I know you're dumb, so an RCCB (Residual Current Circuit Breaker) detects current leaks and cuts power in milliseconds to prevent electrocution.";
+
 export const ABOUT_SUMMARY =
-  "I'm Sahil, a full-stack developer from India. I work across interfaces, APIs, and databases, and recently interned as a software development engineer at Amazon. Off the keyboard, you'll find me on a skateboard or with a guitar.";
+  'I\'m mildly disappointed with myself for spending 9 months learning corporate jargon and 3 years freelancing (that part was fun). Somewhere between the two, I started NLargecorp with friends, who are excellent at saying "let\'s do it" while I do it. Occasionally, I experiment with electronics, sensors and physical AI, and wonder why Dad keeps showing up behind me :). Once spent countless hours building a LiDAR-based intrusion detector to detect someone approaching my room so I could switch to my study tab. Priorities.';
 
-export const ABOUT_SUMMARY_TAIL = " I'm looking for an engineering team to join.";
+export const ABOUT_SUMMARY_TAIL = " How much does an RCCB cost, btw?";
 
-export const OPEN_TO_ROLES = "Looking for a software engineering role";
+export const OPEN_TO_ROLES = "Open to software engineering roles";
 
 export const EDUCATION: readonly Education[] = [
   {

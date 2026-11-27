@@ -19,7 +19,10 @@ describe("production build SEO, accessibility & SSR verification", () => {
     for (const expectedText of [
       "Sahil Poonia",
       "Based in Rajasthan, India",
-      "full-stack developer",
+      "Software and AI Engineer",
+      "Open to software engineering roles",
+      "NLargecorp",
+      "LiDAR",
       "Amazon",
       "Software Development Engineer Intern",
       "Wissen Technology",

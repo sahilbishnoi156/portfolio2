@@ -100,6 +100,34 @@ function __OriginkitBase_RisingLines(props: Props) {
         const cParticle = parseColor(color)
         const cHorizon = parseColor(horizonColor)
 
+        // Pre-bake reusable offscreen sprites so the per-frame loop allocates zero gradients or strings.
+        const blobSprite = document.createElement("canvas")
+        blobSprite.width = 64
+        blobSprite.height = 64
+        const bSpriteCtx = blobSprite.getContext("2d")
+        if (bSpriteCtx) {
+            const half = 32
+            const bGrad = bSpriteCtx.createRadialGradient(half, half, 0, half, half, half)
+            bGrad.addColorStop(0, `rgba(${cParticle[0]},${cParticle[1]},${cParticle[2]},1)`)
+            bGrad.addColorStop(0.4, `rgba(${cParticle[0]},${cParticle[1]},${cParticle[2]},0.45)`)
+            bGrad.addColorStop(1, `rgba(${cParticle[0]},${cParticle[1]},${cParticle[2]},0)`)
+            bSpriteCtx.fillStyle = bGrad
+            bSpriteCtx.fillRect(0, 0, 64, 64)
+        }
+
+        const sparkSprite = document.createElement("canvas")
+        sparkSprite.width = 1
+        sparkSprite.height = 64
+        const sSpriteCtx = sparkSprite.getContext("2d")
+        if (sSpriteCtx) {
+            const sGrad = sSpriteCtx.createLinearGradient(0, 0, 0, 64)
+            sGrad.addColorStop(0, `rgba(${cParticle[0]},${cParticle[1]},${cParticle[2]},0)`)
+            sGrad.addColorStop(0.7, `rgba(${cParticle[0]},${cParticle[1]},${cParticle[2]},1)`)
+            sGrad.addColorStop(1, `rgba(${cParticle[0]},${cParticle[1]},${cParticle[2]},1)`)
+            sSpriteCtx.fillStyle = sGrad
+            sSpriteCtx.fillRect(0, 0, 1, 64)
+        }
+
         // World-scale multiplier — `scale` zooms element sizes. `defaultScale`
         // is 3.5 so the user-facing default reads as "1x". At higher values
         // sparks render taller.
@@ -215,7 +243,6 @@ function __OriginkitBase_RisingLines(props: Props) {
         }
 
         const resize = (entry?: ResizeObserverEntry) => {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2)
             // Prefer the observer's contentRect, then layout box (clientWidth),
             // then getBoundingClientRect. On the Framer canvas
             // getBoundingClientRect can read 0 at setup, pinning the field to
@@ -232,6 +259,7 @@ function __OriginkitBase_RisingLines(props: Props) {
                 container.getBoundingClientRect().height
             const w = Math.max(1, Math.floor(rectW) || 800)
             const h = Math.max(1, Math.floor(rectH) || 400)
+            const dpr = Math.min(window.devicePixelRatio || 1, w < 640 ? 1.5 : 2)
             sizeRef.current = { w, h, dpr }
             canvas.width = Math.floor(w * dpr)
             canvas.height = Math.floor(h * dpr)
@@ -253,6 +281,7 @@ function __OriginkitBase_RisingLines(props: Props) {
             const horizonY = getHorizonY(h)
 
             // (1) Opaque black background — no trails for this look.
+            ctx.globalAlpha = 1
             ctx.globalCompositeOperation = "source-over"
             ctx.fillStyle = "rgb(0,0,0)"
             ctx.fillRect(0, 0, w, h)
@@ -319,27 +348,12 @@ function __OriginkitBase_RisingLines(props: Props) {
                 const cx = bX[i]
                 const cy = bY[i]
                 const r = bR[i]
-                // Tight radial halo — the 0.4 mid-stop pulls the falloff in so
-                // we don't reintroduce a heavy bloom.
-                const bGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r)
                 const aClamped = Math.min(1, a)
-                bGrad.addColorStop(
-                    0,
-                    `rgba(${cParticle[0]},${cParticle[1]},${cParticle[2]},${aClamped})`
-                )
-                bGrad.addColorStop(
-                    0.4,
-                    `rgba(${cParticle[0]},${cParticle[1]},${cParticle[2]},${aClamped * 0.45})`
-                )
-                bGrad.addColorStop(
-                    1,
-                    `rgba(${cParticle[0]},${cParticle[1]},${cParticle[2]},0)`
-                )
-                ctx.fillStyle = bGrad
-                ctx.fillRect(cx - r, cy - r, r * 2, r * 2)
+                ctx.globalAlpha = aClamped
+                ctx.drawImage(blobSprite, cx - r, cy - r, r * 2, r * 2)
                 // Crisp 1px white core for the larger blobs only.
                 if (r > 2.5) {
-                    ctx.fillStyle = `rgba(255,255,255,${aClamped})`
+                    ctx.fillStyle = "#ffffff"
                     ctx.fillRect(Math.floor(cx), Math.floor(cy), 1, 1)
                 }
             }
@@ -365,30 +379,10 @@ function __OriginkitBase_RisingLines(props: Props) {
                 const px = Math.floor(pX[i])
                 const py = Math.floor(pY[i])
                 const lineHeight = pHeight[i]
-                // Vertical alpha gradient — top transparent, lower ~30% full
-                // alpha (near the blob), fading out over the upper 70%.
-                const aClamped = Math.min(1, a)
-                const sGrad = ctx.createLinearGradient(
-                    0,
-                    py,
-                    0,
-                    py + lineHeight
-                )
-                sGrad.addColorStop(
-                    0,
-                    `rgba(${cParticle[0]},${cParticle[1]},${cParticle[2]},0)`
-                )
-                sGrad.addColorStop(
-                    0.7,
-                    `rgba(${cParticle[0]},${cParticle[1]},${cParticle[2]},${aClamped})`
-                )
-                sGrad.addColorStop(
-                    1,
-                    `rgba(${cParticle[0]},${cParticle[1]},${cParticle[2]},${aClamped})`
-                )
-                ctx.fillStyle = sGrad
-                ctx.fillRect(px, py, 1, lineHeight)
+                ctx.globalAlpha = Math.min(1, a)
+                ctx.drawImage(sparkSprite, px, py, 1, lineHeight)
             }
+            ctx.globalAlpha = 1
         }
 
         if (isStatic) {
