@@ -10,8 +10,7 @@ export const SITE_DESCRIPTION =
   "Sahil Poonia is a Software and AI Engineer based in Rajasthan, India. Former Amazon SDE building scalable software, AI-enabled products, and physical AI systems.";
 
 export const CONTACT_EMAIL = "contact@sahilpoonia.dev";
-export const RESUME_URL =
-  "https://drive.google.com/uc?export=download&id=1S0CW7B-gdtEskTtUwHtRT_-R2OBvfCh7";
+export const RESUME_URL = "https://resume.sahilpoonia.dev";
 
 export const NAV_LINKS: readonly NavLink[] = [
   { label: "Blueprints", href: "/blueprints" },
@@ -22,22 +21,22 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
   {
     platform: "linkedin",
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/sahil-poonia",
+    href: "https://linkedin.sahilpoonia.dev",
   },
   {
     platform: "github",
     label: "GitHub",
-    href: "https://github.com/sahilbishnoi156/",
+    href: "https://github.sahilpoonia.dev",
   },
   {
     platform: "x",
     label: "Twitter / X",
-    href: "https://x.com/sahilbishnoi__",
+    href: "https://x.sahilpoonia.dev",
   },
   {
     platform: "leetcode",
     label: "LeetCode",
-    href: "https://leetcode.com/u/sahilpoonia170/",
+    href: "https://leetcode.sahilpoonia.dev",
   },
 ] as const;
 
@@ -45,21 +44,21 @@ export const HERO_SOCIAL_LINKS: readonly SocialLink[] = [
   {
     platform: "github",
     label: "GitHub",
-    href: "https://github.com/sahilbishnoi156/",
+    href: "https://github.sahilpoonia.dev",
   },
   {
     platform: "linkedin",
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/sahil-poonia",
+    href: "https://linkedin.sahilpoonia.dev",
   },
   {
     platform: "x",
     label: "Twitter / X",
-    href: "https://x.com/sahilbishnoi__",
+    href: "https://x.sahilpoonia.dev",
   },
   {
     platform: "leetcode",
     label: "LeetCode",
-    href: "https://leetcode.com/u/sahilpoonia170/",
+    href: "https://leetcode.sahilpoonia.dev",
   },
 ] as const;
