@@ -37,6 +37,16 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
+  alternates: {
+    types: {
+      "application/rss+xml": [
+        {
+          url: "/feed.xml",
+          title: `${SITE_NAME} — Technical Articles`,
+        },
+      ],
+    },
+  },
   formatDetection: {
     email: false,
     address: false,
