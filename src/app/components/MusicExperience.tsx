@@ -39,7 +39,10 @@ interface MusicContextValue {
   isPlaying: boolean;
   isLoading: boolean;
   hasError: boolean;
+  volume: number;
   togglePlayback: () => void;
+  seekBy: (seconds: number) => void;
+  adjustVolume: (delta: number) => number;
   /** True while the audio analyser is live (never under reduced motion). */
   reactive: boolean;
   /** Smoothed levels, 0..1: indexes 0-4 are the five bands, index 5 is the overall level. */
@@ -71,6 +74,8 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [graphReady, setGraphReady] = useState(false);
+  const [volume, setVolume] = useState(1);
+  const volumeRef = useRef(1);
   const reduced = useReducedMotionPreference();
   const reactive = graphReady && !reduced;
 
@@ -135,7 +140,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 1024;
       analyser.smoothingTimeConstant = 0.8;
-      gain.gain.value = intentRef.current ? 1 : 0;
+      gain.gain.value = intentRef.current ? volumeRef.current : 0;
 
       source.connect(gain);
       gain.connect(analyser);
@@ -187,7 +192,8 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
     const ctx = ctxRef.current;
     if (ctx && ctx.state !== "running") void ctx.resume().catch(noop);
-    rampGain(1, FADE_IN);
+    audio.volume = volumeRef.current;
+    rampGain(volumeRef.current, FADE_IN);
 
     void audio.play().catch(() => {
       if (playAttemptRef.current !== attempt) return;
@@ -198,6 +204,30 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     });
     void setupGraph(); // after play(), so the user gesture is already spent on playback
   }, [clearFade, rampGain, setupGraph]);
+
+  const seekBy = useCallback((seconds: number) => {
+    const audio = audioRef.current;
+    if (!audio || audio.readyState === 0) return;
+    const duration = Number.isFinite(audio.duration) ? audio.duration : Infinity;
+    audio.currentTime = Math.max(0, Math.min(duration, audio.currentTime + seconds));
+  }, []);
+
+  const adjustVolume = useCallback(
+    (delta: number): number => {
+      const next = Math.max(0, Math.min(1, Math.round((volumeRef.current + delta) * 10) / 10));
+      volumeRef.current = next;
+      setVolume(next);
+      const audio = audioRef.current;
+      if (audio) {
+        audio.volume = next;
+      }
+      if (intentRef.current) {
+        rampGain(next, 0.08);
+      }
+      return next;
+    },
+    [rampGain],
+  );
 
   const prewarm = useCallback(() => {
     const audio = audioRef.current;
@@ -276,11 +306,27 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     session.setActionHandler("pause", () => {
       if (intentRef.current) togglePlayback();
     });
+    session.setActionHandler("seekbackward", (details) => {
+      seekBy(-(details?.seekOffset ?? 5));
+    });
+    session.setActionHandler("seekforward", (details) => {
+      seekBy(details?.seekOffset ?? 5);
+    });
+    session.setActionHandler("seekto", (details) => {
+      const audio = audioRef.current;
+      if (typeof details?.seekTime === "number" && audio && audio.readyState > 0) {
+        const duration = Number.isFinite(audio.duration) ? audio.duration : Infinity;
+        audio.currentTime = Math.max(0, Math.min(duration, details.seekTime));
+      }
+    });
     return () => {
       session.setActionHandler("play", null);
       session.setActionHandler("pause", null);
+      session.setActionHandler("seekbackward", null);
+      session.setActionHandler("seekforward", null);
+      session.setActionHandler("seekto", null);
     };
-  }, [togglePlayback]);
+  }, [seekBy, togglePlayback]);
 
   useEffect(() => {
     if ("mediaSession" in navigator) {
@@ -301,13 +347,27 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       isPlaying,
       isLoading,
       hasError,
+      volume,
       togglePlayback,
+      seekBy,
+      adjustVolume,
       reactive,
       levelsRef,
       subscribeLevels,
       prewarm,
     }),
-    [hasError, isLoading, isPlaying, prewarm, reactive, subscribeLevels, togglePlayback],
+    [
+      adjustVolume,
+      hasError,
+      isLoading,
+      isPlaying,
+      prewarm,
+      reactive,
+      seekBy,
+      subscribeLevels,
+      togglePlayback,
+      volume,
+    ],
   );
 
   return (
@@ -519,10 +579,12 @@ export function MusicControl() {
       <button
         type="button"
         className="inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        aria-label={label}
+        aria-label={`${label} (M)`}
+        aria-keyshortcuts="m"
         aria-pressed={isPlaying}
         aria-busy={isLoading}
         aria-describedby="music-playback-status"
+        title={`${label} (M)`}
         onClick={togglePlayback}
         onPointerEnter={prewarm}
         onFocus={prewarm}

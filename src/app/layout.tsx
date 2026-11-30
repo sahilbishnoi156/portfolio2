@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import KeyboardControls from "./components/KeyboardControls";
 import { MusicProvider } from "./components/MusicExperience";
 import { StructuredData } from "./components/StructuredData";
 import {
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <StructuredData />
         <MusicProvider>
           {children}
+          <KeyboardControls />
         </MusicProvider>
       </body>
     </html>

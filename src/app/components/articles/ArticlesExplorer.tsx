@@ -70,6 +70,8 @@ export function ArticlesExplorer({ articles }: { articles: readonly ArticleMeta[
           <span className="sr-only">Search articles</span>
           <input
             type="search"
+            data-article-search="true"
+            aria-keyshortcuts="/"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search articles or tags..."

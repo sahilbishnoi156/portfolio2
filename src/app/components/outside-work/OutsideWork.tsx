@@ -124,6 +124,7 @@ export default function OutsideWork({ reduced }: { reduced?: boolean }) {
 
   return (
     <section
+      id="outside-work"
       aria-labelledby="outside-work-heading"
       className="min-h-auto overflow-x-clip bg-black px-[clamp(1.25rem,4vw,4rem)] py-[clamp(6rem,13vw,11rem)] max-[36rem]:py-[5.5rem]"
     >

@@ -218,21 +218,21 @@ export function AboutSummaryTail({ reduced }: { reduced?: boolean }) {
                     : { opacity: 0, y: 6, scale: 0.97, filter: "blur(3px)" }
                 }
                 transition={{ duration: isReduced ? 0 : 0.2, ease: EASE }}
-                className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-3 block w-64 -translate-x-1/2 border border-white/25 bg-[#0a0a0a]/95 px-3.5 py-2.5 text-left shadow-[0_14px_36px_rgba(0,0,0,.9)] backdrop-blur-md max-[36rem]:left-0 max-[36rem]:w-full max-[36rem]:max-w-[18.5rem] max-[36rem]:translate-x-0"
+                className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-3.5 block w-[22rem] -translate-x-1/2 border border-white/25 bg-[#0a0a0a]/95 px-5 py-4 text-left shadow-[0_14px_36px_rgba(0,0,0,.9)] backdrop-blur-md max-[36rem]:left-0 max-[36rem]:w-full max-[36rem]:max-w-[22rem] max-[36rem]:translate-x-0"
               >
                 <span
                   aria-hidden="true"
-                  className="mb-1.5 flex items-center justify-between border-b border-white/12 pb-1 font-mono text-[.68rem] uppercase tracking-[.14em] text-[#7a7a7a]"
+                  className="mb-2.5 flex items-center justify-between border-b border-white/12 pb-1.5 font-mono text-[.82rem] uppercase tracking-[.15em] text-[#7a7a7a]"
                 >
                   <span>RCCB // Note</span>
                   <span>Hardware</span>
                 </span>
-                <span className="block text-[.72rem] font-normal tracking-normal text-[#d4d4d4]">
+                <span className="block text-[.92rem] leading-[1.55] font-normal tracking-normal text-[#d4d4d4]">
                   {RCCB_TOOLTIP}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-1.25 left-1/2 size-2.5 -translate-x-1/2 rotate-45 border-b border-r border-white/25 bg-[#0a0a0a] max-[36rem]:hidden"
+                  className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-b border-r border-white/25 bg-[#0a0a0a] max-[36rem]:hidden"
                 />
               </motion.span>
             )}
