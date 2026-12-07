@@ -90,7 +90,8 @@ export default function OutsideWork({ reduced }: { reduced?: boolean }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const listRef = useRef<HTMLUListElement>(null);
-  const listRectRef = useRef<DOMRect | null>(null);
+  const previewCardRef = useRef<HTMLDivElement>(null);
+  const lastPointerTypeRef = useRef<string>("mouse");
 
   // Cursor position relative to the list, smoothed with springs, tilt from velocity.
   const x = useMotionValue(0);
@@ -104,23 +105,31 @@ export default function OutsideWork({ reduced }: { reduced?: boolean }) {
 
   const place = (e: React.PointerEvent, jump: boolean) => {
     if (e.pointerType !== "mouse" || !listRef.current) return;
-    if (jump || !listRectRef.current) {
-      listRectRef.current = listRef.current.getBoundingClientRect();
-    }
-    const r = listRectRef.current;
-    const px = e.clientX - r.left;
+    // Measure fresh on each pointer move so scrolling never leaves a stale rect.
+    const r = listRef.current.getBoundingClientRect();
+    const cardW = previewCardRef.current?.offsetWidth ?? 260;
+    const minX = cardW / 2;
+    const maxX = Math.max(minX, r.width - cardW / 2);
+
+    const rawX = e.clientX - r.left;
+    const px = Math.min(maxX, Math.max(minX, rawX));
     const py = e.clientY - r.top;
-    x.set(px);
-    y.set(py);
+
     if (jump) {
+      // Jump motion values before springs so initial pointer entry does not spike velocity tilt.
+      x.jump(px);
+      y.jump(py);
       sx.jump(px);
       sy.jump(py);
+    } else {
+      x.set(px);
+      y.set(py);
     }
   };
 
-  // Hover-capable devices: the follower photo. Touch and keyboard: an inline photo under the row.
-  const inlineIndex = canHover ? kbIndex : openIndex;
-  const focusIndex = canHover ? (hovered ?? kbIndex) : openIndex;
+  // Never show an expanded inline card simultaneously alongside the floating mouse preview.
+  const inlineIndex = hovered !== null ? null : (openIndex ?? kbIndex);
+  const focusIndex = hovered ?? inlineIndex;
 
   return (
     <section
@@ -143,10 +152,15 @@ export default function OutsideWork({ reduced }: { reduced?: boolean }) {
       <ul
         ref={listRef}
         className="relative m-0 list-none p-0 pt-[clamp(2.5rem,6vw,5rem)]"
-        onPointerEnter={(e) => place(e, true)}
-        onPointerMove={(e) => place(e, false)}
+        onPointerEnter={(e) => {
+          lastPointerTypeRef.current = e.pointerType;
+          place(e, true);
+        }}
+        onPointerMove={(e) => {
+          lastPointerTypeRef.current = e.pointerType;
+          place(e, false);
+        }}
         onPointerLeave={() => {
-          listRectRef.current = null;
           setHovered(null);
         }}
       >
@@ -159,14 +173,42 @@ export default function OutsideWork({ reduced }: { reduced?: boolean }) {
               <button
                 type="button"
                 aria-expanded={inlineIndex === i}
-                onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(i)}
-                onFocus={(e) =>
-                  e.currentTarget.matches(":focus-visible") && setKbIndex(i)
-                }
+                onPointerDown={(e) => {
+                  lastPointerTypeRef.current = e.pointerType;
+                }}
+                onPointerEnter={(e) => {
+                  lastPointerTypeRef.current = e.pointerType;
+                  if (e.pointerType !== "mouse") return;
+                  setHovered(i);
+                  setOpenIndex(null);
+                  setKbIndex(null);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType !== "mouse") return;
+                  setHovered((prev) => (prev === i ? null : prev));
+                }}
+                onFocus={(e) => {
+                  if (!e.currentTarget.matches(":focus-visible")) return;
+                  setHovered(null);
+                  setKbIndex(i);
+                }}
                 onBlur={() => setKbIndex(null)}
-                onClick={() =>
-                  !canHover && setOpenIndex(openIndex === i ? null : i)
-                }
+                onClick={(e) => {
+                  const isKeyboard = e.nativeEvent.detail === 0;
+                  const isTouchOrCoarse =
+                    !canHover || lastPointerTypeRef.current !== "mouse";
+
+                  if (isKeyboard) {
+                    setHovered(null);
+                    setKbIndex((prev) => (prev === i ? null : i));
+                    return;
+                  }
+
+                  if (isTouchOrCoarse) {
+                    setHovered(null);
+                    setOpenIndex((prev) => (prev === i ? null : i));
+                  }
+                }}
                 className={`flex w-full cursor-pointer items-baseline gap-[clamp(.75rem,2vw,2rem)] border-0 border-b border-white/16 bg-transparent py-[clamp(.7rem,1.5vw,1.2rem)] text-left uppercase leading-none transition-[padding,color] duration-300 motion-reduce:transition-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white ${
                   isActive
                     ? "pl-[2.5vw] text-white"
@@ -228,6 +270,7 @@ export default function OutsideWork({ reduced }: { reduced?: boolean }) {
           >
             <div className="-translate-x-1/2 -translate-y-1/2">
               <motion.div
+                ref={previewCardRef}
                 className="relative aspect-[4/5] w-[clamp(11rem,20vw,19rem)]"
                 initial={false}
                 animate={{
@@ -242,7 +285,7 @@ export default function OutsideWork({ reduced }: { reduced?: boolean }) {
                 {OUTSIDE_ACTIVITIES.map((a, i) => (
                   <div
                     key={a.title}
-                    className="absolute inset-0"
+                    className="absolute inset-0 transition-opacity duration-200 ease-out motion-reduce:transition-none"
                     style={{ opacity: hovered === i ? 1 : 0 }}
                   >
                     <Photo activity={a} eager className="h-full w-full" />

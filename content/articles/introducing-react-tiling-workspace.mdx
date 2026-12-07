@@ -144,9 +144,16 @@ yarn add react-tiling-workspace
   </TabItem>
 </CodeTabs>
 
+Import the required stylesheet inside your Tailwind CSS entry file (`globals.css`):
+
+```css
+@import "tailwindcss";
+@import "react-tiling-workspace/theme.css";
+```
+
 <Steps>
-  <Step number="01" title="Install it">
-    One command, no 47-step setup guide. If it takes longer than a coffee, tell me and I'll fix the docs.
+  <Step number="01" title="Install & import theme CSS">
+    Run the install command and add `@import "react-tiling-workspace/theme.css";` in your Tailwind CSS setup.
   </Step>
   <Step number="02" title="Break the layout">
     Drag a panel to an edge, then push a divider past the threshold and watch it snap-fold.
@@ -157,7 +164,7 @@ yarn add react-tiling-workspace
 </Steps>
 
 <Callout type="tip" title="Best viewed twice">
-  Open the [live demo](https://nlargecorp.com/react-tiling-workspace/demo) on your laptop, then again on your phone. The difference is the whole point of this post.
+  Open the [live demo](https://products.nlargecorp.com/react-tiling-workspace/demo) on your laptop, then again on your phone. The difference is the whole point of this post.
 </Callout>
 
 {/* MEME SLOT 3: "npm install" vs. a dev staring at a 200-line config. */}

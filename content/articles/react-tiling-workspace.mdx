@@ -111,12 +111,18 @@ For Next.js App Router performance, interactive client code is split cleanly fro
 - `react-tiling-workspace/shortcuts`
 - `react-tiling-workspace/theme.css` (default *Paper & Ink* palette via `--rtw-*` CSS variables)
 
-Dropping it into React takes ~10 lines:
+Dropping it into React takes two quick steps — import the theme stylesheet in your Tailwind CSS file:
+
+```css
+@import "tailwindcss";
+@import "react-tiling-workspace/theme.css";
+```
+
+Then mount `TilingWorkspace`:
 
 ```tsx
 "use client";
 
-import "react-tiling-workspace/theme.css";
 import { TilingWorkspace } from "react-tiling-workspace";
 
 export function AppWorkspace() {
@@ -137,8 +143,8 @@ export function AppWorkspace() {
 ## Try It / Break It / Roast It
 
 <LinkRow>
-  <ActionLink label="Live" href="https://nlargecorp.com/react-tiling-workspace/demo" />
-  <ActionLink label="Overview" href="https://nlargecorp.com/react-tiling-workspace" />
+  <ActionLink label="Live" href="https://products.nlargecorp.com/react-tiling-workspace/demo" />
+  <ActionLink label="Overview" href="https://products.nlargecorp.com/react-tiling-workspace" />
   <ActionLink label="Code" href="https://github.com/sahilbishnoi156/react-tiling-workspace" />
   <ActionLink label="X" href="https://x.sahilpoonia.dev" />
 </LinkRow>
