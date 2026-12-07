@@ -13,6 +13,7 @@ import {
 import { OUTSIDE_ACTIVITIES } from "@/data/outside-work";
 import { useMediaQuery, useReducedMotionPreference } from "@/hooks/useMediaQuery";
 import type { OutsideActivity } from "@/types/portfolio";
+import { ArrowUpRightIcon } from "../icons/InterfaceIcons";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -68,7 +69,7 @@ function Photo({
         </>
       ) : (
         <div className="absolute inset-0 grid place-content-center gap-2 bg-[linear-gradient(135deg,#232323,#080808)] text-center">
-          <span className="text-[clamp(1.2rem,2.4vw,2rem)] font-semibold uppercase tracking-[-.04em] text-white/75">
+          <span className="font-display text-[clamp(1.2rem,2.4vw,2rem)] font-semibold uppercase tracking-[-.04em] text-white/75">
             {activity.title}
           </span>
           <span className="text-[.72rem] uppercase tracking-[.14em] text-white/60">
@@ -138,7 +139,7 @@ export default function OutsideWork({ reduced }: { reduced?: boolean }) {
       className="min-h-auto overflow-x-clip bg-black px-[clamp(1.25rem,4vw,4rem)] py-[clamp(6rem,13vw,11rem)] max-[36rem]:py-[5.5rem]"
     >
       <div
-        className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 text-[.75rem] uppercase tracking-[.16em]"
+        className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 font-semibold uppercase tracking-[.06em]"
         data-reveal
       >
         <span>04</span>
@@ -220,7 +221,7 @@ export default function OutsideWork({ reduced }: { reduced?: boolean }) {
                 <span className="w-[clamp(1.6rem,3vw,2.6rem)] shrink-0 text-[.75rem] tracking-[.14em] opacity-70">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="text-[clamp(2.6rem,7.5vw,7rem)] tracking-[-.07em] max-[36rem]:text-[clamp(1.8rem,10vw,3rem)]">
+                <span className="font-display text-[clamp(2.6rem,7.5vw,7rem)] tracking-[-.07em] max-[36rem]:text-[clamp(1.8rem,10vw,3rem)]">
                   {a.title}
                 </span>
                 {a.note && (
@@ -228,8 +229,8 @@ export default function OutsideWork({ reduced }: { reduced?: boolean }) {
                     {a.note}
                   </span>
                 )}
-                <sup aria-hidden="true" className="ml-auto text-[.75rem] tracking-normal">
-                  ↗
+                <sup aria-hidden="true" className="ml-auto inline-flex items-center tracking-normal">
+                  <ArrowUpRightIcon />
                 </sup>
               </button>
 

@@ -16,7 +16,7 @@ export function ProjectsSection() {
       className="bg-[#0a0a0a] px-[clamp(1.25rem,4vw,4rem)] py-[clamp(4.5rem,7vw,6.5rem)]"
     >
       <div
-        className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-5 text-[.75rem] uppercase tracking-[.16em]"
+        className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-5 font-semibold uppercase tracking-[.06em]"
         data-reveal
       >
         <span>02</span>

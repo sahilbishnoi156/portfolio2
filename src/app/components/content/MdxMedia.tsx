@@ -3,7 +3,7 @@ import { Children, type ReactNode } from "react";
 import { assertMdxAsset } from "@/lib/mdxAssetGuard";
 import { MdxVideoClient, VideoGalleryProvider } from "./MdxInteractive";
 
-type AspectPreset = "16/9" | "16/10" | "4/3" | "1/1" | "21/9";
+type AspectPreset = "16/9" | "16/10" | "4/3" | "1/1" | "21/9" | "9/16";
 
 const ASPECT_CSS: Record<AspectPreset, string> = {
   "16/9": "16 / 9",
@@ -11,6 +11,7 @@ const ASPECT_CSS: Record<AspectPreset, string> = {
   "4/3": "4 / 3",
   "1/1": "1 / 1",
   "21/9": "21 / 9",
+  "9/16": "9 / 16",
 };
 
 export interface VideoGalleryItem {
@@ -19,6 +20,8 @@ export interface VideoGalleryItem {
   title?: string;
   caption?: string;
   aspect?: AspectPreset;
+  fit?: "cover" | "contain";
+  maxWidth?: string;
   autoplay?: boolean;
   loop?: boolean;
   muted?: boolean;
@@ -69,7 +72,7 @@ export function MdxImage({
         />
       </div>
       {caption && (
-        <figcaption className="mt-2 font-mono text-[.72rem] tracking-[.06em] text-[#8a8a8a]">
+        <figcaption className="mt-2 text-[.72rem] tracking-[.06em] text-[#8a8a8a]">
           {caption}
         </figcaption>
       )}
@@ -87,6 +90,8 @@ export function MdxVideo({
   title,
   caption,
   aspect = "16/9",
+  fit = "cover",
+  maxWidth,
   autoplay = false,
   loop = true,
   muted = true,
@@ -105,6 +110,8 @@ export function MdxVideo({
       title={title}
       caption={caption}
       aspect={ASPECT_CSS[aspect] ?? "16 / 9"}
+      fit={fit}
+      maxWidth={maxWidth}
       autoplay={autoplay}
       loop={loop}
       muted={muted}
@@ -149,7 +156,7 @@ export function VideoGallery({
       <section className="my-6 overflow-hidden border border-white/16 bg-[#080808] sm:my-8">
         {heading && (
           <header className="border-b border-white/16 bg-[#111] px-4 py-2.5 sm:px-5">
-            <p className="m-0 font-mono text-[.72rem] uppercase tracking-[.14em] text-[#ccc]">
+            <p className="m-0 text-xs font-semibold uppercase tracking-[.06em] text-[#ccc]">
               {heading}
             </p>
           </header>
@@ -170,7 +177,7 @@ export function VideoGallery({
   return (
     <section className="my-6 sm:my-8">
       {heading && (
-        <p className="m-0 mb-3 border-b border-white/12 pb-2 font-mono text-[.72rem] uppercase tracking-[.14em] text-[#ccc]">
+        <p className="m-0 mb-3 border-b border-white/12 pb-2 text-xs font-semibold uppercase tracking-[.06em] text-[#ccc]">
           {heading}
         </p>
       )}
@@ -218,7 +225,7 @@ export function MdxGif({
         />
       </div>
       {caption && (
-        <figcaption className="mt-2 font-mono text-[.72rem] tracking-[.06em] text-[#8a8a8a]">
+        <figcaption className="mt-2 text-[.72rem] tracking-[.06em] text-[#8a8a8a]">
           {caption}
         </figcaption>
       )}
@@ -270,7 +277,7 @@ export function MdxSvg({
         />
       </div>
       {caption && (
-        <figcaption className="mt-2 font-mono text-[.72rem] tracking-[.06em] text-[#8a8a8a]">
+        <figcaption className="mt-2 text-[.72rem] tracking-[.06em] text-[#8a8a8a]">
           {caption}
         </figcaption>
       )}

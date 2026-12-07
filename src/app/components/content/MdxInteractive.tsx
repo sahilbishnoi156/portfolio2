@@ -14,6 +14,7 @@ import {
   type ReactNode,
 } from "react";
 import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
+import { CheckIcon } from "../icons/InterfaceIcons";
 
 const InsideCodeTabsContext = createContext(false);
 const InsideVideoGalleryContext = createContext(false);
@@ -32,6 +33,8 @@ export interface MdxVideoClientProps {
   title?: string;
   caption?: string;
   aspect?: string;
+  fit?: "cover" | "contain";
+  maxWidth?: string;
   autoplay?: boolean;
   loop?: boolean;
   muted?: boolean;
@@ -75,9 +78,17 @@ function CopyButton({ getTarget }: { getTarget: () => HTMLElement | null }) {
       type="button"
       onClick={handleCopy}
       aria-label={copied ? "Code copied to clipboard" : "Copy code to clipboard"}
-      className="shrink-0 cursor-pointer border border-white/20 bg-black px-2.5 py-0.5 font-mono text-[.66rem] uppercase tracking-[.12em] text-[#ccc] transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+      className="shrink-0 cursor-pointer border border-white/20 bg-black px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[.06em] text-[#ccc] transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
     >
-      <span aria-live="polite">{copied ? "Copied ✓" : "Copy"}</span>
+      <span aria-live="polite">
+        {copied ? (
+          <>
+            Copied <CheckIcon />
+          </>
+        ) : (
+          "Copy"
+        )}
+      </span>
     </button>
   );
 }
@@ -88,6 +99,8 @@ export function MdxVideoClient({
   title,
   caption,
   aspect = "16 / 9",
+  fit = "cover",
+  maxWidth,
   autoplay = false,
   loop = true,
   muted = true,
@@ -137,14 +150,14 @@ export function MdxVideoClient({
   return (
     <figure className={insideGallery ? "m-0" : "my-6 sm:my-8"}>
       {title && (
-        <p className="m-0 mb-3 border-b border-white/12 pb-2 font-mono text-[.72rem] uppercase tracking-[.14em] text-[#ccc]">
+        <p className="m-0 mb-3 border-b border-white/12 pb-2 text-xs font-semibold uppercase tracking-[.06em] text-[#ccc]">
           {title}
         </p>
       )}
       <div
         ref={containerRef}
-        className="group relative w-full overflow-hidden border border-white/16 bg-[#080808]"
-        style={{ aspectRatio: aspect }}
+        className={`group relative w-full overflow-hidden border border-white/16 bg-[#080808] ${maxWidth ? "mx-auto" : ""}`}
+        style={{ aspectRatio: aspect, ...(maxWidth ? { maxWidth } : {}) }}
       >
         <video
           ref={videoRef}
@@ -157,7 +170,7 @@ export function MdxVideoClient({
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEnded={() => setPlaying(false)}
-          className="h-full w-full object-cover"
+          className={`h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"}`}
         >
           <source src={src} type={mimeType} />
           Your browser does not support HTML5 video.
@@ -210,7 +223,7 @@ export function MdxVideoClient({
         )}
       </div>
       {caption && (
-        <figcaption className="mt-2 font-mono text-[.72rem] tracking-[.06em] text-[#8a8a8a]">
+        <figcaption className="mt-2 text-[.72rem] tracking-[.06em] text-[#8a8a8a]">
           {caption}
         </figcaption>
       )}
@@ -243,7 +256,7 @@ export function MdxCodeBlock({
 
   return (
     <div className="my-5 overflow-hidden border border-white/16 bg-[#0a0a0a] sm:my-7">
-      <div className="flex items-center justify-between gap-3 border-b border-white/16 bg-[#111] px-3 py-1.5 font-mono text-[.7rem] uppercase tracking-[.14em] text-[#999] sm:px-4 sm:py-2 sm:text-[.75rem]">
+      <div className="flex items-center justify-between gap-3 border-b border-white/16 bg-[#111] px-3 py-1.5 text-xs font-semibold uppercase tracking-[.06em] text-[#999] sm:px-4 sm:py-2">
         <span>{lang || "code"}</span>
         <CopyButton getTarget={() => preRef.current} />
       </div>
@@ -293,7 +306,7 @@ export function CodeTabs({
 
   return (
     <div className="my-5 overflow-hidden border border-white/16 bg-[#0a0a0a] sm:my-7">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/16 bg-[#111] px-3 py-1.5 font-mono text-[.7rem] uppercase tracking-[.14em] text-[#999] sm:px-4 sm:py-2 sm:text-[.75rem]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/16 bg-[#111] px-3 py-1.5 text-xs font-semibold uppercase tracking-[.06em] text-[#999] sm:px-4 sm:py-2">
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <span>{activeLang}</span>
           <span aria-hidden="true" className="text-white/20">
@@ -315,7 +328,7 @@ export function CodeTabs({
                   aria-selected={active}
                   aria-controls={`${baseId}-panel-${idx}`}
                   onClick={() => setActiveIdx(idx)}
-                  className={`cursor-pointer border px-2 py-0.5 font-mono text-[.66rem] uppercase tracking-[.12em] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 ${
+                  className={`cursor-pointer border px-2 py-0.5 text-xs font-semibold uppercase tracking-[.06em] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 ${
                     active
                       ? "border-white bg-white font-semibold text-black"
                       : "border-white/16 bg-transparent text-[#aaa] hover:border-white/35 hover:text-white"

@@ -1,32 +1,131 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { ArticleCategory, ArticleMeta } from "@/lib/content";
+import { formatDisplayDate } from "@/lib/date";
+import { formatReadingTime } from "@/lib/readingTime";
+import { RightArrowIcon } from "../projects/ProjectIcons";
+import { MiddleDotIcon } from "../icons/InterfaceIcons";
 
-const CATEGORY_OPTIONS: readonly { label: string; value: "all" | ArticleCategory }[] = [
-  { label: "All", value: "all" },
-  { label: "System Design", value: "system-design" },
-  { label: "Cybersecurity", value: "cybersecurity" },
-  { label: "Math Behind UI", value: "math-behind-ui" },
-  { label: "Engineering", value: "engineering" },
-];
+const ACRONYMS = new Set(["ai", "ui", "ux", "api", "cli", "css", "db", "ml", "os", "p2p", "sql"]);
 
-const CATEGORY_LABELS: Record<ArticleCategory, string> = {
-  "system-design": "System Design",
-  cybersecurity: "Cybersecurity",
-  "math-behind-ui": "Math Behind UI",
-  engineering: "Engineering",
-};
+function formatCategoryLabel(category: string): string {
+  return category
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map((word) => {
+      const lower = word.toLowerCase();
+      if (ACRONYMS.has(lower)) return lower.toUpperCase();
+      return lower.charAt(0).toUpperCase() + lower.slice(1);
+    })
+    .join(" ");
+}
+
+function ReadingMeta({
+  readingTime,
+  date,
+}: {
+  readingTime: string;
+  date: string;
+}) {
+  return (
+    <div className="flex items-center gap-2 text-sm tracking-[0.06em] font-semibold uppercase  text-[#8a8a8a] ">
+      <span className="inline-flex items-center gap-1.5 text-[#ccc]">
+        <svg
+          viewBox="0 0 24 24"
+          width="15"
+          height="15"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        <span>{formatReadingTime(readingTime)}</span>
+      </span>
+      <MiddleDotIcon className="size-3 text-[#666]" />
+      <time dateTime={date}>{formatDisplayDate(date)}</time>
+    </div>
+  );
+}
+
+function ArticlePreview({
+  article,
+  index,
+}: {
+  article: ArticleMeta;
+  index: number;
+}) {
+  if (article.cover) {
+    return (
+      <div className="relative aspect-video w-full overflow-hidden border border-white/16 bg-[#050505]">
+        <Image
+          src={article.cover}
+          alt={`${article.title} preview`}
+          fill
+          loading={index < 3 ? "eager" : "lazy"}
+          fetchPriority={index === 0 ? "high" : undefined}
+          sizes="(max-width: 48rem) 100vw, (max-width: 64rem) 46vw, 31vw"
+          className="object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="flex aspect-video w-full flex-col justify-between border border-white/16 bg-[linear-gradient(150deg,#141414,#070707)] p-4"
+    >
+      <div className="flex items-center justify-between text-[.66rem] uppercase tracking-[.16em] text-[#8a8a8a]">
+        <span>{formatCategoryLabel(article.category)}</span>
+        <span>{formatReadingTime(article.readingTime)}</span>
+      </div>
+      <div className="my-auto py-2">
+        <p className="m-0 line-clamp-2 text-xs leading-[1.5] text-white/60">
+          {article.description}
+        </p>
+      </div>
+      <div className="text-[.62rem] uppercase tracking-[.14em] text-[#777]">
+        {formatDisplayDate(article.date)}
+      </div>
+    </div>
+  );
+}
 
 export function ArticlesExplorer({ articles }: { articles: readonly ArticleMeta[] }) {
   const [category, setCategory] = useState<"all" | ArticleCategory>("all");
   const [query, setQuery] = useState("");
 
+  const categoryOptions = useMemo(() => {
+    const seen = new Set<string>();
+    const dynamic: { label: string; value: ArticleCategory }[] = [];
+    for (const article of articles) {
+      const cat = article.category.trim().toLowerCase();
+      if (!cat || seen.has(cat)) continue;
+      seen.add(cat);
+      dynamic.push({ label: formatCategoryLabel(cat), value: cat });
+    }
+    dynamic.sort((a, b) => a.label.localeCompare(b.label));
+    return [{ label: "All", value: "all" as const }, ...dynamic];
+  }, [articles]);
+
+  const activeCategory =
+    category === "all" || categoryOptions.some((opt) => opt.value === category)
+      ? category
+      : "all";
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return articles.filter((article) => {
-      const matchesCat = category === "all" || article.category === category;
+      const matchesCat =
+        activeCategory === "all" || article.category === activeCategory;
       if (!matchesCat) return false;
       if (!q) return true;
       return (
@@ -35,7 +134,7 @@ export function ArticlesExplorer({ articles }: { articles: readonly ArticleMeta[
         article.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [articles, category, query]);
+  }, [articles, activeCategory, query]);
 
   return (
     <div className="mt-8 sm:mt-12">
@@ -46,19 +145,18 @@ export function ArticlesExplorer({ articles }: { articles: readonly ArticleMeta[
           aria-label="Filter articles by category"
           className="flex flex-wrap gap-1.5 sm:gap-2"
         >
-          {CATEGORY_OPTIONS.map((opt) => {
-            const active = category === opt.value;
+          {categoryOptions.map((opt) => {
+            const active = activeCategory === opt.value;
             return (
               <button
                 key={opt.value}
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(opt.value)}
-                className={`cursor-pointer border border-white/16 px-3 py-1.5 text-[.72rem] uppercase tracking-[.12em] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 sm:px-4 sm:py-2 sm:text-[.75rem] sm:tracking-[.14em] ${
-                  active
-                    ? "bg-white text-black"
-                    : "bg-transparent text-[#aaa] hover:border-white/40 hover:text-white"
-                }`}
+                className={`cursor-pointer border border-white/16 px-3 py-1.5 text-xs font-bold uppercase tracking-[.0.06em] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 sm:px-4 sm:py-2  ${active
+                  ? "bg-white text-black"
+                  : "bg-transparent text-[#aaa] hover:border-white/40 hover:text-white"
+                  }`}
               >
                 {opt.label}
               </button>
@@ -66,7 +164,7 @@ export function ArticlesExplorer({ articles }: { articles: readonly ArticleMeta[
           })}
         </div>
 
-        <label className="relative block w-full md:w-72">
+        <label className="relative block w-full md:w-1/4">
           <span className="sr-only">Search articles</span>
           <input
             type="search"
@@ -80,52 +178,62 @@ export function ArticlesExplorer({ articles }: { articles: readonly ArticleMeta[
         </label>
       </div>
 
-      {/* Article cards */}
+      {/* Article cards: 1 col small, 2 cols medium, 3 cols large */}
       {filtered.length === 0 ? (
         <p className="py-10 text-sm text-[#8a8a8a] sm:py-16">
           No articles match the current filter.
         </p>
       ) : (
-        <ul className="m-0 list-none p-0">
-          {filtered.map((article) => (
-            <li key={article.slug} className="border-b border-white/16">
-              <Link
-                href={`/articles/${article.slug}`}
-                className="group block py-5 no-underline transition-colors hover:bg-white/[.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white sm:py-8"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[.72rem] uppercase tracking-[.12em] text-[#8a8a8a] sm:gap-3 sm:text-[.75rem] sm:tracking-[.14em]">
-                  <span className="border border-white/20 px-2 py-0.5 text-white sm:px-2.5 sm:py-1">
-                    {CATEGORY_LABELS[article.category]}
-                  </span>
-                  <div className="flex items-center gap-3 sm:gap-4">
-                    <span>{article.readingTime}</span>
-                    <time dateTime={article.date}>{article.date}</time>
+        <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {filtered.map((article, index) => {
+            const visibleTags = article.tags.slice(0, 3);
+            const extraCount = article.tags.length - visibleTags.length;
+
+            return (
+              <li key={article.slug} className="flex">
+                <Link
+                  href={`/articles/${article.slug}`}
+                  className="group flex w-full flex-col justify-between gap-5 border border-white/16 bg-[#080808] p-4 no-underline transition-colors hover:border-white/35 hover:bg-[#0c0c0c] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 sm:p-5"
+                >
+                  <div>
+                    <ArticlePreview article={article} index={index} />
+
+                    <h2 className="m-0 mt-4 text-[clamp(1.15rem,2vw,1.5rem)] leading-[1.18] font-semibold tracking-[-.03em] text-white">
+                      {article.title}
+                    </h2>
+
+                    <p className="mt-2.5 line-clamp-3 text-sm leading-[1.6] text-[#aaa]">
+                      {article.description}
+                    </p>
                   </div>
-                </div>
 
-                <h2 className="mt-3 text-[clamp(1.25rem,4.5vw,2.25rem)] leading-[1.12] font-semibold tracking-[-.03em] text-white transition-transform duration-300 group-hover:translate-x-1 sm:mt-4">
-                  {article.title}
-                </h2>
+                  <div className="flex flex-col gap-3">
+                    {visibleTags.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[.78rem] font-normal uppercase tracking-[.12em] text-[#8a8a8a]">
+                        {visibleTags.map((tag) => (
+                          <span key={tag}>#{tag}</span>
+                        ))}
+                        {extraCount > 0 && (
+                          <span className="text-[#666]">+{extraCount}</span>
+                        )}
+                      </div>
+                    )}
 
-                <p className="mt-2 max-w-3xl text-[clamp(.9rem,1.1vw,1rem)] leading-[1.6] text-[#aaa] sm:mt-3">
-                  {article.description}
-                </p>
-
-                {article.tags.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-2 sm:mt-4">
-                    {article.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[.7rem] uppercase tracking-[.12em] text-[#8a8a8a] sm:text-[.72rem]"
-                      >
-                        #{tag}
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                      <span className="inline-flex min-h-10 shrink-0 items-center gap-2 border border-white/25 bg-transparent px-5 py-1.5 text-sm font-bold uppercase tracking-[.06em] text-white transition-colors group-hover:border-white group-hover:bg-white group-hover:text-black">
+                        <span>Read</span>
+                        <RightArrowIcon />
                       </span>
-                    ))}
+                      <ReadingMeta
+                        readingTime={article.readingTime}
+                        date={article.date}
+                      />
+                    </div>
                   </div>
-                )}
-              </Link>
-            </li>
-          ))}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

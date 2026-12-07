@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { FONT_INLINE_VARS, FONT_VARIABLE_CLASSES } from "./fonts";
 import KeyboardControls from "./components/KeyboardControls";
 import { MusicProvider } from "./components/MusicExperience";
 import { StructuredData } from "./components/StructuredData";
 import {
+  RSS_FEED_ALTERNATES,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
@@ -38,14 +40,7 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   alternates: {
-    types: {
-      "application/rss+xml": [
-        {
-          url: "/feed.xml",
-          title: `${SITE_NAME} — Technical Articles`,
-        },
-      ],
-    },
+    types: RSS_FEED_ALTERNATES,
   },
   formatDetection: {
     email: false,
@@ -56,9 +51,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full scroll-auto bg-black antialiased">
+    <html
+      lang="en"
+      style={FONT_INLINE_VARS}
+      className={`h-full scroll-auto bg-black antialiased ${FONT_VARIABLE_CLASSES}`}
+    >
       <head><meta name="apple-mobile-web-app-title" content="Sahil Poonia" /></head>
-      <body className="m-0 flex min-h-full flex-col overflow-x-hidden bg-black font-[Arial,Helvetica,sans-serif] text-white selection:bg-white selection:text-black">
+      <body className="m-0 flex min-h-full flex-col overflow-x-hidden bg-black font-sans text-white selection:bg-white selection:text-black">
         {/* Ensure users/tools with JavaScript disabled are never obscured by the intro veil */}
         <noscript>
           <style>{`[data-testid="signature-intro-veil"],[data-testid="sahil-signature"]{display:none!important}`}</style>

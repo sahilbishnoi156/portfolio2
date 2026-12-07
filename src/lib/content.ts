@@ -1,22 +1,22 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import matter from "gray-matter";
+import { assertMdxAsset } from "./mdxAssetGuard";
+import { estimateReadingTime } from "./readingTime";
 
-export type ArticleCategory =
-  | "system-design"
-  | "cybersecurity"
-  | "math-behind-ui"
-  | "engineering";
+export type ArticleCategory = string;
 
 export interface ArticleMeta {
   readonly slug: string;
   readonly title: string;
+  readonly seoTitle?: string;
   readonly description: string;
   readonly date: string;
   readonly category: ArticleCategory;
   readonly readingTime: string;
   readonly tags: readonly string[];
   readonly featured: boolean;
+  readonly cover?: string;
 }
 
 export interface Article extends ArticleMeta {
@@ -72,16 +72,34 @@ export function getArticleBySlug(slug: string): Article | null {
 
   const raw = readFileSync(filePath, "utf8");
   const { data, content } = matter(raw);
+  const cover =
+    typeof data.cover === "string" && data.cover.trim()
+      ? data.cover.trim()
+      : undefined;
+  if (cover) {
+    assertMdxAsset(cover, "image");
+  }
 
   return {
     slug,
     title: String(data.title ?? slug),
+    seoTitle:
+      typeof data.seoTitle === "string" && data.seoTitle.trim()
+        ? data.seoTitle.trim()
+        : undefined,
     description: String(data.description ?? ""),
     date: String(data.date ?? ""),
-    category: (data.category as ArticleCategory) ?? "engineering",
-    readingTime: String(data.readingTime ?? "5 min"),
+    category:
+      typeof data.category === "string" && data.category.trim()
+        ? data.category.trim().toLowerCase()
+        : "engineering",
+    readingTime:
+      typeof data.readingTime === "string" && data.readingTime.trim()
+        ? data.readingTime.trim()
+        : estimateReadingTime(content),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     featured: Boolean(data.featured),
+    cover,
     content,
   };
 }

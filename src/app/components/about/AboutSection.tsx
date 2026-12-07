@@ -20,7 +20,7 @@ export function AboutSection({ hasPhoto }: { hasPhoto: boolean }) {
       className="bg-[#050505] px-[clamp(1.25rem,4vw,4rem)] py-[clamp(6rem,13vw,11rem)] max-[36rem]:py-22"
     >
       <div
-        className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 text-[.75rem] uppercase tracking-[.16em]"
+        className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr] border-b border-white/16 pb-6 font-semibold uppercase tracking-[.06em]"
         data-reveal
       >
         <span>01</span>

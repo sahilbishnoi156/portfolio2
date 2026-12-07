@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { FONT_STACKS } from "@/lib/fontStacks";
 import {
   checkRateLimit,
   extractClientIp,
@@ -56,7 +57,7 @@ function renderStatusHtml({
       place-items: center;
       background: #000;
       color: #fff;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: ${FONT_STACKS.sans};
       padding: 24px;
     }
     main {
@@ -74,6 +75,7 @@ function renderStatusHtml({
     }
     h1 {
       margin: 0 0 12px;
+      font-family: ${FONT_STACKS.display};
       font-size: 28px;
       letter-spacing: -0.03em;
       text-transform: uppercase;
@@ -85,7 +87,7 @@ function renderStatusHtml({
       font-size: 15px;
     }
     .detail {
-      font-family: monospace;
+      font-family: ${FONT_STACKS.mono};
       color: #fff;
       font-size: 13px;
     }

@@ -15,6 +15,7 @@ import { useMediaQuery, useReducedMotionPreference } from "@/hooks/useMediaQuery
 import type { Project } from "@/types/portfolio";
 import { ExternalLinkIcon, jumpToSkill } from "./ProjectIcons";
 import { ProjectPreviewArt } from "./ProjectPreviewArt";
+import { MiddleDotIcon } from "../icons/InterfaceIcons";
 
 function ProjectDialogSpinner() {
   return (
@@ -29,7 +30,7 @@ function ProjectDialogSpinner() {
           aria-hidden="true"
           className="size-8 animate-spin rounded-full border-2 border-white/20 border-t-white motion-reduce:animate-none"
         />
-        <span className="font-mono text-[.72rem] uppercase tracking-[.16em] text-[#ccc]">
+        <span className="text-[.72rem] uppercase tracking-[.16em] text-[#ccc]">
           Loading project…
         </span>
       </div>
@@ -98,7 +99,7 @@ function InteractiveProjectCard({
   };
 
   return (
-    <article className="group flex flex-col gap-3">
+    <article className="group flex flex-col gap-3 hover:bg-gray-500/10 rounded-2xl p-3 transition duration-300">
       {/* Interactive 16:9 visual with enlarged skill chips overlaid cleanly at the bottom */}
       <motion.div
         ref={frameRef}
@@ -143,7 +144,7 @@ function InteractiveProjectCard({
 
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 via-black/35 to-transparent" />
 
-          <div className="pointer-events-none absolute left-3 top-3 font-mono text-[.66rem] uppercase tracking-[.14em]">
+          <div className="pointer-events-none absolute left-3 top-3 text-[.66rem] uppercase tracking-[.14em]">
             <span className="rounded-full bg-black/75 px-2.5 py-0.5 text-[#ccc] backdrop-blur-xs">
               {project.number}
             </span>
@@ -161,7 +162,7 @@ function InteractiveProjectCard({
                 type="button"
                 onClick={() => jumpToSkill(tech.skill)}
                 title={`View and pin ${tech.skill} in Tools section`}
-                className="inline-flex cursor-pointer items-center rounded-full border border-white/25 bg-black/75 px-3 py-1 font-mono text-[.72rem] uppercase tracking-[.08em] text-[#e5e5e5] backdrop-blur-xs transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                className="inline-flex cursor-pointer items-center rounded-full border border-white/25 bg-black/75 px-3 py-1 text-[.72rem] uppercase tracking-[.08em] text-[#e5e5e5] backdrop-blur-xs transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
               >
                 {tech.name}
               </button>
@@ -176,13 +177,13 @@ function InteractiveProjectCard({
           type="button"
           aria-haspopup="dialog"
           onClick={(event) => onOpen(index, event.currentTarget)}
-          className="cursor-pointer rounded-lg border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4 flex flex-wrap items-center gap-2"
+          className="flex flex-wrap items-center gap-2 cursor-pointer rounded-lg border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4 "
         >
           <h3 className="m-0 text-[clamp(1.05rem,1.35vw,1.28rem)] font-semibold tracking-[-.03em] text-white transition-colors group-hover:text-white">
             {project.name}
           </h3>
-          <span>&middot;</span>
-          <span className="block text-[.66rem] uppercase tracking-[.08em] text-[#8a8a8a] mt-1">
+          <MiddleDotIcon strokeWidth="3" className="size-3 text-[#b3b3b3] mt-0.5" />
+          <span className="block text-[.66rem] uppercase tracking-[.08em] text-[#8a8a8a] mt-0.5">
             {project.type}
           </span>
         </button>
@@ -235,7 +236,7 @@ export function ProjectsInteractiveGrid({
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-8">
         {projects.map((project, index) => (
           <InteractiveProjectCard
             key={project.name}

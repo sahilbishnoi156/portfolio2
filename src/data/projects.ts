@@ -7,15 +7,9 @@ import type { FeaturedWriting, Project } from "@/types/portfolio";
 export const FEATURED_WRITING: readonly FeaturedWriting[] = [
   {
     kind: "Article",
-    title: "Touch support isn't mobile support. So I built a React tiling workspace",
-    href: "/articles/introducing-react-tiling-workspace",
-    meta: "Mon 7 Dec 2026",
-  },
-  {
-    kind: "Article",
-    title: "How & Why I Built react-tiling-workspace",
+    title: "Touch support isn't mobile support. So I built a React tiling workspace.",
     href: "/articles/react-tiling-workspace",
-    meta: "Tue 8 Dec 2026",
+    meta: "Mon 7 Dec 2026",
   },
 ] as const;
 
@@ -24,7 +18,7 @@ export const PROJECTS: readonly Project[] = [
     number: "01",
     name: "react-tiling-workspace",
     type: "React tiling window manager",
-    image: "/projects/rtw.png",
+    image: "/projects/rtw.webp",
     alt: "react-tiling-workspace homepage screenshot",
     year: "2026",
     technologies: [

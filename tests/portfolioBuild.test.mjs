@@ -45,6 +45,11 @@ describe("production build SEO, accessibility & SSR verification", () => {
     assert.equal(html.includes("about-photo.jpg"), hasAboutPhoto);
     assert.ok(html.includes("/opengraph-image"));
     assert.ok(html.includes("<noscript>"));
+    assert.match(
+      html,
+      /<link rel="alternate" type="application\/rss\+xml" href="[^"]*\/feed\.xml"/,
+      "Expected homepage HTML to advertise the RSS feed for autodiscovery",
+    );
   });
 
   it("embeds valid JSON-LD structured data with Person, WebSite, and ProfilePage", () => {
@@ -69,10 +74,8 @@ describe("production build SEO, accessibility & SSR verification", () => {
   it("generates all static and MDX routes, TechArticle schema, DPDP privacy, RSS, robots, and sitemap", () => {
     for (const artifact of [
       "articles.html",
-      "articles/hybrid-feed-fanout.html",
-      "articles/spring-physics-explained.html",
+      "articles/react-tiling-workspace.html",
       "blueprints.html",
-      "blueprints/decentralized-clipboard.html",
       "privacy.html",
       "_not-found.html",
       "robots.txt.body",
@@ -84,20 +87,16 @@ describe("production build SEO, accessibility & SSR verification", () => {
       );
     }
 
-    // Verify TechArticle schema & KaTeX rendered on article page
+    // Verify TechArticle schema rendered on article page
     const articleHtml = readFileSync(
-      join(nextServerApp, "articles", "hybrid-feed-fanout.html"),
+      join(nextServerApp, "articles", "react-tiling-workspace.html"),
       "utf8",
     );
     assert.ok(articleHtml.includes('"@type":"TechArticle"'));
-    assert.ok(articleHtml.includes("katex"));
 
-    // Verify Blueprints page name and collaboration CTA
-    const bpHtml = readFileSync(
-      join(nextServerApp, "blueprints", "decentralized-clipboard.html"),
-      "utf8",
-    );
-    assert.ok(bpHtml.includes("Want to collaborate or build this spec?"));
+    // Verify Blueprints empty state renders cleanly
+    const bpHtml = readFileSync(join(nextServerApp, "blueprints.html"), "utf8");
+    assert.ok(bpHtml.includes("Blueprints."));
 
     // Verify DPDP Privacy page
     const privacyHtml = readFileSync(join(nextServerApp, "privacy.html"), "utf8");
@@ -110,17 +109,27 @@ describe("production build SEO, accessibility & SSR verification", () => {
     assert.match(robots, /Disallow: \/api\//i);
     assert.match(robots, /Sitemap: https?:\/\/.+\/sitemap\.xml/i);
 
-    // Verify sitemap.xml indexes static and MDX routes
+    // Verify sitemap.xml indexes static and MDX routes (and omits removed default articles/blueprints)
     const sitemap = readFileSync(join(nextServerApp, "sitemap.xml.body"), "utf8");
     for (const path of [
       "/articles",
-      "/articles/hybrid-feed-fanout",
-      "/articles/spring-physics-explained",
+      "/articles/react-tiling-workspace",
       "/blueprints",
-      "/blueprints/decentralized-clipboard",
       "/privacy",
     ]) {
       assert.ok(sitemap.includes(path), `Expected sitemap.xml to include ${path}`);
+    }
+    for (const removed of [
+      "/articles/hybrid-feed-fanout",
+      "/articles/spring-physics-explained",
+      "/articles/introducing-react-tiling-workspace",
+      "/blueprints/decentralized-clipboard",
+    ]) {
+      assert.equal(
+        sitemap.includes(removed),
+        false,
+        `Did not expect sitemap.xml to include removed route ${removed}`,
+      );
     }
   });
 });

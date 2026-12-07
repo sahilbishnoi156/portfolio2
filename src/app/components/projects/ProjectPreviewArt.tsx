@@ -35,7 +35,7 @@ function FallbackArt({ project }: { project: Project }) {
       return (
         <div
           aria-hidden="true"
-          className="flex h-full w-full flex-col gap-2 p-3 font-mono text-[.62rem] text-white/55 sm:p-4"
+          className="flex h-full w-full flex-col gap-2 p-3 text-[.62rem] text-white/55 sm:p-4"
         >
           <div className="flex items-center gap-1.5 border-b border-white/12 pb-2">
             <span className="size-2 rounded-full bg-white/35" />

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import "katex/dist/katex.min.css";
 import { SubpageShell } from "@/app/components/layout/SubpageShell";
 import { MdxContent } from "@/app/components/content/MdxContent";
+import { ArrowLeftIcon } from "@/app/components/icons/InterfaceIcons";
 
 export const metadata: Metadata = {
   title: "MDX Component Preview (Dev Only)",
@@ -261,9 +262,10 @@ export default function MdxPreviewPage() {
             href="/articles"
             className="text-[#aaa] no-underline hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
           >
-            ← Back to articles
+            <ArrowLeftIcon />
+            Back to articles
           </Link>
-          <span className="border border-white/25 px-2 py-0.5 font-mono text-white">
+          <span className="border border-white/25 px-2 py-0.5 text-white">
             DEV ONLY · MDX PREVIEW
           </span>
         </div>

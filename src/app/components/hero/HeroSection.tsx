@@ -39,7 +39,7 @@ export function HeroSection() {
         <h1 className="sr-only" id="hero-title">
           Sahil Poonia — Software and AI Engineer
         </h1>
-        <h2 className="mt-[clamp(1.1rem,3vh,2rem)] max-w-[17ch] text-[clamp(2rem,3.8vw,5.25rem)] leading-[.9] font-[650]  uppercase max-[50rem]:max-w-[14ch] max-[50rem]:text-[clamp(2.8rem,9.5vw,5.25rem)] max-[36rem]:max-w-[12ch] max-[36rem]:text-[clamp(1.85rem,9vw,3rem)]">
+        <h2 className="mt-[clamp(1.1rem,3vh,2rem)] max-w-[14ch] text-[clamp(2rem,3.5vw,5.25rem)] leading-[.9] font-[650]  uppercase max-[50rem]:max-w-[14ch] max-[50rem]:text-[clamp(2.8rem,9.5vw,5.25rem)] max-[36rem]:max-w-[12ch] max-[36rem]:text-[clamp(1.85rem,9vw,3rem)]">
           <FlickerText text="I'm Software & AI Engineer." />
         </h2>
         <p className="mt-3 max-w-xl text-[clamp(.92rem,1.15vw,1.1rem)] leading-[1.6] text-[#fcfcfc] max-[36rem]:max-w-md">
@@ -54,7 +54,7 @@ export function HeroSection() {
           <a
             href={RESUME_URL}
             aria-label="Download Sahil Poonia's resume"
-            className="group inline-flex min-h-[clamp(2.75rem,4.4vw,3.5rem)] items-center gap-3 border border-white/30 px-[clamp(.95rem,1.6vw,1.35rem)] text-[.75rem] uppercase tracking-[.14em] text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[.3rem] motion-reduce:transition-none"
+            className="group text-sm font-semibold inline-flex min-h-[clamp(2.75rem,4.4vw,3.5rem)] items-center gap-3 border border-white/30 px-[clamp(.95rem,1.6vw,1.35rem)]  uppercase  text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[.3rem] motion-reduce:transition-none"
           >
             <span>Download resume</span>
             <svg

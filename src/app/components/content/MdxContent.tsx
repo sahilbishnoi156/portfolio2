@@ -12,6 +12,7 @@ import {
   Compare,
   LinkCard,
   LinkRow,
+  MediaSplit,
   Step,
   Steps,
 } from "./MdxBlocks";
@@ -90,7 +91,7 @@ const mdxComponents = {
   ),
   th: (props: ComponentPropsWithoutRef<"th">) => (
     <th
-      className="border-b border-white/16 bg-[#111] px-3 py-2 text-[.72rem] uppercase tracking-[.12em] text-[#aaa] sm:px-4 sm:py-2.5 sm:text-[.75rem]"
+      className="border-b border-white/16 bg-[#111] px-3 py-2 text-xs font-semibold uppercase tracking-[.06em] text-[#aaa] sm:px-4 sm:py-2.5"
       {...props}
     />
   ),
@@ -129,6 +130,7 @@ const mdxComponents = {
   LinkCard,
   ActionLink,
   LinkRow,
+  MediaSplit,
   CodeTabs,
   TabItem,
 };

@@ -19,7 +19,7 @@ import type { Education, Experience, FreelanceItem } from "@/types/portfolio";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const CELL = "px-[clamp(1rem,2vw,1.5rem)] py-[clamp(1rem,2vw,1.5rem)]";
 const LABEL =
-  "m-0 mb-4 text-[.75rem] font-normal uppercase tracking-[.16em] text-[#8a8a8a]";
+  "m-0 mb-2 text-sm font-semibold uppercase tracking-[.10em] text-[#8a8a8a]";
 
 const itemVariants = {
   hidden: { opacity: 0, y: 24 },
@@ -170,7 +170,7 @@ export function AboutSummaryTail({ reduced }: { reduced?: boolean }) {
   return (
     <div ref={wrapperRef} className="relative mt-4">
       <p className="m-0 text-[clamp(.95rem,1.45vw,1.25rem)] leading-[1.45] font-normal tracking-[-.02em] text-[#8a8a8a]">
-        <span aria-hidden="true" className="mr-2 font-mono text-[.85em] text-[#555]">
+        <span aria-hidden="true" className="mr-2 text-[.85em] text-[#555]">
           {"//"}
         </span>
         {tailBefore}
@@ -190,7 +190,7 @@ export function AboutSummaryTail({ reduced }: { reduced?: boolean }) {
               }
             }}
             onClick={() => setOpen((prev) => !prev)}
-            className={`cursor-help border-0 border-b border-dotted bg-transparent px-0.5 py-0 font-mono text-[.92em] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 ${
+            className={`cursor-help border-0 border-b border-dotted bg-transparent px-0.5 py-0 text-[.92em] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 ${
               open
                 ? "border-white text-white"
                 : "border-white/45 text-[#d4d4d4] hover:border-white hover:text-white"
@@ -224,7 +224,7 @@ export function AboutSummaryTail({ reduced }: { reduced?: boolean }) {
               >
                 <span
                   aria-hidden="true"
-                  className="mb-2.5 flex items-center justify-between border-b border-white/12 pb-1.5 font-mono text-[.82rem] uppercase tracking-[.15em] text-[#7a7a7a]"
+                  className="mb-2.5 flex items-center justify-between border-b border-white/12 pb-1.5 text-[.82rem] uppercase tracking-[.15em] text-[#7a7a7a]"
                 >
                   <span>RCCB // Note</span>
                   <span>Hardware</span>
@@ -286,7 +286,7 @@ export function EducationList({ items }: { items: readonly Education[] }) {
                 {item.period}
               </p>
               {item.grade && (
-                <p className="m-0 mt-1 font-mono text-[.75rem] font-medium uppercase tracking-[.12em] text-white transition-colors group-hover:text-black">
+                <p className="m-0 mt-1 text-[.75rem] font-medium uppercase tracking-[.12em] text-white transition-colors group-hover:text-black">
                   {item.grade}
                 </p>
               )}

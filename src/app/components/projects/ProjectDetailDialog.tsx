@@ -7,6 +7,7 @@ import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
 import type { Project } from "@/types/portfolio";
 import { ExternalLinkIcon, jumpToSkill } from "./ProjectIcons";
 import { ProjectPreviewArt } from "./ProjectPreviewArt";
+import { ArrowLeftIcon, ArrowRightIcon, CloseIcon } from "../icons/InterfaceIcons";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -113,7 +114,7 @@ export function ProjectDetailDialog({
       >
         {/* Top bar */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/14 bg-[#111] px-4 py-3 sm:px-6 sm:py-4">
-          <div className="flex items-center gap-3 font-mono text-[.72rem] uppercase tracking-[.14em] text-[#aaa]">
+          <div className="flex items-center gap-3 text-[.72rem] uppercase tracking-[.14em] text-[#aaa]">
             <span className="text-white">{project.number}</span>
             <span aria-hidden="true" className="text-white/25">
               /
@@ -134,26 +135,28 @@ export function ProjectDetailDialog({
               type="button"
               onClick={() => onSelectIndex((activeIndex - 1 + total) % total)}
               aria-label="Previous project"
-              className="inline-flex h-8 cursor-pointer items-center rounded-lg border border-white/16 bg-black px-2.5 font-mono text-[.68rem] uppercase tracking-[.12em] text-[#ccc] transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="inline-flex h-8 cursor-pointer items-center rounded-lg border border-white/16 bg-black px-2.5 text-[.68rem] uppercase tracking-[.12em] text-[#ccc] transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
             >
-              ← Prev
+              <ArrowLeftIcon className="size-3.5" />
+              Prev
             </button>
             <button
               type="button"
               onClick={() => onSelectIndex((activeIndex + 1) % total)}
               aria-label="Next project"
-              className="inline-flex h-8 cursor-pointer items-center rounded-lg border border-white/16 bg-black px-2.5 font-mono text-[.68rem] uppercase tracking-[.12em] text-[#ccc] transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="inline-flex h-8 cursor-pointer items-center rounded-lg border border-white/16 bg-black px-2.5 text-[.68rem] uppercase tracking-[.12em] text-[#ccc] transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
             >
-              Next →
+              Next
+              <ArrowRightIcon className="size-3.5" />
             </button>
             <button
               ref={closeBtnRef}
               type="button"
               onClick={onClose}
               aria-label="Close project details dialog"
-              className="ml-1 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-black font-mono text-sm text-white transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="ml-1 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-black text-sm text-white transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
             >
-              ×
+              <CloseIcon />
             </button>
           </div>
         </header>
@@ -169,8 +172,8 @@ export function ProjectDetailDialog({
                   sizes="(max-width: 64rem) 90vw, 48vw"
                 />
               </div>
-              <p className="m-0 hidden font-mono text-[.68rem] uppercase tracking-[.12em] text-[#777] sm:block">
-                Keyboard: ← / → switch projects · Esc closes
+              <p className="m-0 hidden text-[.68rem] uppercase tracking-[.12em] text-[#777] sm:block">
+                Keyboard: Left / Right switch projects · Esc closes
               </p>
             </div>
 
@@ -179,7 +182,7 @@ export function ProjectDetailDialog({
               <div>
                 <p
                   id="project-dialog-type"
-                  className="m-0 font-mono text-[.72rem] uppercase tracking-[.16em] text-[#999]"
+                  className="m-0 text-[.72rem] uppercase tracking-[.16em] text-[#999]"
                 >
                   {project.type}
                 </p>
@@ -197,7 +200,7 @@ export function ProjectDetailDialog({
                 </ul>
 
                 <div className="mt-6 border-t border-white/14 pt-4">
-                  <p className="m-0 mb-2.5 font-mono text-[.68rem] uppercase tracking-[.14em] text-[#8a8a8a]">
+                  <p className="m-0 mb-2.5 text-[.68rem] uppercase tracking-[.14em] text-[#8a8a8a]">
                     Stack
                   </p>
                   <ul
@@ -213,7 +216,7 @@ export function ProjectDetailDialog({
                             setTimeout(() => jumpToSkill(tech.skill), 60);
                           }}
                           title={`View and pin ${tech.skill} in Tools section`}
-                          className="inline-flex cursor-pointer items-center rounded-full border border-white/16 bg-white/[.03] px-3 py-1 font-mono text-[.7rem] uppercase tracking-[.1em] text-[#ccc] transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                          className="inline-flex cursor-pointer items-center rounded-full border border-white/16 bg-white/[.03] px-3 py-1 text-[.7rem] uppercase tracking-[.1em] text-[#ccc] transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
                         >
                           {tech.name}
                         </button>
@@ -234,7 +237,7 @@ export function ProjectDetailDialog({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${project.name} ${link.label} (opens in a new tab)`}
-                      className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/25 bg-white px-4 font-mono text-[.74rem] font-semibold uppercase tracking-[.14em] text-black no-underline transition-colors hover:bg-transparent hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                      className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/25 bg-white px-4 text-[.74rem] font-semibold uppercase tracking-[.14em] text-black no-underline transition-colors hover:bg-transparent hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
                     >
                       <span>{link.label}</span>
                       <ExternalLinkIcon className="h-3.5 w-3.5" />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_NAME, SITE_URL } from "@/data/site";
+import { RSS_FEED_ALTERNATES, SITE_NAME, SITE_URL } from "@/data/site";
 import { SubpageShell } from "../components/layout/SubpageShell";
 
 export const metadata: Metadata = {
@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     "DPDP Act 2023 (India) compliant privacy policy, explicit consent notice, and data erasure rights for Sahil Poonia's portfolio.",
   alternates: {
     canonical: `${SITE_URL}/privacy`,
+    types: RSS_FEED_ALTERNATES,
   },
   openGraph: {
     title: `Privacy Notice | ${SITE_NAME}`,

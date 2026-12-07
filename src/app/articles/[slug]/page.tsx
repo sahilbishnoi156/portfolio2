@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import "katex/dist/katex.min.css";
 import { getAllArticles, getArticleBySlug } from "@/lib/content";
+import { formatDisplayDate } from "@/lib/date";
+import { formatReadingTime } from "@/lib/readingTime";
 import { serializeJsonLd } from "@/lib/seo";
-import { SITE_NAME, SITE_URL } from "@/data/site";
+import { RSS_FEED_ALTERNATES, SITE_NAME, SITE_URL } from "@/data/site";
 import { SubpageShell } from "../../components/layout/SubpageShell";
 import { MdxContent } from "../../components/content/MdxContent";
 import { GiscusComments } from "../../components/articles/GiscusComments";
@@ -28,13 +30,14 @@ export async function generateMetadata({
   }
 
   const url = `${SITE_URL}/articles/${article.slug}`;
+  const metaTitle = article.seoTitle ?? article.title;
 
   return {
-    title: article.title,
+    title: metaTitle,
     description: article.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: RSS_FEED_ALTERNATES },
     openGraph: {
-      title: article.title,
+      title: metaTitle,
       description: article.description,
       url,
       siteName: SITE_NAME,
@@ -45,7 +48,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: article.title,
+      title: metaTitle,
       description: article.description,
       creator: "@sahilbishnoi__",
     },
@@ -119,7 +122,7 @@ async function ArticleContent({
       />
 
       <article className="w-full min-w-0">
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/16 pb-4 text-[.72rem] uppercase tracking-[.14em] sm:gap-4 sm:pb-6 sm:text-[.75rem] sm:tracking-[.16em]">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/16 pb-4 text-xs font-semibold uppercase tracking-[.06em] sm:gap-4 sm:pb-6">
           <Link
             href="/articles"
             className="text-[#aaa] no-underline hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 flex  items-center gap-2 shrink-0"
@@ -131,16 +134,35 @@ async function ArticleContent({
 
             <span>All articles</span>
           </Link>
-          <div className="flex items-center gap-3 text-[#8a8a8a] sm:gap-4">
-            <span>{article.readingTime}</span>
-            <time dateTime={article.date}>{article.date}</time>
+          <div className="flex items-center gap-2.5 text-[#8a8a8a] sm:gap-3">
+            <span className="inline-flex items-center gap-1.5 text-[#ccc]">
+              <svg
+                viewBox="0 0 24 24"
+                width="13"
+                height="13"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span>{formatReadingTime(article.readingTime)}</span>
+            </span>
+            <span aria-hidden="true" className="text-white/25">
+              ·
+            </span>
+            <time dateTime={article.date}>{formatDisplayDate(article.date)}</time>
           </div>
         </div>
 
         <div className="mt-6 grid grid-cols-1 items-start gap-10 sm:mt-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)] lg:gap-10">
           <div className="min-w-0">
             <header>
-              <div className="flex flex-wrap items-center gap-2 text-[.72rem] uppercase tracking-[.12em] sm:gap-3 sm:text-[.75rem]">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[.06em] sm:gap-3">
                 <span className="border border-white/20 px-2 py-0.5 text-white sm:px-2.5 sm:py-1">
                   {article.category}
                 </span>

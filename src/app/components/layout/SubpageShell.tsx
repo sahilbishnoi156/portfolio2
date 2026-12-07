@@ -46,7 +46,7 @@ export function SubpageShell({
       <SiteHeader scrolled={hasScrolled} />
       <main
         id="main-content"
-        className="flex flex-1 flex-col px-[clamp(1.25rem,4vw,4rem)] pt-[clamp(7.5rem,12vh,10.5rem)] pb-[clamp(2.5rem,6vh,4.5rem)] max-[36rem]:px-4 max-[36rem]:pt-[5.25rem] max-[36rem]:pb-10"
+        className="flex flex-1 flex-col px-[clamp(1.25rem,4vw,4rem)] pt-20 sm:pt-40 pb-[clamp(2.5rem,6vh,4.5rem)] max-[36rem]:px-4 max-[36rem]:pb-10"
       >
         {children}
       </main>

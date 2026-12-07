@@ -1,7 +1,13 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/data/site";
+import {
+  RSS_FEED_ALTERNATES,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/data/site";
 import { HomeExperience } from "./components/home/HomeExperience";
 import { HeroSection } from "./components/hero/HeroSection";
 import { AboutSection } from "./components/about/AboutSection";
@@ -15,6 +21,7 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   alternates: {
     canonical: SITE_URL,
+    types: RSS_FEED_ALTERNATES,
   },
   openGraph: {
     title: SITE_TITLE,

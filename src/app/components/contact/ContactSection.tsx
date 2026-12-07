@@ -7,6 +7,7 @@ import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
 import { useScrollToTop } from "../home/HomeContext";
 import { ErrorBoundary } from "../ui/ErrorBoundary";
 import Footer from "../layout/Footer";
+import { CheckIcon } from "../icons/InterfaceIcons";
 
 // Lazy-load the bottom-of-page particle canvas only when Contact approaches viewport
 const RisingLines = dynamic(
@@ -104,7 +105,7 @@ export default function ContactSection({
 
       <div className="relative z-[2] flex flex-1 flex-col">
         <div
-          className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr_auto] border-b border-white/16 pb-6 text-[.75rem] uppercase tracking-[.16em]"
+          className="grid grid-cols-[clamp(3rem,6vw,5rem)_1fr_auto] border-b border-white/16 pb-6 font-semibold uppercase tracking-[.06em]"
           data-reveal
         >
           <span>05</span>
@@ -132,7 +133,7 @@ export default function ContactSection({
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               aria-label={`Email Sahil at ${CONTACT_EMAIL}`}
-              className={`group/mail inline-flex items-start gap-3 text-[clamp(1rem,2.5vw,4.5rem)] leading-none font-semibold tracking-[-.06em] no-underline max-[36rem]:text-[clamp(1.05rem,6.4vw,2rem)] ${focusRing}`}
+              className={`group/mail font-display inline-flex items-start gap-3 text-[clamp(1rem,2.5vw,4.5rem)] leading-none font-semibold tracking-[-.06em] no-underline max-[36rem]:text-[clamp(1.05rem,6.4vw,2rem)] ${focusRing}`}
             >
               <span className="relative border-b border-white/20 pb-[.12em]">
                 {CONTACT_EMAIL}
@@ -141,20 +142,22 @@ export default function ContactSection({
                   className="absolute -bottom-px left-0 h-px w-full origin-right scale-x-0 bg-white transition-transform duration-500 ease-[cubic-bezier(.76,0,.24,1)] group-hover/mail:origin-left group-hover/mail:scale-x-100 group-focus-visible/mail:origin-left group-focus-visible/mail:scale-x-100 motion-reduce:transition-none"
                 />
               </span>
-              <span
-                aria-hidden="true"
-                className="text-[.4em] transition-transform duration-300 group-hover/mail:translate-x-1 group-hover/mail:-translate-y-1 motion-reduce:transition-none"
-              >
-                ↗
-              </span>
             </a>
 
             <button
               type="button"
               onClick={copyEmail}
-              className={`inline-flex min-h-7 cursor-pointer items-center border-0 bg-transparent px-0 py-1.5 -my-1.5 text-[.75rem] uppercase tracking-[.14em] text-[#999] transition-colors hover:text-white ${focusRing}`}
+              className={`inline-flex min-h-7 cursor-pointer items-center border-0 bg-transparent px-0 py-1.5 -my-1.5 font-semibold uppercase tracking-[.06em] text-[#999] transition-colors hover:text-white ${focusRing}`}
             >
-              <span aria-live="polite">{copied ? "Copied ✓" : "Copy email"}</span>
+              <span aria-live="polite">
+                {copied ? (
+                  <>
+                    Copied <CheckIcon />
+                  </>
+                ) : (
+                  "Click Here To Copy email"
+                )}
+              </span>
             </button>
           </div>
         </div>

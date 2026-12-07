@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Children, type ReactNode } from "react";
+import { ArrowRightIcon, ArrowUpRightIcon } from "../icons/InterfaceIcons";
 
 type CalloutKind = "note" | "tip" | "warn" | "bug";
 
@@ -28,7 +29,7 @@ export function Callout({
       className={`my-5 border border-white/16 border-l-2 ${meta.border} bg-[#080808] px-4 py-3.5 sm:my-6 sm:px-5 sm:py-4`}
     >
       <p
-        className={`m-0 font-mono text-[.72rem] font-semibold uppercase tracking-[.14em] ${meta.accent}`}
+        className={`m-0 text-xs font-semibold uppercase tracking-[.06em] ${meta.accent}`}
       >
         {title ?? meta.label}
       </p>
@@ -60,7 +61,7 @@ export function Step({
     <div className="relative">
       <div className="flex items-baseline gap-2.5">
         {number !== undefined && (
-          <span className="font-mono text-[.72rem] uppercase tracking-[.14em] text-[#8a8a8a]">
+          <span className="text-xs font-semibold uppercase tracking-[.06em] text-[#8a8a8a]">
             {String(number).padStart(2, "0")}
           </span>
         )}
@@ -95,7 +96,7 @@ export function Compare({
   return (
     <div className="my-6 grid grid-cols-1 divide-y divide-white/16 border border-white/16 bg-[#080808] sm:my-8 md:grid-cols-2 md:divide-x md:divide-y-0">
       <div className="p-4 sm:p-5">
-        <p className="m-0 border-b border-white/12 pb-2 font-mono text-[.72rem] uppercase tracking-[.14em] text-[#8a8a8a]">
+        <p className="m-0 border-b border-white/12 pb-2 text-xs font-semibold uppercase tracking-[.06em] text-[#8a8a8a]">
           {leftTitle}
         </p>
         <div className="mt-3 text-sm leading-[1.6] text-[#d4d4d4] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
@@ -103,7 +104,7 @@ export function Compare({
         </div>
       </div>
       <div className="p-4 sm:p-5">
-        <p className="m-0 border-b border-white/12 pb-2 font-mono text-[.72rem] uppercase tracking-[.14em] text-white">
+        <p className="m-0 border-b border-white/12 pb-2 text-xs font-semibold uppercase tracking-[.06em] text-white">
           {rightTitle}
         </p>
         <div className="mt-3 text-sm leading-[1.6] text-[#d4d4d4] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
@@ -134,19 +135,18 @@ export function LinkCard({
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
           {badge && (
-            <span className="border border-white/25 px-2 py-0.5 font-mono text-[.68rem] uppercase tracking-[.12em] text-white">
+            <span className="border border-white/25 px-2 py-0.5 text-xs font-semibold uppercase tracking-[.06em] text-white">
               {badge}
             </span>
           )}
-          <span className="text-base font-semibold tracking-[-.02em] text-white">
+          <span className="font-display text-base font-semibold tracking-[-.02em] text-white">
             {title}
           </span>
         </div>
         <span
-          aria-hidden="true"
           className="text-sm text-[#8a8a8a] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
         >
-          {isExternal ? "↗" : "→"}
+          {isExternal ? <ArrowUpRightIcon /> : <ArrowRightIcon />}
         </span>
       </div>
       {description && (
@@ -188,7 +188,7 @@ export function ActionLink({
 
   const isExternal = /^https?:\/\//i.test(target);
   const className =
-    "group inline-flex min-h-9 items-center gap-2 shrink-0 whitespace-nowrap border border-white/20 bg-[#080808] px-3 py-1.5 font-mono text-[.72rem] uppercase tracking-[.12em] text-[#e5e5e5] no-underline transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2";
+    "group inline-flex min-h-9 items-center gap-2 shrink-0 whitespace-nowrap border border-white/20 bg-[#080808] px-3 py-1.5 text-xs font-semibold uppercase tracking-[.06em] text-[#e5e5e5] no-underline transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2";
 
   const content = (
     <>
@@ -237,5 +237,48 @@ export function LinkRow({ children }: { children: ReactNode }) {
     >
       {children}
     </nav>
+  );
+}
+
+/**
+ * Two-column side-by-side layout pairing media with prose/lists.
+ * Stacks vertically on mobile and trims child margins for crisp top alignment.
+ */
+export function MediaSplit({
+  mediaWidth = "half",
+  mediaSide = "left",
+  align = "start",
+  children,
+}: {
+  mediaWidth?: "narrow" | "half";
+  mediaSide?: "left" | "right";
+  align?: "start" | "center";
+  children: ReactNode;
+}) {
+  const pair = Children.toArray(children).filter(Boolean);
+  const leftSlot = pair[0] ?? null;
+  const rightSlot = pair[1] ?? null;
+
+  const gridCols =
+    mediaWidth === "narrow"
+      ? mediaSide === "right"
+        ? "md:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)]"
+        : "md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]"
+      : "md:grid-cols-2";
+  const alignClass = align === "center" ? "md:items-center" : "md:items-start";
+  const slotClass =
+    "min-w-0 w-full [&_figure]:m-0 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0";
+
+  return (
+    <div
+      className={`my-6 grid grid-cols-1 gap-5 sm:my-8 md:gap-7 ${gridCols} ${alignClass}`}
+    >
+      <div className={slotClass}>{leftSlot}</div>
+      <div
+        className={`${slotClass} ${mediaSide === "right" ? "md:justify-self-end" : ""}`}
+      >
+        {rightSlot}
+      </div>
+    </div>
   );
 }

@@ -2,13 +2,14 @@ import { RESUME_URL, SITE_NAME, SOCIAL_LINKS } from "@/data/site";
 import Link from "next/link";
 import { NewsletterSignup } from "../newsletter/NewsletterSignup";
 import { SocialIcon } from "../SocialIcon";
+import { ArrowUpIcon, CopyrightIcon } from "../icons/InterfaceIcons";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[.3rem]";
 
-const linkStyle = `group inline-flex min-h-11 items-center gap-1.5 px-2 text-[.75rem] uppercase tracking-[.12em] text-[#aaa] no-underline transition-colors hover:text-white motion-reduce:transition-none ${focusRing}`;
+const linkStyle = `group inline-flex min-h-11 items-center gap-1.5 px-2 font-semibold uppercase tracking-[.06em] text-xs text-[#aaa] no-underline transition-colors hover:text-white motion-reduce:transition-none ${focusRing}`;
 
-const compactLinkStyle = `group inline-flex min-h-9 items-center gap-1.5 text-[.75rem] uppercase tracking-[.12em] text-[#aaa] no-underline transition-colors hover:text-white motion-reduce:transition-none ${focusRing}`;
+const compactLinkStyle = `group inline-flex min-h-9 items-center gap-1.5 font-semibold uppercase tracking-[.06em] text-xs text-[#aaa] no-underline transition-colors hover:text-white motion-reduce:transition-none ${focusRing}`;
 
 function FooterLinksList({
   vertical = false,
@@ -82,14 +83,14 @@ function BackToTopButton({
     <button
       type="button"
       onClick={handleBackToTop}
-      className={`group inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-between gap-6 border border-white/24 bg-transparent px-4 text-[.75rem] uppercase tracking-[.12em] text-white transition-colors hover:bg-white hover:text-black motion-reduce:transition-none ${focusRing} ${className}`}
+      className={`group inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-between gap-6 border border-white/24 bg-transparent px-4 text-xs font-semibold uppercase tracking-[.06em] text-white transition-colors hover:bg-white hover:text-black motion-reduce:transition-none ${focusRing} ${className}`}
     >
       Back to top
       <span
         aria-hidden="true"
-        className="text-base leading-none transition-transform group-hover:-translate-y-0.5 motion-reduce:transition-none"
+        className="transition-transform group-hover:-translate-y-0.5 motion-reduce:transition-none"
       >
-        ↑
+        <ArrowUpIcon />
       </span>
     </button>
   );
@@ -110,8 +111,8 @@ export default function Footer({
             <nav aria-label="Footer links">
               <FooterLinksList />
             </nav>
-            <p className="mt-2 px-2 text-[.72rem] uppercase tracking-[.12em] text-[#777]">
-              © {SITE_NAME}
+            <p className="mt-2 flex items-center gap-1 px-2 font-semibold uppercase tracking-[.06em] text-sm text-[#777]">
+              <CopyrightIcon className="size-4.5" /> 2026 {SITE_NAME}. All rights reserved.
             </p>
           </div>
 
@@ -128,19 +129,15 @@ export default function Footer({
           {/* Left: Links */}
           <div className="order-2 flex flex-col justify-between p-5 sm:p-6 lg:order-1">
             <div>
-              <p className="m-0 font-mono text-[.72rem] uppercase tracking-[.14em] text-[#8a8a8a]">
+              <p className="m-0 font-semibold uppercase tracking-[.06em] text-xs text-[#8a8a8a]">
                 Links
               </p>
               <nav aria-label="Footer links" className="mt-3">
                 <FooterLinksList vertical includePrivacy={false} />
               </nav>
             </div>
-            <p className="mt-6 text-[.72rem] uppercase tracking-[.12em] text-[#777] flex flex-wrap items-center gap-1 shrink-0">
-              <svg xmlns="http://w3.org" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M14.83 14.83a4 4 0 1 1 0-5.66" />
-              </svg>
-              {SITE_NAME}
+            <p className="mt-6 flex shrink-0 flex-wrap items-center gap-1 font-semibold uppercase tracking-[.06em] text-sm text-[#777]">
+              <CopyrightIcon className="size-4.5" /> 2026 {SITE_NAME}. All rights reserved.
             </p>
           </div>
 
@@ -154,7 +151,7 @@ export default function Footer({
           {/* Right: Index & Back to Top */}
           <div className="order-3 flex flex-col justify-between p-5 sm:p-6">
             <div>
-              <p className="m-0 font-mono text-[.72rem] uppercase tracking-[.14em] text-[#8a8a8a]">
+              <p className="m-0 font-semibold uppercase tracking-[.06em] text-xs text-[#8a8a8a]">
                 Index
               </p>
               <nav aria-label="Site sections" className="mt-3">

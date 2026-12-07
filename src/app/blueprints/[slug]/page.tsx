@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import {
-  getAllBlueprints,
   getBlueprintBySlug,
   type BlueprintStatus,
 } from "@/lib/content";
-import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/data/site";
+import { formatDisplayDate } from "@/lib/date";
+import {
+  CONTACT_EMAIL,
+  RSS_FEED_ALTERNATES,
+  SITE_NAME,
+  SITE_URL,
+} from "@/data/site";
 import { SubpageShell } from "../../components/layout/SubpageShell";
 import { MdxContent } from "../../components/content/MdxContent";
+import { ArrowLeftIcon, ArrowUpRightIcon } from "../../components/icons/InterfaceIcons";
 
 const STATUS_BADGE: Record<BlueprintStatus, string> = {
   "seeking-collaborator": "[SEEKING COLLABORATORS]",
@@ -18,11 +25,9 @@ const STATUS_BADGE: Record<BlueprintStatus, string> = {
   "prototype-ready": "[PROTOTYPE READY]",
 };
 
-export function generateStaticParams() {
-  return getAllBlueprints().map((bp) => ({
-    slug: bp.slug,
-  }));
-}
+// Note: With Next.js Cache Components enabled, generateStaticParams cannot return [].
+// Remove `instant = false` and re-export generateStaticParams once .mdx files exist under content/blueprints/.
+export const instant = false;
 
 export async function generateMetadata({
   params,
@@ -40,7 +45,7 @@ export async function generateMetadata({
   return {
     title: `${bp.title} — Blueprint`,
     description: bp.summary,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: RSS_FEED_ALTERNATES },
     openGraph: {
       title: `${bp.title} | Blueprints`,
       description: bp.summary,
@@ -57,7 +62,32 @@ export async function generateMetadata({
   };
 }
 
-export default async function BlueprintPage({
+export default function BlueprintPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <SubpageShell newsletter>
+      <Suspense fallback={<BlueprintFallback />}>
+        <BlueprintContent params={params} />
+      </Suspense>
+    </SubpageShell>
+  );
+}
+
+function BlueprintFallback() {
+  return (
+    <p
+      role="status"
+      className="w-full border-t border-white/16 pt-8 text-sm text-[#888]"
+    >
+      Loading blueprint…
+    </p>
+  );
+}
+
+async function BlueprintContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -77,24 +107,24 @@ export default async function BlueprintPage({
   const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
 
   return (
-    <SubpageShell newsletter>
-      <article className="mx-auto w-full max-w-7xl min-w-0">
+    <article className="mx-auto w-full max-w-7xl min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/16 pb-4 text-[.72rem] uppercase tracking-[.14em] sm:gap-4 sm:pb-6 sm:text-[.75rem] sm:tracking-[.16em]">
           <Link
             href="/blueprints"
-            className="text-[#aaa] no-underline hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+            className="inline-flex items-center gap-1 text-[#aaa] no-underline hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
           >
-            ← All blueprints
+            <ArrowLeftIcon />
+            All blueprints
           </Link>
           <div className="flex items-center gap-3 text-[#8a8a8a] sm:gap-4">
             <span>Difficulty: {bp.difficulty}</span>
-            <time dateTime={bp.date}>{bp.date}</time>
+            <time dateTime={bp.date}>{formatDisplayDate(bp.date)}</time>
           </div>
         </div>
 
         <header className="mt-6 sm:mt-10">
           <div className="flex flex-wrap items-center gap-2 text-[.72rem] uppercase tracking-[.12em] sm:gap-3 sm:text-[.75rem] sm:tracking-[.14em]">
-            <span className="border border-white/30 bg-white/[.05] px-2 py-0.5 font-mono text-white sm:px-2.5 sm:py-1">
+            <span className="border border-white/30 bg-white/[.05] px-2 py-0.5 text-white sm:px-2.5 sm:py-1">
               {STATUS_BADGE[bp.status]}
             </span>
             {bp.tech.map((item) => (
@@ -144,11 +174,10 @@ export default async function BlueprintPage({
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 border border-white bg-white px-6 text-[.75rem] font-semibold uppercase tracking-[.14em] text-black no-underline transition-colors hover:bg-transparent hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 sm:w-auto"
             >
               <span>Start collaboration thread</span>
-              <span aria-hidden="true">↗</span>
+              <ArrowUpRightIcon />
             </a>
           </div>
         </section>
       </article>
-    </SubpageShell>
   );
 }

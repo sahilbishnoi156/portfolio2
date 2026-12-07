@@ -6,6 +6,7 @@ import Link from "next/link";
 import { TECH_CATEGORIES, TECH_TOOLS } from "@/data/tech";
 import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
 import type { TechCategory, TechTool } from "@/types/portfolio";
+import { ArrowUpRightIcon } from "../icons/InterfaceIcons";
 
 const COLS = 12;
 const ROWS = 3;
@@ -195,7 +196,7 @@ export default function TechGrid({ reduced }: { reduced?: boolean }) {
                     "mt-5 inline-flex items-center gap-2 border-b border-white/40 pb-1 text-[.75rem] uppercase tracking-[.14em] text-white no-underline transition-[gap,border-color] duration-300 hover:gap-3 hover:border-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
                   const label = (
                     <>
-                      How I use it <span aria-hidden="true">↗</span>
+                      How I use it <ArrowUpRightIcon />
                     </>
                   );
                   return /^https?:\/\//.test(active.href) ? (
@@ -273,7 +274,7 @@ export default function TechGrid({ reduced }: { reduced?: boolean }) {
                 {String(toolIndex + 1).padStart(2, "0")}
               </span>
               <span
-                className="absolute inset-0 grid place-items-center font-semibold tracking-[-.04em]"
+                className="font-display absolute inset-0 grid place-items-center font-semibold tracking-[-.04em]"
                 style={{
                   fontSize: `calc(clamp(1.4rem,3.2vw,3rem) * ${symbolScale(tool.symbol)})`,
                 }}

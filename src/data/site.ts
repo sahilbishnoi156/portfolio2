@@ -9,6 +9,22 @@ export const SITE_TITLE = "Sahil Poonia | Software & AI Engineer";
 export const SITE_DESCRIPTION =
   "Sahil Poonia is a Software and AI Engineer based in Rajasthan, India. Former Amazon SDE building scalable software, AI-enabled products, and physical AI systems.";
 
+export const RSS_FEED_PATH = "/feed.xml";
+
+/**
+ * RSS autodiscovery links. Page-level `alternates.canonical` replaces the
+ * layout's `alternates` object, so every route that sets a canonical must
+ * spread these back in or crawlers/readers lose the feed <link>.
+ */
+export const RSS_FEED_ALTERNATES = {
+  "application/rss+xml": [
+    {
+      url: RSS_FEED_PATH,
+      title: `${SITE_NAME} — Technical Articles`,
+    },
+  ],
+};
+
 export const CONTACT_EMAIL = "contact@sahilpoonia.dev";
 export const RESUME_URL = "https://resume.sahilpoonia.dev";
 

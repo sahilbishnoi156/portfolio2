@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
 import { useMusic } from "./MusicExperience";
+import { CloseIcon } from "./icons/InterfaceIcons";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -24,8 +25,8 @@ const SHORTCUT_GROUPS: ReadonlyArray<{
     title: "Audio",
     items: [
       { keys: ["M"], description: "Play / pause soundtrack" },
-      { keys: ["Shift", "← / →"], description: "Seek backward / forward 5s" },
-      { keys: ["Shift", "↑ / ↓"], description: "Volume up / down 10%" },
+      { keys: ["Shift", "Left / Right"], description: "Seek backward / forward 5s" },
+      { keys: ["Shift", "Up / Down"], description: "Volume up / down 10%" },
       { keys: ["Play / Pause"], description: "Hardware media key (with or without Fn)" },
     ],
   },
@@ -251,7 +252,7 @@ export default function KeyboardControls() {
       if (lower === "t") {
         event.preventDefault();
         window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-        flashHud("Top ↑");
+        flashHud("Top of page");
         return;
       }
 
@@ -300,7 +301,7 @@ export default function KeyboardControls() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
             transition={{ duration: reduced ? 0 : 0.16, ease: EASE }}
-            className="pointer-events-none fixed bottom-5 right-5 z-50 border border-white/25 bg-[#0a0a0a]/95 px-3 py-1.5 font-mono text-[.7rem] uppercase tracking-[.14em] text-white backdrop-blur-md"
+            className="pointer-events-none fixed bottom-5 right-5 z-50 border border-white/25 bg-[#0a0a0a]/95 px-3 py-1.5 text-[.7rem] uppercase tracking-[.14em] text-white backdrop-blur-md"
           >
             {hud}
           </motion.div>
@@ -353,7 +354,7 @@ export default function KeyboardControls() {
 
               <div className="flex items-start justify-between gap-4 border-b border-white/16 pb-4">
                 <div>
-                  <p className="m-0 font-mono text-[.68rem] uppercase tracking-[.16em] text-[#8a8a8a]">
+                  <p className="m-0 text-[.68rem] uppercase tracking-[.16em] text-[#8a8a8a]">
                     Hidden Controls
                   </p>
                   <h2
@@ -369,17 +370,17 @@ export default function KeyboardControls() {
                   type="button"
                   onClick={closeDialog}
                   aria-label="Close keyboard shortcuts dialog"
-                  className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 border border-white/20 bg-black px-3 font-mono text-[.7rem] uppercase tracking-[.14em] text-[#aaa] transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                  className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 border border-white/20 bg-black px-3 text-[.7rem] uppercase tracking-[.14em] text-[#aaa] transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
                 >
                   <span>Esc</span>
-                  <span aria-hidden="true">×</span>
+                  <CloseIcon />
                 </button>
               </div>
 
               <div className="mt-5 grid gap-6 sm:grid-cols-2">
                 {SHORTCUT_GROUPS.map((group) => (
                   <section key={group.title} aria-label={group.title}>
-                    <h3 className="m-0 mb-2.5 border-b border-white/12 pb-1.5 font-mono text-[.68rem] uppercase tracking-[.16em] text-[#8a8a8a]">
+                    <h3 className="m-0 mb-2.5 border-b border-white/12 pb-1.5 text-[.68rem] uppercase tracking-[.16em] text-[#8a8a8a]">
                       {group.title}
                     </h3>
                     <ul className="m-0 list-none space-y-2.5 p-0">

@@ -4,12 +4,14 @@
 # Files outside `content/articles/` and `content/blueprints/` are NOT published.
 # ==============================================================================
 title: "Clear, Catchy Title Here"
+seoTitle: "Optional Shorter Keyword Title for Search & Social Cards (<= 60 chars)"
 description: "1–2 sentence hook shown on cards, RSS, Open Graph, and Search results."
 date: "2026-12-07" # YYYY-MM-DD (used for sorting newest-first & RSS pubDate)
-category: "engineering" # ONLY: "system-design" | "cybersecurity" | "math-behind-ui" | "engineering"
-readingTime: "5 min"
+category: "engineering" # kebab-case category (used to build filter pills dynamically, e.g. "engineering" | "system-design" | "ai-systems" | "math-behind-ui")
+readingTime: "5 min" # Optional — auto-estimated at ~200 wpm if omitted; rendered as "5 min read"
 tags: ["react", "typescript", "architecture"]
 featured: true
+cover: "/articles/<kebab-slug>/cover.webp" # Optional preview frame for /articles cards (<= 500 KB)
 ---
 
 {/*
@@ -72,7 +74,7 @@ All local paths start with `/` (resolved inside `public/`). If a file is missing
 ### `<MdxVideo />` — Recordings, Product Walkthroughs & Hover Play/Pause
 - **Use case:** Preferred over GIFs for screen recordings and UI demos (10x smaller, sharper, pauses when offscreen). Shows a transparent blackish overlay with a centered Play/Pause button on hover matching the monochrome theme.
 - **Limits:** `.mp4`, `.webm` | **Max `4 MB`** | Optional `poster` validated under image rules (`<= 500 KB`).
-- **Props:** `src` (required), `poster`, `title` (optional heading with bottom border), `caption`, `aspect` (`"16/9"` default), `autoplay` (respects `prefers-reduced-motion` & offscreen `IntersectionObserver`), `loop` (`true`), `muted` (`true`), `controls` (`false` default — keeps clean custom overlay unless native controls are explicitly needed).
+- **Props:** `src` (required), `poster`, `title` (optional heading with bottom border), `caption`, `aspect` (`"16/9"` default | `"16/10"` | `"4/3"` | `"1/1"` | `"21/9"` | `"9/16"`), `fit` (`"cover"` default | `"contain"` for portrait/9:16 clips), `maxWidth` (optional CSS width like `"22rem"`), `autoplay` (respects `prefers-reduced-motion` & offscreen `IntersectionObserver`), `loop` (`true`), `muted` (`true`), `controls` (`false` default — keeps clean custom overlay unless native controls are explicitly needed).
 
 ```mdx
 <MdxVideo
@@ -208,6 +210,26 @@ yarn add react-tiling-workspace
   <div>Nested horizontal splits keep piling up as you drag panels around.</div>
   <div>Same-direction ancestors merge automatically, hard-capped at 4 levels.</div>
 </Compare>
+```
+
+### `<MediaSplit />` — Side-by-Side Media + Text/Bullets
+- **Use case:** Pairing a portrait `9:16` video (`mediaWidth="narrow"`) or `16:9` clip (`mediaWidth="half"`) beside bullet points to save vertical scroll length.
+- **Props:** `mediaWidth` (`"half"` default | `"narrow"`), `mediaSide` (`"left"` default | `"right"`), `align` (`"start"` default | `"center"`).
+
+```mdx
+<MediaSplit mediaWidth="narrow" mediaSide="right" align="start">
+<div>
+
+- First takeaway beside the video
+- Second takeaway beside the video
+
+</div>
+<div>
+
+<MdxVideo src="/articles/my-post/mobile.mp4" aspect="9/16" fit="contain" autoplay loop />
+
+</div>
+</MediaSplit>
 ```
 
 ### `<Steps />` + `<Step />` — Numbered Walkthroughs

@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { FONT_STACKS } from "@/lib/fontStacks";
 import {
   I_DOT_PATH,
   MAIN_WORD_PATH,
@@ -34,7 +35,7 @@ export default function OpenGraphImage() {
           overflow: "hidden",
           backgroundColor: "#030303",
           color: "#ffffff",
-          fontFamily: "Arial, Helvetica, sans-serif",
+          fontFamily: FONT_STACKS.sans,
         }}
       >
         <img
