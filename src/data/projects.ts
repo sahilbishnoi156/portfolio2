@@ -24,7 +24,7 @@ export const PROJECTS: readonly Project[] = [
     number: "01",
     name: "react-tiling-workspace",
     type: "React tiling window manager",
-    image: "/projects/rtw.webp",
+    image: "/projects/rtw.png",
     alt: "react-tiling-workspace homepage screenshot",
     year: "2026",
     technologies: [

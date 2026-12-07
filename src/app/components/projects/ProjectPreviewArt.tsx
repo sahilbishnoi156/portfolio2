@@ -115,15 +115,17 @@ export function ProjectPreviewArt({
 }) {
   if (project.image) {
     return (
-      <Image
-        src={project.image}
-        alt={project.alt ?? `${project.name} preview`}
-        fill
-        quality={100}
-        loading="lazy"
-        sizes={sizes}
-        className="object-cover bg-white"
-      />
+      <div className="relative h-full w-full">
+        <Image
+          src={project.image}
+          alt={project.alt ?? `${project.name} preview`}
+          fill
+          quality={100}
+          loading="lazy"
+          sizes={sizes}
+          className="object-contain bg-white grayscale hover:grayscale-0 transition-all duration-300"
+        />
+      </div>
     );
   }
 
