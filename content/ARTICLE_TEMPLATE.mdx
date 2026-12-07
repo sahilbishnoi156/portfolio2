@@ -1,0 +1,250 @@
+---
+# ==============================================================================
+# PORTFOLIO ARTICLE TEMPLATE (copy to `content/articles/<kebab-slug>.mdx`)
+# Files outside `content/articles/` and `content/blueprints/` are NOT published.
+# ==============================================================================
+title: "Clear, Catchy Title Here"
+description: "1–2 sentence hook shown on cards, RSS, Open Graph, and Search results."
+date: "2026-12-07" # YYYY-MM-DD (used for sorting newest-first & RSS pubDate)
+category: "engineering" # ONLY: "system-design" | "cybersecurity" | "math-behind-ui" | "engineering"
+readingTime: "5 min"
+tags: ["react", "typescript", "architecture"]
+featured: true
+---
+
+{/*
+================================================================================
+OPTIONAL: BLUEPRINT FRONTMATTER (if creating `content/blueprints/<slug>.mdx`)
+---
+title: "System RFC / Project Spec Title"
+summary: "1–2 sentence problem/architecture summary."
+date: "2026-12-07"
+status: "seeking-collaborator" # "seeking-collaborator" | "stuck-point" | "in-progress" | "spec-complete" | "prototype-ready"
+difficulty: "advanced" # "intermediate" | "advanced" | "experimental"
+tech: ["Rust", "WebRTC", "Linux"]
+---
+================================================================================
+
+RULES FOR ANY AI / AUTHOR WRITING OR FIXING AN ARTICLE:
+1. Keep prose scannable: short paragraphs, concrete code/math, first-person honest voice.
+2. NEVER invent fake benchmark numbers, unverified files, or broken external URLs.
+3. NEVER use emojis in `<LinkRow />` / `<ActionLink />` pills or headings; keep link labels short (`Live`, `Code`, `Overview`, `Demo`, `X`) and place `<LinkRow>` in one line directly above video components.
+4. All local media files go inside `public/articles/<slug>/...` and MUST satisfy the
+   asset guardrails below. Passing oversized/unoptimized local files throws an immediate
+   error in `next dev` and `next build`!
+5. Keep slug filenames kebab-case (`[a-z0-9-]+.mdx`), e.g. `my-new-post.mdx`.
+6. Never put `<figure>` / `<section>` components inside markdown paragraphs; place MDX
+   tags with blank lines above and below.
+================================================================================
+*/}
+
+<LinkRow>
+  <ActionLink label="Live" href="https://example.com/demo" />
+  <ActionLink label="Code" href="https://github.com/user/repo" />
+  <ActionLink label="Overview" href="/articles/companion-post" />
+  <ActionLink label="X" href="https://x.com/handle" />
+</LinkRow>
+
+Opening hook paragraph goes here. Get straight to the point in 2–4 lines.
+
+---
+
+## 1. Media Components (With Built-In Dev/Build Optimization Guards)
+
+All local paths start with `/` (resolved inside `public/`). If a file is missing, uses the wrong format, or exceeds the size ceiling, `MdxContent` throws an explicit error telling you the exact `ffmpeg` / `svgo` / compression fix.
+
+### `<MdxImage />` — Photos, Screenshots & Diagrams
+- **Use case:** Static visuals, UI screenshots, photography, architecture exports.
+- **Limits:** `.avif`, `.webp`, `.png`, `.jpg`, `.jpeg` | **Max `500 KB`** (aim `<= 250 KB` `.avif`/`.webp`).
+- **Props:** `src` (required), `alt` (required), `caption`, `aspect` (`"16/9"` | `"16/10"` | `"4/3"` | `"1/1"` | `"21/9"`), `fit` (`"cover"` | `"contain"`), `priority` (`boolean`).
+- *(Plain Markdown `![alt](/path.avif)` also runs through the image guardrail automatically.)*
+
+```mdx
+<MdxImage
+  src="/articles/my-post/architecture.avif"
+  alt="Split tree normalization flow before and after merging"
+  aspect="16/10"
+  fit="contain"
+  caption="Fig 1 — Same-direction splits flatten into siblings."
+/>
+```
+
+### `<MdxVideo />` — Recordings, Product Walkthroughs & Hover Play/Pause
+- **Use case:** Preferred over GIFs for screen recordings and UI demos (10x smaller, sharper, pauses when offscreen). Shows a transparent blackish overlay with a centered Play/Pause button on hover matching the monochrome theme.
+- **Limits:** `.mp4`, `.webm` | **Max `4 MB`** | Optional `poster` validated under image rules (`<= 500 KB`).
+- **Props:** `src` (required), `poster`, `title` (optional heading with bottom border), `caption`, `aspect` (`"16/9"` default), `autoplay` (respects `prefers-reduced-motion` & offscreen `IntersectionObserver`), `loop` (`true`), `muted` (`true`), `controls` (`false` default — keeps clean custom overlay unless native controls are explicitly needed).
+
+```mdx
+<MdxVideo
+  title="Normalized Tree Drag"
+  src="/articles/my-post/demo-loop.mp4"
+  poster="/articles/my-post/demo-poster.avif"
+  aspect="16/10"
+  autoplay
+  loop
+  caption="Dragging panels onto edges and magnetic snap-folding at 60fps."
+/>
+```
+
+### `<VideoGallery />` — Responsive Multi-Video Grid (1, 2, 3, or 2x2)
+- **Use case:** Showcase 1 full-width video, 2 side-by-side comparisons, 3 side-by-side clips, or a 2x2 grid of 4 clips. Automatically stacks full width on mobile (`< 768px` / `< 640px`).
+- **Props:**
+  - `heading` (optional whole-gallery header)
+  - `border` (`boolean`, default `false` — adds outer frame + Compare-style cell dividers)
+  - Accepts either `<MdxVideo ... />` children **or** an `items={[...]}` array of `VideoGalleryItem` objects (each with `src`, optional `title`, `poster`, `caption`, `aspect`, `autoplay`, `loop`, `muted`).
+
+```mdx
+<VideoGallery heading="Interaction Demos" border>
+  <MdxVideo
+    title="Desktop Split"
+    src="/articles/my-post/desktop.mp4"
+    poster="/articles/my-post/desktop.avif"
+  />
+  <MdxVideo
+    title="Mobile Liquid Bar"
+    src="/articles/my-post/mobile.mp4"
+    poster="/articles/my-post/mobile.avif"
+  />
+</VideoGallery>
+```
+
+### `<MdxGif />` — Tiny Loops & Memes Only
+- **Use case:** Short memes or tiny `< 750 KB` animated loops when MP4 isn't practical.
+- **Limits:** `.gif`, `.webp` | **Max `750 KB`** strict ceiling (larger loops throw a dev error prompting conversion to `<MdxVideo />`).
+- **Props:** `src` (required), `alt` (required), `caption`, `aspect` (`"16/9"` default).
+
+```mdx
+<MdxGif
+  src="/articles/my-post/meme.gif"
+  alt="Developer staring at divider math at 3 AM"
+  aspect="16/9"
+  caption="Actual footage of debugging hysteresis thresholds."
+/>
+```
+
+### `<MdxSvg />` — Crisp Vector Diagrams & Schemas
+- **Use case:** Clean inline vector architecture charts, SVG paths, icons.
+- **Limits:** `.svg` | **Max `80 KB`** | Blocks `<script>` tags and `> 10 KB` embedded base64 raster images.
+- **Props:** `src` (required), `alt` (required), `caption`, `invertOnDark` (`boolean` — flips black-on-transparent SVGs cleanly), `frame` (`true`), `maxWidth` (`"100%"` default).
+
+```mdx
+<MdxSvg
+  src="/articles/my-post/split-tree.svg"
+  alt="Binary split tree diagram"
+  maxWidth="36rem"
+  caption="Normalized recursive tree."
+/>
+```
+
+---
+
+## 2. Links, Editorial & Interactive Components
+
+### `<LinkRow />` + `<ActionLink />` — Single-Row Action Links Above Media
+- **Use case:** Clean horizontal strip of short links (`Live`, `Code`, `Overview`, `X`) placed right above `<MdxVideo />` or `<VideoGallery />`. Zero emojis; wraps gracefully on narrow mobile screens.
+- **Props for `<ActionLink />`:** `label` (required), `href` or `link` (required), `icon` (optional inline `<svg>` node).
+
+```mdx
+<LinkRow>
+  <ActionLink
+    label="Live"
+    link="https://example.com/demo"
+    icon={
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <polygon points="5,3 13,8 5,13" />
+      </svg>
+    }
+  />
+  <ActionLink label="Code" href="https://github.com/user/repo" />
+  <ActionLink label="X" href="https://x.com/handle" />
+</LinkRow>
+```
+
+### `<Callout />` — Highlight Key Notes, Warnings, or Gotchas
+- **Use case:** Calling out production trade-offs, breaking gotchas, or TL;DR summaries.
+- **Props:** `type` (`"note"` | `"tip"` | `"warn"` | `"bug"`), `title` (optional custom header).
+
+```mdx
+<Callout type="warn" title="Hysteresis Matters">
+  Without a buffer between fold and unfold thresholds, hovering at the boundary causes rapid jitter.
+</Callout>
+```
+
+### `<CodeTabs />` + `<TabItem />` — Unified Switchable Commands or Snippets
+- **Use case:** Package manager variants (`npm` / `pnpm` / `yarn`) rendered inline right next to the language badge (`BASH`) inside one single box with a shared `Copy` button. Lines in `bash`/`sh`/`shell`/`zsh` code blocks automatically show a visual non-copied `$ ` prompt.
+- **Props:** `<CodeTabs lang="bash">`, `<TabItem label="npm" lang="bash">`.
+
+````mdx
+<CodeTabs lang="bash">
+  <TabItem label="npm">
+
+```bash
+npm install react-tiling-workspace
+```
+
+  </TabItem>
+  <TabItem label="pnpm">
+
+```bash
+pnpm add react-tiling-workspace
+```
+
+  </TabItem>
+  <TabItem label="yarn">
+
+```bash
+yarn add react-tiling-workspace
+```
+
+  </TabItem>
+</CodeTabs>
+````
+
+### `<Compare />` — Side-by-Side Trade-Offs / Before & After
+- **Use case:** Comparing two architectures, metrics, or desktop vs mobile behavior cleanly.
+
+```mdx
+<Compare leftTitle="Naive Recursive Tree" rightTitle="Normalized Tree">
+  <div>Nested horizontal splits keep piling up as you drag panels around.</div>
+  <div>Same-direction ancestors merge automatically, hard-capped at 4 levels.</div>
+</Compare>
+```
+
+### `<Steps />` + `<Step />` — Numbered Walkthroughs
+- **Use case:** Setup guides, debugging checklists, request lifecycles.
+
+```mdx
+<Steps>
+  <Step number="01" title="Model the Tree">
+    Store panel leaves and horizontal/vertical split containers with normalized weights.
+  </Step>
+  <Step number="02" title="Clamp Depth">
+    Prevent unreadable micro-panes by enforcing a hard 4-level split ceiling.
+  </Step>
+</Steps>
+```
+
+### `<LinkCard />` — Featured Repo / Resource CTA Cards
+- **Use case:** Clean full-width CTA cards to GitHub repos, companion articles, or external sites.
+
+```mdx
+<LinkCard
+  badge="Open Source · MIT"
+  title="sahilbishnoi156/react-tiling-workspace"
+  description="Zero-dependency recursive tiling workspace for React >=18."
+  href="https://github.com/sahilbishnoi156/react-tiling-workspace"
+/>
+```
+
+---
+
+## 3. Built-In Markdown, Code & Math Features
+
+- **Code blocks (Shiki):** Fence with language (`ts`, `tsx`, `bash`, `css`, `json`) — header bar renders automatically with a `Copy` button; shell blocks (`bash`, `sh`, `shell`, `zsh`) display a visual uncopied `$ ` prompt on each command line.
+- **Math (KaTeX):** Inline `$O(n \log n)$` and block math:
+
+$$
+\zeta = \frac{c}{2\sqrt{mk}}
+$$
+
+- **GFM Tables & Quotes:** Standard Markdown `| col | col |` tables and `> blockquotes` are pre-styled for both desktop and mobile.

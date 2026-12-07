@@ -52,9 +52,9 @@ export function GiscusComments({ slug }: { slug: string }) {
   return (
     <section
       aria-labelledby="comments-heading"
-      className="mt-8 border-t border-white/16 pt-6 sm:mt-12 sm:pt-10"
+      className="mt-8 border-t border-white/16 pt-6 sm:mt-10 sm:pt-8 lg:mt-0 lg:flex lg:max-h-[calc(100svh-7.5rem)] lg:flex-col lg:border-t-0 lg:border-l lg:border-white/16 lg:pt-0 lg:pl-8"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <div className="flex shrink-0 flex-wrap items-baseline justify-between gap-2 lg:border-b lg:border-white/12 lg:pb-3.5">
         <h2
           id="comments-heading"
           className="m-0 text-sm font-semibold uppercase tracking-[.16em] text-white"
@@ -66,7 +66,7 @@ export function GiscusComments({ slug }: { slug: string }) {
       <div
         ref={containerRef}
         data-giscus-ready="true"
-        className="mt-4 min-w-0 sm:mt-5"
+        className="mt-4 min-w-0 sm:mt-5 lg:mt-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-1"
       >
         {!configured && (
           <p className="m-0 text-sm leading-[1.6] text-[#aaa]">

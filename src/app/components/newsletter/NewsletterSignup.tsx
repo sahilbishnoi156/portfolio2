@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import Script from "next/script";
 
@@ -29,7 +29,14 @@ declare global {
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
-export function NewsletterSignup() {
+export function NewsletterSignup({
+  className = "mt-10 sm:mt-16",
+  variant = "default",
+}: {
+  className?: string;
+  variant?: "default" | "borderless";
+}) {
+  const headingId = useId();
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -112,13 +119,19 @@ export function NewsletterSignup() {
     status !== "submitting" &&
     (!TURNSTILE_SITE_KEY || turnstileToken.length > 0);
 
+  const surfaceClass =
+    variant === "borderless"
+      ? "bg-transparent p-0"
+      : "border border-white/16 bg-[#080808] p-4 sm:p-6 md:p-8";
+
   return (
     <section
-      aria-labelledby="newsletter-heading"
-      className="mt-10 border border-white/16 bg-[#080808] p-4 sm:mt-16 sm:p-6 md:p-8"
+      aria-labelledby={headingId}
+      className={`${surfaceClass} ${className}`}
     >
       {TURNSTILE_SITE_KEY && (
         <Script
+          id="cf-turnstile-api"
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
           strategy="afterInteractive"
           onReady={renderTurnstile}
@@ -138,7 +151,7 @@ export function NewsletterSignup() {
       </div>
 
       <h2
-        id="newsletter-heading"
+        id={headingId}
         className="mt-2.5 text-[clamp(1.15rem,2.2vw,1.75rem)] font-semibold tracking-[-.03em] text-white sm:mt-3"
       >
         Subscribe for new articles and architecture blueprints.
@@ -172,7 +185,7 @@ export function NewsletterSignup() {
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
             required
-            className="mt-1 size-4 shrink-0 accent-white"
+            className=" size-4 shrink-0 accent-white"
           />
           <span>
             I explicitly consent to receive technical dispatches at this email

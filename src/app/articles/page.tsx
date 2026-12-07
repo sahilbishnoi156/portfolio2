@@ -4,7 +4,6 @@ import { getAllArticles } from "@/lib/content";
 import { SITE_NAME, SITE_URL } from "@/data/site";
 import { SubpageShell } from "../components/layout/SubpageShell";
 import { ArticlesExplorer } from "../components/articles/ArticlesExplorer";
-import { NewsletterSignup } from "../components/newsletter/NewsletterSignup";
 
 export const metadata: Metadata = {
   title: "Articles",
@@ -26,7 +25,7 @@ export default function ArticlesPage() {
   const articles = getAllArticles();
 
   return (
-    <SubpageShell>
+    <SubpageShell newsletter>
       <div className="mx-auto w-full max-w-7xl">
         <div className="grid grid-cols-[clamp(2.5rem,6vw,5rem)_1fr_auto] items-center border-b border-white/16 pb-4 text-[.72rem] uppercase tracking-[.14em] sm:pb-6 sm:text-[.75rem] sm:tracking-[.16em]">
           <span>01</span>
@@ -50,8 +49,6 @@ export default function ArticlesPage() {
         </header>
 
         <ArticlesExplorer articles={articles} />
-
-        <NewsletterSignup />
       </div>
     </SubpageShell>
   );

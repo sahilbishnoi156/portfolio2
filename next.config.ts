@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
+    const mediaCacheHeaders = [
+      {
+        key: "Cache-Control",
+        value: "public, max-age=86400, stale-while-revalidate=604800",
+      },
+    ];
+
     return [
       {
         source: "/giscus-theme.css",
@@ -31,6 +38,14 @@ const nextConfig: NextConfig = {
             value: "public, max-age=3600, stale-while-revalidate=86400",
           },
         ],
+      },
+      {
+        source: "/videos/:path*",
+        headers: mediaCacheHeaders,
+      },
+      {
+        source: "/articles/:path*.:ext(mp4|webm|avif|webp|png|jpg|jpeg|gif|svg)",
+        headers: mediaCacheHeaders,
       },
     ];
   },

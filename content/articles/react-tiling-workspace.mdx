@@ -1,0 +1,173 @@
+---
+title: "How & Why I Built react-tiling-workspace (Because Split Panes Hurt My Brain)"
+description: "The story and engineering behind react-tiling-workspace at NLarge: recursive split trees with guardrails, snap-folding hysteresis, and a GPU-composited liquid mobile bar."
+date: "2026-12-06"
+category: "engineering"
+readingTime: "6 min"
+tags: ["react", "typescript", "ui-architecture", "open-source"]
+featured: true
+---
+
+<LinkRow>
+  <ActionLink label="Live" href="https://nlargecorp.com/react-tiling-workspace/demo" />
+  <ActionLink label="Code" href="https://github.com/sahilbishnoi156/react-tiling-workspace" />
+  <ActionLink label="Overview" href="https://nlargecorp.com/react-tiling-workspace" />
+  <ActionLink label="X" href="https://x.sahilpoonia.dev" />
+</LinkRow>
+
+Every developer eventually reaches that dangerous point in a project where they look at existing React split-pane libraries and say: *"How hard could it be to write our own?"*
+
+Spoiler: **pretty annoying, actually.**
+
+At [**NLarge**](https://nlargecorp.com), we wanted an IDE-grade tiling workspace — drag-to-split panels, collapsible rails, keyboard shortcuts, clean Next.js App Router support, and something that doesn't turn into horizontal torture on mobile.
+
+So I built **`react-tiling-workspace`** (`v0.1.1`, MIT) — **React (`>=18`) + TypeScript + Tailwind CSS + zero runtime dependencies**, styled with `--rtw-*` CSS tokens (defaulting to a light editorial *Paper & Ink* palette).
+
+<Callout type="note" title="Video Walkthrough Pending">
+  Clip slot: drag-to-split divider math in action. Drop an optimized `.mp4` under `public/articles/react-tiling-workspace/` and swap this note for `<MdxVideo />`.
+</Callout>
+
+---
+
+## 1. Why Existing Tools Drove Me Crazy
+
+Whenever we tried off-the-shelf React split-pane libraries for dense multi-panel apps, the same three problems popped up immediately:
+
+1. **The 2-pane ceiling:** Great when you have *left + right*. Total chaos the moment you nest horizontal splits inside vertical splits and drag a panel across the screen — state resets, scroll positions vanish, and weights drift.
+2. **Bloat for basic geometry:** Installing half a legacy window manager just to resize 4 panels hurts bundle size and makes custom theming a fight against hardcoded styles.
+3. **Mobile doesn't exist:** Most workspace libraries shrink a 4-column desktop layout onto a `390px` phone and call it "responsive." Enjoy your `90px`-wide terminal pane, I guess.
+
+I wanted desktop power-user ergonomics **and** thumb-friendly mobile UX in one package — without pulling a single extra dependency into `package.json`.
+
+---
+
+## 2. The Recursive Split Tree (With Guardrails So Nobody Breaks It)
+
+Under the hood, the entire workspace is just a recursive tree of `panel` leaves and `horizontal` / `vertical` split containers with proportional weights:
+
+```ts
+export type SplitDirection = "horizontal" | "vertical";
+
+export type WorkspaceNode =
+  | { type: "panel"; id: string }
+  | {
+      type: "split";
+      direction: SplitDirection;
+      weights: number[]; // proportional sibling weights summing to 1
+      children: WorkspaceNode[];
+    };
+```
+
+Here's the catch with naive recursive trees: if users keep dragging panels onto panel edges, you eventually end up with a `horizontal` split inside a `horizontal` split inside another `horizontal` split — 9 levels deep — and dragging one divider feels haunted.
+
+Two guardrails fix this cleanly:
+
+- **Hard 4-level depth cap:** Enough depth for real IDE layouts, strict enough that you can never accidentally tile yourself into `16px` slivers.
+- **Same-direction normalization:** Dragging a panel header onto a tile's `top`, `bottom`, `left`, or `right` edge inserts it and **flattens same-direction ancestors automatically** while re-normalizing sibling weights. Two horizontal splits never stack awkwardly — they merge into clean siblings.
+- **Top-bar dock & restore:** Drag a panel header to the top bar to minimize/dock it cleanly; drag it back onto an empty workspace (or click it) to bring it right back.
+
+---
+
+## 3. Magnetic Snap-Folding & Hysteresis (No Jitter Allowed)
+
+You know that infuriating UI bug where you drag a sidebar near the edge and it rapidly flickers `open → closed → open`? Yeah, I hated that too.
+
+Instead of blindly clamping width to `0`, `react-tiling-workspace` treats folding as first-class state:
+
+1. **Snap to rail:** Dragging a divider past the snap threshold folds the panel (or an entire nested column) into a compact clickable rail, while the open neighbor smoothly absorbs the space.
+2. **Remember where it came from:** Before snapping shut, the layout stores the fold-point proportions so sibling ratios don't get mangled.
+3. **Hysteresis on unfold:** Pulling back open requires crossing a buffer past the collapse point — zero flicker.
+4. **Reading-size restore:** Clicking a folded rail doesn't reopen a useless `30px` strip; it restores to a real reading width by borrowing space from whichever sibling has the most spare room.
+
+Plus full keyboard & pointer polish (double-click any divider to equalize `50/50`):
+
+- `1–9` → Focus / restore panel
+- `F` → Fold / unfold
+- `M` → Maximize
+- `X` → Minimize to top bar
+- `R` → Reset layout
+
+---
+
+## 4. The `<1024px` Liquid-Morphing Mobile Bar
+
+Below `1024px`, multi-pane tiling gets out of the way completely. Your phone becomes a focused single-pane workspace controlled from a custom bottom bar:
+
+- A **full-width top active indicator** shows which pane you're looking at.
+- A **spring-animated `+` / `×` trigger** pops open a floating submenu pill to swap panes or change layouts.
+- Inside that floating pill, an **SVG-filleted neck** morphs smoothly between buttons — and seamlessly merges into the outer border on the leftmost and rightmost items.
+- All motion stays GPU-composited and respects `prefers-reduced-motion`.
+
+*Did I lose an entire night tweaking SVG fillet tangents instead of going to sleep like a normal person? Look, at least it looks cool.*
+
+---
+
+## 5. Name-Free Layout Picker, Modular Exports & `--rtw-*` Tokens
+
+Nobody knows what *"3-Pane-Sidebar-Bottom-Right"* means in a dropdown. So the built-in Layout Picker skips text names and draws **miniature `16:10` architectural blueprints** with slot numbers for `1–7` panel presets (plus balanced mixed-grid fallbacks above `7`). You look at the shape, click it, done.
+
+For Next.js App Router performance, interactive client code is split cleanly from server-safe helpers:
+
+- `react-tiling-workspace` (core `TilingWorkspace`)
+- `react-tiling-workspace/mobile`
+- `react-tiling-workspace/layout-picker`
+- `react-tiling-workspace/topbar`
+- `react-tiling-workspace/server` (server-safe layout validation)
+- `react-tiling-workspace/shortcuts`
+- `react-tiling-workspace/theme.css` (default *Paper & Ink* palette via `--rtw-*` CSS variables)
+
+Dropping it into React takes ~10 lines:
+
+```tsx
+"use client";
+
+import "react-tiling-workspace/theme.css";
+import { TilingWorkspace } from "react-tiling-workspace";
+
+export function AppWorkspace() {
+  return (
+    <TilingWorkspace
+      panels={[
+        { id: "code", title: "Code", content: <Editor /> },
+        { id: "preview", title: "Preview", content: <Preview /> },
+        { id: "logs", title: "Logs", content: <Logs /> },
+      ]}
+    />
+  );
+}
+```
+
+---
+
+## Try It / Break It / Roast It
+
+<LinkRow>
+  <ActionLink label="Live" href="https://nlargecorp.com/react-tiling-workspace/demo" />
+  <ActionLink label="Overview" href="https://nlargecorp.com/react-tiling-workspace" />
+  <ActionLink label="Code" href="https://github.com/sahilbishnoi156/react-tiling-workspace" />
+  <ActionLink label="X" href="https://x.sahilpoonia.dev" />
+</LinkRow>
+
+<CodeTabs lang="bash">
+  <TabItem label="npm">
+
+```bash
+npm install react-tiling-workspace
+```
+
+  </TabItem>
+  <TabItem label="pnpm">
+
+```bash
+pnpm add react-tiling-workspace
+```
+
+  </TabItem>
+  <TabItem label="yarn">
+
+```bash
+yarn add react-tiling-workspace
+```
+
+  </TabItem>
+</CodeTabs>

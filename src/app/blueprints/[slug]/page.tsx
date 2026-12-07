@@ -77,7 +77,7 @@ export default async function BlueprintPage({
   const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
 
   return (
-    <SubpageShell>
+    <SubpageShell newsletter>
       <article className="mx-auto w-full max-w-7xl min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/16 pb-4 text-[.72rem] uppercase tracking-[.14em] sm:gap-4 sm:pb-6 sm:text-[.75rem] sm:tracking-[.16em]">
           <Link

@@ -1,9 +1,22 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
+import Image from "next/image";
 import type { ComponentPropsWithoutRef } from "react";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import rehypePrettyCode from "rehype-pretty-code";
+import { assertMdxAsset } from "@/lib/mdxAssetGuard";
+import {
+  ActionLink,
+  Callout,
+  Compare,
+  LinkCard,
+  LinkRow,
+  Step,
+  Steps,
+} from "./MdxBlocks";
+import { CodeTabs, MdxCodeBlock, TabItem } from "./MdxInteractive";
+import { MdxGif, MdxImage, MdxSvg, MdxVideo, VideoGallery } from "./MdxMedia";
 
 const mdxComponents = {
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
@@ -57,22 +70,7 @@ const mdxComponents = {
   hr: () => <hr className="my-7 border-0 border-t border-white/16 sm:my-10" />,
   pre: (
     props: ComponentPropsWithoutRef<"pre"> & { "data-language"?: string },
-  ) => {
-    const lang = props["data-language"];
-    return (
-      <div className="my-5 overflow-hidden border border-white/16 bg-[#0a0a0a] sm:my-7">
-        {lang && (
-          <div className="flex items-center justify-between border-b border-white/16 bg-[#111] px-3 py-1.5 font-mono text-[.7rem] uppercase tracking-[.14em] text-[#999] sm:px-4 sm:py-2 sm:text-[.75rem]">
-            <span>{lang}</span>
-          </div>
-        )}
-        <pre
-          {...props}
-          className="m-0 overflow-x-auto p-3 font-mono text-[.8rem] leading-[1.6] sm:p-4 sm:text-[.86rem] sm:leading-[1.65]"
-        />
-      </div>
-    );
-  },
+  ) => <MdxCodeBlock lang={props["data-language"]} {...props} />,
   code: (props: ComponentPropsWithoutRef<"code">) => {
     const isBlock = "data-language" in props || "data-theme" in props;
     if (isBlock) {
@@ -99,6 +97,40 @@ const mdxComponents = {
   td: (props: ComponentPropsWithoutRef<"td">) => (
     <td className="border-b border-white/10 px-3 py-2 text-[#d4d4d4] sm:px-4 sm:py-2.5" {...props} />
   ),
+  // Guard plain markdown images `![alt](/path)` using inline-safe span so <p> never wraps <figure>
+  img: ({ src, alt }: ComponentPropsWithoutRef<"img">) => {
+    if (typeof src !== "string" || !src.trim()) return null;
+    const { isExternal } = assertMdxAsset(src, "image");
+    const safeAlt =
+      typeof alt === "string" && alt.trim() ? alt : "Article illustration";
+    return (
+      <span className="relative my-5 block aspect-video w-full overflow-hidden border border-white/16 bg-[#080808]">
+        <Image
+          src={src}
+          alt={safeAlt}
+          fill
+          unoptimized={isExternal}
+          quality={75}
+          sizes="(max-width: 64rem) 100vw, 72vw"
+          className="object-cover"
+        />
+      </span>
+    );
+  },
+  MdxImage,
+  MdxVideo,
+  VideoGallery,
+  MdxGif,
+  MdxSvg,
+  Callout,
+  Steps,
+  Step,
+  Compare,
+  LinkCard,
+  ActionLink,
+  LinkRow,
+  CodeTabs,
+  TabItem,
 };
 
 export async function MdxContent({ source }: { source: string }) {

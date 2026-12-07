@@ -139,3 +139,17 @@
 .mdx-prose [data-rehype-pretty-code-figure] {
   margin: 0;
 }
+
+.mdx-prose pre[data-language="bash"] code > [data-line]:not(:empty)::before,
+.mdx-prose pre[data-language="sh"] code > [data-line]:not(:empty)::before,
+.mdx-prose pre[data-language="shell"] code > [data-line]:not(:empty)::before,
+.mdx-prose pre[data-language="zsh"] code > [data-line]:not(:empty)::before,
+.mdx-prose code[data-language="bash"] > [data-line]:not(:empty)::before,
+.mdx-prose code[data-language="sh"] > [data-line]:not(:empty)::before,
+.mdx-prose code[data-language="shell"] > [data-line]:not(:empty)::before,
+.mdx-prose code[data-language="zsh"] > [data-line]:not(:empty)::before {
+  content: "$ ";
+  color: #777777;
+  user-select: none;
+  margin-right: 0.25rem;
+}
