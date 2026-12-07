@@ -8,11 +8,13 @@ import {
   ABOUT_PHOTO,
   ABOUT_SUMMARY,
   ABOUT_SUMMARY_TAIL,
+  FREELANCE_TIMELINE,
   NLARGECORP_URL,
   OPEN_TO_ROLES,
+  PROFESSIONAL_EXPERIENCE_TOTAL,
   RCCB_TOOLTIP,
 } from "@/data/about";
-import type { Education, Experience } from "@/types/portfolio";
+import type { Education, Experience, FreelanceItem } from "@/types/portfolio";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const CELL = "px-[clamp(1rem,2vw,1.5rem)] py-[clamp(1rem,2vw,1.5rem)]";
@@ -279,9 +281,16 @@ export function EducationList({ items }: { items: readonly Education[] }) {
             variants={itemVariants}
             className={`group grid grid-cols-[minmax(7rem,.38fr)_1fr] gap-x-[clamp(1rem,3vw,3rem)] gap-y-2 border-b border-white/16 ${CELL} transition-colors duration-300 hover:bg-white/80 motion-reduce:transition-none max-[36rem]:grid-cols-1`}
           >
-            <p className="m-0 text-[.75rem] uppercase leading-[1.7] tracking-[.14em] text-[#8a8a8a] transition-colors group-hover:text-black/70">
-              {item.period}
-            </p>
+            <div className="min-w-0">
+              <p className="m-0 text-[.75rem] uppercase leading-[1.7] tracking-[.14em] text-[#8a8a8a] transition-colors group-hover:text-black/70">
+                {item.period}
+              </p>
+              {item.grade && (
+                <p className="m-0 mt-1 font-mono text-[.75rem] font-medium uppercase tracking-[.12em] text-white transition-colors group-hover:text-black">
+                  {item.grade}
+                </p>
+              )}
+            </div>
             <div className="min-w-0">
               <h4 className="m-0 text-[clamp(1.3rem,2.2vw,1.9rem)] leading-[1.05] font-semibold tracking-[-.04em] text-white transition-colors group-hover:text-black">
                 {item.institution}
@@ -291,8 +300,48 @@ export function EducationList({ items }: { items: readonly Education[] }) {
               </p>
               <p className="m-0 mt-1 text-[.75rem] uppercase tracking-[.14em] text-[#8a8a8a] transition-colors group-hover:text-black/70">
                 {item.location}
-                {item.grade ? ` · ${item.grade}` : ""}
               </p>
+            </div>
+          </motion.li>
+        ))}
+      </motion.ul>
+    </section>
+  );
+}
+
+export function FreelanceList({ items }: { items: readonly FreelanceItem[] }) {
+  const reduced = useReducedMotionPreference();
+
+  return (
+    <section aria-label="Freelance Experience">
+      <h3 className={LABEL}>Freelance Experience ({FREELANCE_TIMELINE})</h3>
+      <motion.ul
+        className="m-0 list-none border-t border-white/16 p-0"
+        {...listMotion(reduced)}
+      >
+        {items.map((item) => (
+          <motion.li
+            key={`${item.period}-${item.title}`}
+            variants={itemVariants}
+            className={`group grid grid-cols-[minmax(7rem,.38fr)_1fr] gap-x-[clamp(1rem,3vw,3rem)] gap-y-2 border-b border-white/16 ${CELL} transition-colors duration-300 hover:bg-white/80 motion-reduce:transition-none max-[36rem]:grid-cols-1`}
+          >
+            <div className="min-w-0">
+              <p className="m-0 text-[.75rem] uppercase leading-[1.7] tracking-[.14em] text-[#8a8a8a] transition-colors group-hover:text-black/70">
+                {item.period}
+              </p>
+              <p className="m-0 mt-1 text-[.7rem] uppercase tracking-[.12em] text-[#777] transition-colors group-hover:text-black/65">
+                {item.scope}
+              </p>
+            </div>
+            <div className="min-w-0">
+              <h4 className="m-0 text-[clamp(1.2rem,1.9vw,1.65rem)] leading-[1.1] font-semibold tracking-[-.04em] text-white transition-colors group-hover:text-black">
+                {item.title}
+              </h4>
+              <ul className="m-0 mt-3 list-disc space-y-2 pl-4 text-[clamp(.88rem,1.05vw,.96rem)] leading-[1.55] text-[#aaa] transition-colors group-hover:text-black/75">
+                {item.highlights.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
             </div>
           </motion.li>
         ))}
@@ -307,8 +356,10 @@ export function ExperienceList({ items }: { items: readonly Experience[] }) {
   const hasCurrent = items.some((item) => item.current);
 
   return (
-    <section aria-label="Experience">
-      <h3 className={LABEL}>Experience</h3>
+    <section aria-label="Professional Experience">
+      <h3 className={LABEL}>
+        Professional Experience ({PROFESSIONAL_EXPERIENCE_TOTAL})
+      </h3>
       <motion.ul
         className="m-0 list-none border-t border-white/16 p-0"
         {...listMotion(reduced)}

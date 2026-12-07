@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { TECH_CATEGORIES, TECH_TOOLS } from "@/data/tech";
@@ -94,6 +94,36 @@ export default function TechGrid({ reduced }: { reduced?: boolean }) {
     if (first) setActive(first);
   };
 
+  useEffect(() => {
+    const handleSelectSkill = (event: Event) => {
+      const skillName = (event as CustomEvent<{ skill?: string }>).detail?.skill;
+      if (!skillName) return;
+
+      const normalized = skillName.trim().toLowerCase();
+      const matched =
+        TECH_TOOLS.find((t) => t.name.toLowerCase() === normalized) ??
+        TECH_TOOLS.find((t) => t.symbol.toLowerCase() === normalized);
+      if (!matched) return;
+
+      setFilter("All");
+      setActive(matched);
+      setPinned(true);
+
+      const stackSection = document.getElementById("stack");
+      if (stackSection) {
+        stackSection.scrollIntoView({
+          behavior: isReduced ? "auto" : "smooth",
+          block: "start",
+        });
+      }
+    };
+
+    window.addEventListener("portfolio:select-skill", handleSelectSkill);
+    return () => {
+      window.removeEventListener("portfolio:select-skill", handleSelectSkill);
+    };
+  }, [isReduced]);
+
   return (
     <div className="mt-[clamp(2rem,6vw,5rem)]">
       {/* Controls + explanation, above the grid */}
@@ -131,7 +161,9 @@ export default function TechGrid({ reduced }: { reduced?: boolean }) {
         <div
           ref={previewRef}
           aria-live="polite"
-          className="min-h-40 border border-white/16 p-[clamp(1rem,2vw,1.5rem)]"
+          className={`min-h-40 border p-[clamp(1rem,2vw,1.5rem)] transition-colors duration-300 ${
+            pinned ? "border-white/45 bg-white/[.02]" : "border-white/16"
+          }`}
         >
           <AnimatePresence mode="wait">
             <motion.div

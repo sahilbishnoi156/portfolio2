@@ -13,7 +13,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { useReducedMotionPreference } from "@/hooks/useMediaQuery";
-import { PROJECTS } from "@/data/projects";
 import { SignatureStage } from "../SignatureStage";
 import SiteHeader from "../SiteHeader";
 import { HeroReadinessContext, ScrollToTopContext } from "./HomeContext";
@@ -102,26 +101,7 @@ export function HomeExperience({ children }: { children: ReactNode }) {
       }
     });
 
-    const mm = gsap.matchMedia();
-    if (!reduceMotion) {
-      mm.add("(min-width: 50rem)", () => {
-        gsap.to("[data-project-track]", {
-          xPercent: -(PROJECTS.length / (PROJECTS.length + 1)) * 100,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "[data-project-section]",
-            start: "top top",
-            end: `+=${PROJECTS.length * 55}%`,
-            pin: true,
-            scrub: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-      });
-    }
-
     return () => {
-      mm.revert();
       ctx.revert();
       lenis.destroy();
       lenisRef.current = null;

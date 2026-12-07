@@ -90,7 +90,7 @@ export function buildPortfolioJsonLd() {
           "@type": "CreativeWork",
           name: project.name,
           description: project.highlights.join(" "),
-          keywords: project.technologies,
+          keywords: project.technologies.map((tech) => tech.name),
           ...(project.year ? { dateCreated: project.year } : {}),
           author: { "@id": personId },
         })),

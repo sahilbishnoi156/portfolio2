@@ -11,17 +11,31 @@ export interface NavLink {
   readonly href: string;
 }
 
+export interface ProjectTechnology {
+  readonly name: string;
+  readonly skill: string;
+}
+
 export interface Project {
   readonly number: string;
   readonly name: string;
   readonly type: string;
   readonly year?: string;
-  readonly technologies: readonly string[];
+  readonly image?: string;
+  readonly alt?: string;
+  readonly technologies: readonly ProjectTechnology[];
   readonly highlights: readonly string[];
   readonly links: readonly {
     readonly label: "GitHub" | "Live";
     readonly href: string;
   }[];
+}
+
+export interface FeaturedWriting {
+  readonly kind: "Article" | "Blueprint";
+  readonly title: string;
+  readonly href: string;
+  readonly meta?: string;
 }
 
 export interface Education {
@@ -40,6 +54,13 @@ export interface Experience {
   readonly period: string;
   readonly current?: boolean;
   readonly highlights: readonly string[];
+}
+
+export interface FreelanceItem {
+  readonly period: string;
+  readonly title: string;
+  readonly scope: string;
+  readonly highlights: readonly [string, string];
 }
 
 export type TechCategory =

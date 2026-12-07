@@ -1,5 +1,11 @@
-import { EDUCATION, EXPERIENCE } from "@/data/about";
-import { AboutPhoto, AboutSummary, EducationList, ExperienceList } from "./AboutMotion";
+import { EDUCATION, EXPERIENCE, FREELANCE_EXPERIENCE } from "@/data/about";
+import {
+  AboutPhoto,
+  AboutSummary,
+  EducationList,
+  ExperienceList,
+  FreelanceList,
+} from "./AboutMotion";
 
 /**
  * Server Component wrapper for the About section.
@@ -26,14 +32,15 @@ export function AboutSection({ hasPhoto }: { hasPhoto: boolean }) {
       </h2>
 
       <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(18rem,.9fr)] items-start gap-[clamp(2rem,8vw,8rem)] pt-[clamp(3.5rem,8vw,7rem)] max-[50rem]:grid-cols-1 max-[50rem]:gap-14">
-        {/* LEFT: summary + education. Stays pinned while the right column scrolls. */}
-        <div className="grid min-w-0 gap-[clamp(2.5rem,5vw,4.5rem)] min-[50rem]:sticky min-[50rem]:top-24">
+        {/* LEFT: summary + education + freelance */}
+        <div className="grid min-w-0 gap-[clamp(2.5rem,5vw,4.5rem)]">
           <AboutSummary />
           <EducationList items={EDUCATION} />
+          <FreelanceList items={FREELANCE_EXPERIENCE} />
         </div>
 
-        {/* RIGHT: photo */}
-        <div className="grid min-w-0 gap-[clamp(2rem,4vw,3.5rem)]">
+        {/* RIGHT: photo (stays pinned while left editorial stack scrolls) */}
+        <div className="grid min-w-0 gap-[clamp(2rem,4vw,3.5rem)] min-[50rem]:sticky min-[50rem]:top-24">
           <AboutPhoto hasPhoto={hasPhoto} />
         </div>
       </div>
